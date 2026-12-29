@@ -2,7 +2,8 @@
  * Copyright (C) 2026 Pedro Sordo Martínez */
 import {
   TTT_CURVES, CCT_CURVES, evaluateIsothermalHold, evaluateContinuousCooling,
-  martensiteTemperatureForFraction, temperingInterpretation, KM_ALPHA_DEFAULT, DEFAULT_MS_C
+  martensiteFractionOfRemainingAustenite, martensiteTemperatureForFraction,
+  temperingInterpretation, KM_ALPHA_DEFAULT, DEFAULT_MS_C
 } from './heat-treatment.js';
 
 const COPY = {
