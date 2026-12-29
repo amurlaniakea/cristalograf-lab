@@ -29,10 +29,11 @@ Crystal-Lattice-Lab es un laboratorio visual para conectar la simetría cristali
 - **14 redes de Bravais:** selector con las combinaciones cristalográficas válidas: aP; mP, mC; oP, oC, oI, oF; tP, tI; hP; hR; cP, cI, cF.
 - **Parámetros métricos:** ajustar a, b, c y α, β, γ con restricciones de simetría aplicadas en la interfaz.
 - **Visor 3D propio:** Canvas 2D, proyección ortográfica, rotación por arrastre, celdas repetidas de 1×1×1 a 3×3×3, esferas o esqueleto.
-- **Planos de Miller:** corte orientativo (hkl), incluidos índices negativos.
+- **Planos de Miller:** corte orientativo (hkl), índices negativos y guía dinámica de interceptos, ecuación fraccionaria y red recíproca.
 - **Defectos puntuales esquemáticos:** vacante, intersticial y sustitucional.
 - **Telemetría:** volumen de celda, nodos de red por celda, número de coordinación, distancia al vecino más próximo y factor de empaquetamiento atómico (FEA) para el modelo de esferas rígidas.
 - **Interfaz ES / FR / EN**, modo oscuro inicial y modo claro.
+- **Guía interactiva de las 14 redes:** simetría, centrado, conteo de nodos, observaciones y ejemplos materiales por fase; guía de Miller traducida.
 
 ### Uso en el aula
 
@@ -41,6 +42,8 @@ Crystal-Lattice-Lab es un laboratorio visual para conectar la simetría cristali
 3. Comparar cP, cI y cF: el número de coordinación y el FEA dependen de la geometría de la red.
 4. Mostrar planos (100), (110) y (111); cambiar signos y explicar cómo cambia la orientación.
 5. Introducir defectos y debatir por qué los materiales reales no son cristales perfectos.
+
+La [guía didáctica ampliada](docs/teaching-guide.md) incluye las 14 redes, ejemplos estructurales documentados, una secuencia docente y fuentes cristalográficas.
 
 **Preguntas para el aula:** ¿qué diferencia hay entre una red y una estructura cristalina? ¿Por qué una vacante no equivale a una dislocación? ¿Qué simplificaciones hacen que un FEA de esferas rígidas sea útil, pero no una predicción de porosidad experimental?
 
@@ -157,10 +160,11 @@ Crystal-Lattice-Lab is a visual teaching lab linking crystal symmetry to the geo
 - **14 Bravais lattices:** only valid crystallographic combinations: aP; mP, mC; oP, oC, oI, oF; tP, tI; hP; hR; cP, cI, cF.
 - **Metric parameters:** edit a, b, c and α, β, γ; symmetry constraints are applied in the interface.
 - **Custom 3D viewer:** Canvas 2D, orthographic projection, drag rotation, 1×1×1 to 3×3×3 supercells, sphere or wireframe mode.
-- **Miller planes:** an illustrative (hkl) cut, including negative indices.
+- **Miller planes:** an illustrative (hkl) cut, negative indices and a dynamic guide to intercepts, the fractional-coordinate equation and reciprocal lattice.
 - **Schematic point defects:** vacancy, interstitial and substitutional.
 - **Telemetry:** cell volume, lattice points per conventional cell, coordination number, nearest-neighbour distance and hard-sphere atomic packing factor (APF).
 - **ES / FR / EN interface**, dark default and light theme.
+- **Interactive guide to all 14 lattices:** symmetry, centring, point counts, observations and phase-specific material examples; translated Miller walkthrough.
 
 ### Classroom sequence
 
@@ -169,6 +173,8 @@ Crystal-Lattice-Lab is a visual teaching lab linking crystal symmetry to the geo
 3. Compare cP, cI and cF: coordination number and APF depend on the point-lattice geometry.
 4. Display (100), (110) and (111); change index signs and discuss orientation.
 5. Introduce point defects and discuss why real materials are not perfect crystals.
+
+The [extended teaching guide](docs/teaching-guide.md) contains all 14 lattices, documented structure examples, a classroom sequence and crystallographic sources.
 
 ### Mathematical model
 
@@ -248,10 +254,11 @@ Crystal-Lattice-Lab est un laboratoire pédagogique visuel qui relie la symétri
 - **14 réseaux de Bravais :** uniquement les combinaisons cristallographiques valides : aP ; mP, mC ; oP, oC, oI, oF ; tP, tI ; hP ; hR ; cP, cI, cF.
 - **Paramètres métriques :** modification de a, b, c et α, β, γ avec contraintes de symétrie.
 - **Visualiseur 3D spécifique :** Canvas 2D, projection orthographique, rotation par glissement, supermailles de 1×1×1 à 3×3×3, sphères ou armature.
-- **Plans de Miller :** coupe illustrative (hkl), indices négatifs compris.
+- **Plans de Miller :** coupe illustrative (hkl), indices négatifs et guide dynamique des intersections, de l’équation fractionnaire et du réseau réciproque.
 - **Défauts ponctuels schématiques :** lacune, interstitiel et substitutionnel.
 - **Télémétrie :** volume de maille, nœuds du réseau par maille conventionnelle, nombre de coordination, distance au plus proche voisin et facteur de compactage des sphères dures.
 - **Interface ES / FR / EN**, thème sombre par défaut et thème clair.
+- **Guide interactif des 14 réseaux :** symétrie, centrage, comptage des nœuds, observations et exemples matériels par phase ; guide de Miller traduit.
 
 ### Séquence pédagogique
 
@@ -260,6 +267,8 @@ Crystal-Lattice-Lab est un laboratoire pédagogique visuel qui relie la symétri
 3. Comparer cP, cI et cF : coordination et facteur de compactage dépendent de la géométrie.
 4. Afficher (100), (110) et (111), puis changer les signes des indices.
 5. Introduire des défauts et discuter les limites du cristal parfait.
+
+Le [guide pédagogique étendu](docs/teaching-guide.md) présente les 14 réseaux, des exemples structuraux documentés, une séquence de cours et des sources cristallographiques.
 
 ### Modèle mathématique
 
@@ -336,4 +345,4 @@ Issues and pull requests are welcome. Keep the application dependency-free, docu
 
 Copyright (C) 2026 Pedro Sordo Martínez. Distributed under the GNU Affero General Public License v3.0 or later. See [`LICENSE`](LICENSE).
 
-Project: [github.com/amurlaniakea/Crystal-Lattice-Lab](https://github.com/amurlaniakea/cristalograf-lab) · Blog: [dev.to/magopredator](https://dev.to/magopredator)
+Project: [github.com/amurlaniakea/cristalograf-lab](https://github.com/amurlaniakea/cristalograf-lab) · Blog: [dev.to/magopredator](https://dev.to/magopredator)

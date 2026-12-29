@@ -1,6 +1,7 @@
 /* SPDX-License-Identifier: AGPL-3.0-or-later
  * Copyright (C) 2026 Pedro Sordo Martínez */
 import {BRAVAIS,defaultParameters,latticeVectors,calculateMetrics,calculateHcpMetrics,atomPositions,millerPlane,fractionalToCartesian,norm} from './lattice-core.js';
+import {LEARNING,millerTeaching} from './learning-content.js';
 
 const $=id=>document.getElementById(id);
 const translations={
@@ -17,7 +18,7 @@ function t(key){const language=translations[$('language').value]||translations.e
 function trSystem(system){return (translations[$('language').value]||translations.es).systemNames[system]||system.toUpperCase();}
 function fmt(value,digits=3){return Number.isFinite(value)?value.toFixed(digits):'—';}
 function updateDefectStatus(){$('defect-state').textContent=state.defect?`${t(state.defect).toUpperCase()} · ${t('illustrative')}`:t('idealCrystal');}
-function updateLanguage(){document.documentElement.lang=$('language').value;const currentDescriptions=(translations[$('language').value]||translations.es).descriptions;$('bravais-select').innerHTML=Object.keys(BRAVAIS).map(code=>`<option value="${code}">${code} · ${currentDescriptions[code]}</option>`).join('');$('bravais-select').value=state.code;document.querySelectorAll('[data-i18n]').forEach(node=>{const key=node.dataset.i18n;if(translations[$('language').value][key]!==undefined) node.textContent=t(key);});updateLabels();updateDefectStatus();}
+function updateLanguage(){document.documentElement.lang=$('language').value;const currentDescriptions=(translations[$('language').value]||translations.es).descriptions;$('bravais-select').innerHTML=Object.keys(BRAVAIS).map(code=>`<option value="${code}">${code} · ${currentDescriptions[code]}</option>`).join('');$('bravais-select').value=state.code;document.querySelectorAll('[data-i18n]').forEach(node=>{const key=node.dataset.i18n;if(translations[$('language').value][key]!==undefined) node.textContent=t(key);});updateLabels();updateDefectStatus();updateLearningPanel();updateMillerGuide();}
 function allowedAngles(){const code=state.code;const set=(id,locked,value)=>{const input=$(id);input.disabled=locked;if(locked)input.value=value;};
   if(['cP','cI','cF'].includes(code)){set('param-b',true,state.params.a);set('param-c',true,state.params.a);['param-alpha','param-beta','param-gamma'].forEach(id=>set(id,true,90));}
   else if(['tP','tI'].includes(code)){set('param-b',true,state.params.a);['param-alpha','param-beta','param-gamma'].forEach(id=>set(id,true,90));}
@@ -60,7 +61,9 @@ function drawScene(){if(!canvasContext)return;const ctx=canvasContext,rect=canva
   // draw a small triad in the lower right, away from the atom cloud
   const ox=rect.width-55,oy=rect.height-45;ctx.font='9px ui-monospace,monospace';ctx.fillStyle='#e58b82';ctx.fillText('a',ox+12,oy+4);ctx.fillStyle='#7bd49d';ctx.fillText('b',ox-11,oy-11);ctx.fillStyle='#7caef0';ctx.fillText('c',ox+1,oy-20);
 }
-function updateAll(){updateLabels();updateTelemetry();drawScene();}
+function updateAll(){updateLabels();updateTelemetry();updateLearningPanel();updateMillerGuide();drawScene();}
+function updateLearningPanel(){const copy=LEARNING[$('language').value]||LEARNING.es;const lesson=copy.lattices[state.code];$('learning-eyebrow').textContent=copy.eyebrow;$('learning-heading').textContent=copy.heading;$('learning-code').textContent=state.code;$('learning-intro').textContent=copy.intro;$('learning-geometry-label').textContent=copy.geometry;$('learning-centering-label').textContent=copy.centering;$('learning-material-label').textContent=copy.material;$('learning-geometry-title').textContent=copy.symmetryLabel;$('learning-centering-title').textContent=copy.centeringLabel;$('learning-example-title').textContent=copy.exampleLabel;$('learning-geometry').textContent=lesson.symmetry;$('learning-centering').textContent=lesson.points;$('learning-example').textContent=lesson.example||copy.noExample;$('learning-observation-title').textContent=copy.observationLabel;$('learning-observation').textContent=lesson.observation;$('learning-source').textContent=lesson.source||copy.sourceLabel;$('learning-source').href=lesson.url||'https://www.iucr.org/';$('material-caveat').textContent=copy.materialCaveat;$('motif-title').textContent=copy.motifTitle;$('motif-text').textContent=copy.motifText;}
+function updateMillerGuide(){const copy=LEARNING[$('language').value]||LEARNING.es;const guide=millerTeaching(state.plane.h,state.plane.k,state.plane.l,$('language').value);$('miller-guide-title').textContent=copy.millerTitle;$('miller-intercepts-label').textContent=copy.interceptLabel;$('miller-equation-label').textContent=copy.equationLabel;$('miller-intercepts').textContent=guide.valid?guide.intercepts:'—';$('miller-equation').textContent=guide.valid?guide.equation:guide.error;$('miller-rule').textContent=guide.valid?guide.rule:guide.error;$('miller-normal').textContent=guide.valid?guide.normal:'';$('miller-canvas-note').textContent=guide.valid?guide.canvas:'';$('miller-guide').classList.toggle('is-invalid',!guide.valid);}
 function changeType(){state.code=$('bravais-select').value;state.params=defaultParameters(state.code);syncParameters();state.defect=null;state.structure='bravais';$('basis-select').value='bravais';document.querySelectorAll('.defect-button').forEach(b=>b.classList.remove('active'));updateDefectStatus();updateAll();}
 $('bravais-select').addEventListener('change',changeType);
 $('basis-select').addEventListener('change',e=>{state.structure=e.target.value;updateAll();});

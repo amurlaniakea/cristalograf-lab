@@ -88,6 +88,16 @@
           <div class="plane-readout"><span class="plane-symbol">( <b id="plane-h">1</b> <b id="plane-k">1</b> <b id="plane-l">1</b> )</span><span class="plane-status" data-i18n="planeThroughCell">CUT THROUGH CELL</span></div>
           <label class="check-row"><input id="show-plane" type="checkbox" checked><span data-i18n="showPlane">Show translucent plane</span></label>
           <p class="hint" data-i18n="millerHint">The plane is positioned through the cell centre to make its orientation visible. Negative indices are supported.</p>
+          <div class="miller-guide" id="miller-guide" aria-live="polite">
+            <strong id="miller-guide-title">How to read (hkl), step by step</strong>
+            <div class="miller-guide-values">
+              <div><span id="miller-intercepts-label">Normalized intercepts (C = 1)</span><b id="miller-intercepts">a · b · c</b></div>
+              <div><span id="miller-equation-label">Equation in fractional coordinates</span><b id="miller-equation">x + y + z = C</b></div>
+            </div>
+            <p id="miller-rule"></p>
+            <p id="miller-normal" class="miller-secondary"></p>
+            <p id="miller-canvas-note" class="miller-secondary"></p>
+          </div>
         </section>
 
         <section class="panel tool-panel defect-panel">
@@ -119,6 +129,18 @@
           <section class="panel insight-card"><span class="eyebrow" data-i18n="conceptNote">CONCEPT NOTE</span><h3 data-i18n="perfectModel">A perfect lattice is a useful fiction.</h3><p data-i18n="perfectModelText">A Bravais lattice describes translational order. Real crystals add an atomic basis, thermal motion, impurities, dislocations and grain boundaries.</p><a href="https://dictionary.iucr.org/Bravais_lattice" target="_blank" rel="noreferrer" data-i18n="readIUCr">Explore IUCr definition ↗</a></section>
           <section class="panel equation-card"><span class="eyebrow" data-i18n="mathUnderHood">MATH UNDER THE HOOD</span><div class="equation">V = <span>abc</span> √<span class="radicand">1 − cos²α − cos²β − cos²γ<br>+ 2 cos α cos β cos γ</span></div><p data-i18n="volumeEquation">Conventional unit-cell volume from metric parameters.</p></section>
         </div>
+        <section class="panel learning-panel" aria-live="polite">
+          <div class="panel-heading compact"><div><span class="eyebrow" id="learning-eyebrow">FIELD GUIDE 04</span><h2 id="learning-heading">Learn to read this lattice</h2></div><span class="learning-code" id="learning-code">cI</span></div>
+          <p class="learning-intro" id="learning-intro"></p>
+          <div class="learning-steps">
+            <article class="learning-step"><span class="learning-number">01</span><div><span class="learning-step-label" id="learning-geometry-label">1 · Symmetry</span><h3 id="learning-geometry-title">Metric constraints</h3><p id="learning-geometry"></p></div></article>
+            <article class="learning-step"><span class="learning-number">02</span><div><span class="learning-step-label" id="learning-centering-label">2 · Centering</span><h3 id="learning-centering-title">Lattice points per conventional cell</h3><p id="learning-centering"></p></div></article>
+            <article class="learning-step learning-material"><span class="learning-number">03</span><div><span class="learning-step-label" id="learning-material-label">3 · Real material</span><h3 id="learning-example-title">Structural example</h3><p id="learning-example"></p><a id="learning-source" href="https://www.iucr.org/" target="_blank" rel="noreferrer">Open source</a></div></article>
+          </div>
+          <div class="learning-observation"><strong id="learning-observation-title">What to look for</strong><p id="learning-observation"></p></div>
+          <div class="material-caveat" id="material-caveat"></div>
+          <div class="motif-callout"><strong id="motif-title">A lattice is not the whole structure</strong><p id="motif-text"></p></div>
+        </section>
       </section>
 
       <aside class="right-column">
