@@ -39,8 +39,9 @@ Crystal-Lattice-Lab es un laboratorio visual para conectar la simetría cristali
 - **Prácticas guiadas ES / FR / EN:** seis preguntas autocorregibles con explicación, ahora también sobre el carácter de las dislocaciones y el deslizamiento basal del magnesio.
 - **Módulo de mecánica cristalina:** esquemas de dislocaciones de arista, hélice y mixtas; vector de Burgers, línea de dislocación y sistemas de deslizamiento de Cu, α-Fe, Mg y Si.
 - **Difracción de rayos X (DRX):** ley de Bragg, distancias interplanares, factor de estructura, extinciones sistemáticas y patrones ideales de Cu, α-Fe, Mg, Si y NaCl. Incluye una práctica de identificación FCC / BCC / HCP.
+- **Equilibrio y transformaciones de fase:** secuencia alotrópica aproximada del hierro puro cerca de 1 bar (α-BCC → γ-FCC → δ-BCC → líquido), punto de Curie, criterio de estabilidad de Gibbs y calculadora genérica de Clapeyron.
 
-La [guía científica de DRX](docs/xrd-guide.md) está disponible en ES / EN / FR y detalla ecuaciones, fuentes y límites del modelo. Los parámetros y fuentes de cada ficha se detallan en [Ejemplos de materiales](docs/material-examples.md). La nueva [guía de dislocaciones y deslizamiento](docs/deformation-guide.md) desarrolla los conceptos y sus límites en ES / EN / FR.
+La [guía científica de DRX](docs/xrd-guide.md) está disponible en ES / EN / FR y detalla ecuaciones, fuentes y límites del modelo. La [guía de equilibrio de fases](docs/phase-equilibria-guide.md) explica el ejemplo del hierro y las hipótesis termodinámicas. Los parámetros y fuentes de cada ficha se detallan en [Ejemplos de materiales](docs/material-examples.md). La [guía de dislocaciones y deslizamiento](docs/deformation-guide.md) desarrolla los conceptos y sus límites en ES / EN / FR.
 
 ### Uso en el aula
 
@@ -51,6 +52,7 @@ La [guía científica de DRX](docs/xrd-guide.md) está disponible en ES / EN / F
 5. Introducir defectos puntuales y dislocaciones; comparar los sistemas de deslizamiento de Cu, α-Fe y Mg.
 6. Debatir por qué el esquema de dislocaciones no predice por sí solo la ductilidad ni la fractura.
 7. Comparar patrones DRX de Cu, α-Fe y Mg, cambiar λ y resolver una muestra sorpresa por sus reflexiones permitidas.
+8. Seguir las regiones α, γ y δ del hierro puro; separar el punto de Curie magnético de las transformaciones estructurales y discutir el criterio de mínimo de Gibbs.
 
 La [guía didáctica ampliada](docs/teaching-guide.md) incluye las 14 redes, ejemplos estructurales documentados, una secuencia docente y fuentes cristalográficas.
 
@@ -60,43 +62,43 @@ La [guía didáctica ampliada](docs/teaching-guide.md) incluye las 14 redes, eje
 
 Los parámetros métricos son las longitudes a, b, c y los ángulos interaxiales α = ∠(b,c), β = ∠(c,a), γ = ∠(a,b). Con a orientado sobre el eje x y b sobre el plano xy, una base cartesiana equivalente es:
 
-\[
+$$
 \mathbf a=(a,0,0),\quad
 \mathbf b=(b\cos\gamma,b\sin\gamma,0),
-\]
-\[
+$$
+$$
 \mathbf c=\left(c\cos\beta,\;c\frac{\cos\alpha-\cos\beta\cos\gamma}{\sin\gamma},\;c_z\right),
-\]
-\[
+$$
+$$
 c_z=\sqrt{c^2-c_x^2-c_y^2}.
-\]
+$$
 
 La transformación de coordenadas fraccionarias a cartesianas es:
 
-\[
+$$
 \mathbf r=x\mathbf a+y\mathbf b+z\mathbf c.
-\]
+$$
 
 El volumen de la celda convencional es el producto mixto:
 
-\[
+$$
 V=|\mathbf a\cdot(\mathbf b\times\mathbf c)|
 =abc\sqrt{1-\cos^2\alpha-\cos^2\beta-\cos^2\gamma+2\cos\alpha\cos\beta\cos\gamma}.
-\]
+$$
 
 Para una familia de planos de Miller, en coordenadas fraccionarias:
 
-\[
+$$
 hx+ky+lz=C.
-\]
+$$
 
 El visor escoge C para hacer pasar un plano representativo por el centro de la celda. No pretende mostrar todos los planos paralelos ni resolver la densidad planar cristalográfica completa para cualquier motivo químico.
 
-En el modelo de esferas rígidas, el radio se toma como la mitad de la distancia al vecino de red más próximo, r = d\_nn/2. El factor de empaquetamiento se calcula como:
+En el modelo de esferas rígidas, el radio se toma como la mitad de la distancia al vecino de red más próximo, $r=d_{\mathrm{nn}}/2$. El factor de empaquetamiento se calcula como:
 
-\[
+$$
 FEA=\frac{N\,(4\pi r^3/3)}{V},
-\]
+$$
 
 donde N es el número de nodos de red en la celda convencional. Para las celdas cúbicas ideales se recuperan los valores clásicos: SC = π/6 ≈ 0,524; BCC = √3π/8 ≈ 0,680; FCC = π/(3√2) ≈ 0,740.
 
@@ -111,6 +113,7 @@ Este proyecto es una **idealización geométrica estática**, no una simulación
 - Los defectos introducidos son marcadores esquemáticos. No se calculan energías de formación, relajación atómica, concentraciones de equilibrio, movilidad ni campos elásticos.
 - No se representan dislocaciones, superficies, maclas, fronteras de grano ni la microestructura policristalina.
 - El corte de Miller es una ayuda de orientación. El visor no calcula aún una densidad planar rigurosa para bases multiatómicas y todas las métricas posibles.
+- El módulo termodinámico usa hierro puro cerca de 1 bar con temperaturas de referencia aproximadas. Sus curvas de Gibbs son esquemáticas y adimensionales, no datos CALPHAD; la calculadora de Clapeyron es genérica y no ajusta fronteras reales del hierro.
 
 Usa el laboratorio para aprender geometría y vocabulario, no como sustituto de difracción, microscopía, cristalografía de refinamiento o simulaciones físicas.
 
@@ -135,6 +138,8 @@ python3 -m unittest -v test_lattice.py
 - `lattice-core.js`: motor geométrico ES module utilizado por la interfaz y tests de Node.
 - `materials.js` y `docs/material-examples.md`: presets estructurales documentados y prácticas trilingües.
 - `deformation.js` y `docs/deformation-guide.md`: clasificación geométrica de dislocaciones, sistemas de deslizamiento y límites del esquema; explicaciones ES / EN / FR.
+- `diffraction.js`, `diffraction-ui.js` y `docs/xrd-guide.md`: ley de Bragg, factor de estructura, patrones geométricos de polvo y límites del modelo DRX.
+- `phase-equilibria.js`, `phase-equilibria-ui.js` y `docs/phase-equilibria-guide.md`: secuencia de fases del hierro puro, curvas de Gibbs esquemáticas y calculadora genérica de Clapeyron.
 - `lattice_core.py`: implementación de referencia Python estándar para cálculos y tests científicos básicos.
 - `test_lattice.py`: pruebas `unittest`.
 - `tests/*.test.js`: pruebas nativas del motor y de integridad del repositorio.
@@ -155,6 +160,10 @@ python3 -m unittest -v test_lattice.py
 11. Hosford, W. F. (2012). “Deformation Mechanisms and Crystallographic Textures”, *Iron and Steel*. DOI: [10.1017/CBO9781139086233.008](https://doi.org/10.1017/CBO9781139086233.008). Sistemas de deslizamiento en hierro BCC.
 12. Frydrych, K. et al. (2021). “On the role of slip, twinning and detwinning in magnesium alloy AZ31B sheet”. *Materials Science and Engineering: A*, 813, 141152. DOI: [10.1016/j.msea.2021.141152](https://doi.org/10.1016/j.msea.2021.141152).
 13. Sen, D. et al. (2010). “Atomistic Study of Crack-Tip Cleavage to Dislocation Emission Transition in Silicon Single Crystals”. *Physical Review Letters*, 104, 235502. DOI: [10.1103/PhysRevLett.104.235502](https://doi.org/10.1103/PhysRevLett.104.235502).
+14. Desai, P. D. (1986). “Thermodynamic Properties of Iron and Silicon”. *Journal of Physical and Chemical Reference Data*, 15, 967. DOI: [10.1063/1.555761](https://doi.org/10.1063/1.555761).
+15. Laughlin, D. E. (2018). “The β Iron Controversy Revisited”. *Journal of Phase Equilibria and Diffusion*, 39, 274–279. DOI: [10.1007/s11669-018-0638-z](https://doi.org/10.1007/s11669-018-0638-z).
+16. Patiño Douce, A. E. (2011). “Phase equilibrium and phase diagrams”. *Thermodynamics of the Earth and Planets*, Cambridge University Press. DOI: [10.1017/CBO9780511974854.007](https://doi.org/10.1017/CBO9780511974854.007).
+17. Abe, T. (2026). “CALPHAD”. *Netsu Sokutei*, 53(2), 71–77. DOI: [10.11311/jscta.53.2_71](https://doi.org/10.11311/jscta.53.2_71).
 
 ### GitHub Pages
 
@@ -185,8 +194,9 @@ Crystal-Lattice-Lab is a visual teaching lab linking crystal symmetry to the geo
 - **Guided ES / FR / EN practice:** six self-checking questions with explanations, including dislocation character and basal slip in magnesium.
 - **Crystal mechanics module:** edge, screw and mixed dislocation schematics; Burgers vector, dislocation line and slip systems in Cu, α-Fe, Mg and Si.
 - **X-ray diffraction (XRD):** Bragg law, interplanar spacings, structure factor, systematic absences and ideal patterns for Cu, α-Fe, Mg, Si and NaCl. Includes an FCC / BCC / HCP phase-identification exercise.
+- **Phase equilibrium and transformations:** approximate pure-iron sequence near 1 bar (α-BCC → γ-FCC → δ-BCC → liquid), Curie point, Gibbs stability criterion and a generic Clapeyron calculator.
 
-The [XRD scientific guide](docs/xrd-guide.md) is available in ES / EN / FR and documents equations, sources and model boundaries. Reference parameters and sources are listed in [Material examples](docs/material-examples.md). The new [Dislocations and slip guide](docs/deformation-guide.md) explains the concepts and model boundaries in ES / EN / FR.
+The [XRD scientific guide](docs/xrd-guide.md) is available in ES / EN / FR and documents equations, sources and model boundaries. The [phase-equilibrium guide](docs/phase-equilibria-guide.md) explains the pure-iron example and its thermodynamic assumptions. Reference parameters and sources are listed in [Material examples](docs/material-examples.md). The [Dislocations and slip guide](docs/deformation-guide.md) explains the concepts and model boundaries in ES / EN / FR.
 
 ### Classroom sequence
 
@@ -197,6 +207,7 @@ The [XRD scientific guide](docs/xrd-guide.md) is available in ES / EN / FR and d
 5. Introduce point defects and dislocations; compare the slip systems of Cu, α-Fe and Mg.
 6. Discuss why a dislocation schematic alone cannot predict ductility or fracture.
 7. Compare XRD patterns for Cu, α-Fe and Mg, change λ and solve a mystery sample from its allowed reflections.
+8. Follow the α, γ and δ regions of pure iron; distinguish the magnetic Curie point from structural transformations and discuss the minimum-Gibbs criterion.
 
 The [extended teaching guide](docs/teaching-guide.md) contains all 14 lattices, documented structure examples, a classroom sequence and crystallographic sources.
 
@@ -204,32 +215,32 @@ The [extended teaching guide](docs/teaching-guide.md) contains all 14 lattices, 
 
 The metric parameters are the lengths a, b, c and interaxial angles α = ∠(b,c), β = ∠(c,a), γ = ∠(a,b). With a along x and b in the xy plane:
 
-\[
+$$
 \mathbf a=(a,0,0),\quad \mathbf b=(b\cos\gamma,b\sin\gamma,0),
-\]
-\[
+$$
+$$
 \mathbf c=\left(c\cos\beta,\;c\frac{\cos\alpha-\cos\beta\cos\gamma}{\sin\gamma},\;c_z\right),\quad c_z=\sqrt{c^2-c_x^2-c_y^2}.
-\]
+$$
 
 Fractional-to-Cartesian transformation:
 
-\[
+$$
 \mathbf r=x\mathbf a+y\mathbf b+z\mathbf c.
-\]
+$$
 
 Conventional cell volume:
 
-\[
+$$
 V=|\mathbf a\cdot(\mathbf b\times\mathbf c)|=abc\sqrt{1-\cos^2\alpha-\cos^2\beta-\cos^2\gamma+2\cos\alpha\cos\beta\cos\gamma}.
-\]
+$$
 
-A Miller family is represented in fractional coordinates by \(hx+ky+lz=C\). The viewer chooses C so that one representative plane passes through the cell centre.
+A Miller family is represented in fractional coordinates by $hx+ky+lz=C$. The viewer chooses C so that one representative plane passes through the cell centre.
 
-For the hard-sphere model, r = d\_nn/2 and:
+For the hard-sphere model, $r=d_{\mathrm{nn}}/2$ and:
 
-\[
+$$
 APF=\frac{N(4\pi r^3/3)}{V}.
-\]
+$$
 
 For ideal cubic cells, the engine recovers SC = π/6 ≈ 0.524, BCC = √3π/8 ≈ 0.680 and FCC = π/(3√2) ≈ 0.740.
 
@@ -244,6 +255,7 @@ This project is a **static geometric idealization**, not molecular dynamics or a
 - Defects are schematic markers. Formation energies, atomic relaxation, equilibrium concentrations, mobility and elastic fields are not calculated.
 - Dislocations, surfaces, twins, grain boundaries and polycrystalline microstructure are not represented.
 - The Miller cut is an orientation aid; rigorous planar-density calculation for arbitrary multi-atom bases and metrics is not yet implemented.
+- The thermodynamics module uses pure iron near 1 bar and approximate reference temperatures. Gibbs curves are schematic and dimensionless, not CALPHAD data; the Clapeyron calculator is generic and is not fitted to iron boundaries.
 
 Use the lab to learn geometry and vocabulary, not as a substitute for diffraction, microscopy, crystallographic refinement or physical simulation.
 
@@ -260,6 +272,7 @@ Open `http://localhost:8000`. No package manager, runtime library or build step 
 ### Architecture
 
 `index.html`, `app.css`, `app.js` are the interface and Canvas viewer; `lattice-core.js` is the browser/Node geometry engine; `lattice_core.py` is the standard-library Python reference implementation; `materials.js` stores documented material presets and multilingual practice content; `deformation.js` classifies dislocation geometry and contains slip-system teaching data; `docs/material-examples.md` and `docs/deformation-guide.md` record data provenance and model boundaries; `test_lattice.py` and `tests/*.test.js` test the calculations and repository integrity. GitHub Pages deployment is defined in `.github/workflows/pages.yml`.
+`diffraction.js` and `diffraction-ui.js` implement the ideal powder-pattern teaching model; `phase-equilibria.js` and `phase-equilibria-ui.js` provide the pure-iron phase sequence, schematic Gibbs curves and generic Clapeyron calculator. See `docs/xrd-guide.md` and `docs/phase-equilibria-guide.md` for assumptions and limits.
 
 ### Scientific references
 
@@ -288,8 +301,9 @@ Crystal-Lattice-Lab est un laboratoire pédagogique visuel qui relie la symétri
 - **Exercices guidés ES / FR / EN :** six questions autocorrigées avec explications, également sur le caractère des dislocations et le glissement basal du magnésium.
 - **Module de mécanique cristalline :** schémas de dislocations coin, vis et mixtes ; vecteur de Burgers, ligne de dislocation et systèmes de glissement de Cu, α-Fe, Mg et Si.
 - **Diffraction des rayons X (DRX) :** loi de Bragg, distances interréticulaires, facteur de structure, extinctions systématiques et diagrammes idéaux pour Cu, α-Fe, Mg, Si et NaCl. Inclut un exercice d’identification FCC / BCC / HCP.
+- **Équilibre et transformations de phase :** séquence allotropique approximative du fer pur près de 1 bar (α-BCC → γ-FCC → δ-BCC → liquide), point de Curie, critère de stabilité de Gibbs et calculateur générique de Clapeyron.
 
-Le [guide scientifique DRX](docs/xrd-guide.md) est disponible en ES / EN / FR et décrit les équations, les sources et les limites du modèle. Les paramètres et les sources sont détaillés dans [Exemples de matériaux](docs/material-examples.md). Le nouveau [guide des dislocations et du glissement](docs/deformation-guide.md) présente les concepts et les limites du modèle en ES / EN / FR.
+Le [guide scientifique DRX](docs/xrd-guide.md) est disponible en ES / EN / FR et décrit les équations, les sources et les limites du modèle. Le [guide d’équilibre des phases](docs/phase-equilibria-guide.md) explique l’exemple du fer pur et les hypothèses thermodynamiques. Les paramètres et les sources sont détaillés dans [Exemples de matériaux](docs/material-examples.md). Le [guide des dislocations et du glissement](docs/deformation-guide.md) présente les concepts et les limites du modèle en ES / EN / FR.
 
 ### Séquence pédagogique
 
@@ -300,6 +314,7 @@ Le [guide scientifique DRX](docs/xrd-guide.md) est disponible en ES / EN / FR et
 5. Introduire les défauts ponctuels et les dislocations ; comparer les systèmes de glissement de Cu, α-Fe et Mg.
 6. Discuter pourquoi un schéma de dislocation ne prédit pas à lui seul la ductilité ou la rupture.
 7. Comparer les diagrammes DRX de Cu, α-Fe et Mg, modifier λ et identifier un échantillon mystère à partir de ses réflexions permises.
+8. Suivre les domaines α, γ et δ du fer pur ; distinguer le point de Curie magnétique des transformations structurales et discuter le critère du minimum de Gibbs.
 
 Le [guide pédagogique étendu](docs/teaching-guide.md) présente les 14 réseaux, des exemples structuraux documentés, une séquence de cours et des sources cristallographiques.
 
@@ -307,32 +322,32 @@ Le [guide pédagogique étendu](docs/teaching-guide.md) présente les 14 réseau
 
 Les paramètres métriques sont les longueurs a, b, c et les angles α = ∠(b,c), β = ∠(c,a), γ = ∠(a,b). En plaçant a sur x et b dans le plan xy :
 
-\[
+$$
 \mathbf a=(a,0,0),\quad \mathbf b=(b\cos\gamma,b\sin\gamma,0),
-\]
-\[
+$$
+$$
 \mathbf c=\left(c\cos\beta,\;c\frac{\cos\alpha-\cos\beta\cos\gamma}{\sin\gamma},\;c_z\right),\quad c_z=\sqrt{c^2-c_x^2-c_y^2}.
-\]
+$$
 
 Transformation des coordonnées fractionnaires en coordonnées cartésiennes :
 
-\[
+$$
 \mathbf r=x\mathbf a+y\mathbf b+z\mathbf c.
-\]
+$$
 
 Volume de la maille conventionnelle :
 
-\[
+$$
 V=|\mathbf a\cdot(\mathbf b\times\mathbf c)|=abc\sqrt{1-\cos^2\alpha-\cos^2\beta-\cos^2\gamma+2\cos\alpha\cos\beta\cos\gamma}.
-\]
+$$
 
-Une famille de plans de Miller est représentée en coordonnées fractionnaires par \(hx+ky+lz=C\). Le visualiseur choisit C afin qu’un plan représentatif traverse le centre de la maille.
+Une famille de plans de Miller est représentée en coordonnées fractionnaires par $hx+ky+lz=C$. Le visualiseur choisit C afin qu’un plan représentatif traverse le centre de la maille.
 
-Dans le modèle des sphères dures, r = d\_nn/2 et :
+Dans le modèle des sphères dures, $r=d_{\mathrm{nn}}/2$ et :
 
-\[
+$$
 FEA=\frac{N(4\pi r^3/3)}{V}.
-\]
+$$
 
 Pour les mailles cubiques idéales, le moteur retrouve SC = π/6 ≈ 0,524, BCC = √3π/8 ≈ 0,680 et FCC = π/(3√2) ≈ 0,740.
 
@@ -347,6 +362,7 @@ Ce projet est une **idéalisation géométrique statique**, et non une dynamique
 - Les défauts sont des marqueurs schématiques. Les énergies de formation, relaxations atomiques, concentrations d’équilibre, mobilités et champs élastiques ne sont pas calculés.
 - Les dislocations, surfaces, macles, joints de grains et microstructures polycristallines ne sont pas représentés.
 - La coupe de Miller aide à visualiser l’orientation ; le calcul rigoureux de densité planaire pour toute base multiatomique et toute métrique n’est pas encore implémenté.
+- Le module thermodynamique utilise le fer pur près de 1 bar et des températures de référence approximatives. Les courbes de Gibbs sont schématiques et sans dimension, pas des données CALPHAD ; le calculateur de Clapeyron est générique et non ajusté aux frontières du fer.
 
 Utiliser ce laboratoire pour apprendre la géométrie et le vocabulaire, et non comme substitut à la diffraction, la microscopie, l’affinement cristallographique ou la simulation physique.
 
@@ -363,6 +379,7 @@ Ouvrir `http://localhost:8000`. Aucun gestionnaire de paquets ni dépendance d�
 ### Architecture
 
 `index.html`, `app.css`, `app.js` contiennent l’interface et le visualiseur Canvas ; `lattice-core.js` est le moteur géométrique utilisé par le navigateur et Node ; `lattice_core.py` est l’implémentation Python standard de référence ; `materials.js` contient les exemples structuraux documentés et les exercices trilingues ; `deformation.js` classe la géométrie des dislocations et contient les données pédagogiques de glissement ; `docs/material-examples.md` et `docs/deformation-guide.md` indiquent la provenance des données et les limites du modèle ; `test_lattice.py` et `tests/*.test.js` vérifient les calculs et l’intégrité du dépôt. Le déploiement GitHub Pages est décrit dans `.github/workflows/pages.yml`.
+`diffraction.js` et `diffraction-ui.js` fournissent le modèle pédagogique de diagramme de poudre ; `phase-equilibria.js` et `phase-equilibria-ui.js` présentent la séquence du fer pur, des courbes de Gibbs schématiques et le calculateur générique de Clapeyron. Voir `docs/xrd-guide.md` et `docs/phase-equilibria-guide.md` pour les hypothèses et les limites.
 
 ### Références scientifiques
 
