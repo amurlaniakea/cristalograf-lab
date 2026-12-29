@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "Please cite this educational software when reusing its scientific explanations or code."
+title: "Crystal-Lattice-Lab: Interactive Crystallography and Bravais Lattices"
+authors:
+  - family-names: "Sordo Martínez"
+    given-names: "Pedro"
+    affiliation: "MagoPredator / amurlaniakea"
+version: 0.1.0
+date-released: 2026-12-29
+url: "https://github.com/amurlaniakea/cristalograf-lab"
+license: "AGPL-3.0-or-later"
+keywords:
+  - crystallography
+  - bravais-lattices
+  - materials-science
+  - miller-indices
+  - crystal-defects

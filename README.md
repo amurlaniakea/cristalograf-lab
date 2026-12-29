@@ -1,0 +1,339 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later
+     Copyright (C) 2026 Pedro Sordo Martínez -->
+# Crystal-Lattice-Lab
+
+**An interactive, trilingual field lab for crystallography, Bravais lattices, Miller planes and point defects.**
+
+[![License: AGPL-3.0-or-later](https://img.shields.io/badge/License-AGPL--3.0--or--later-blue.svg)](LICENSE) [![Zero dependencies](https://img.shields.io/badge/dependencies-zero-35a98b.svg)](#architecture) [![Languages](https://img.shields.io/badge/languages-ES%20%2F%20FR%20%2F%20EN-6578bd.svg)](#languages)
+
+**Author:** Pedro Sordo Martínez · **GitHub:** [@amurlaniakea](https://github.com/amurlaniakea) · **License:** AGPL-3.0-or-later
+
+> «Tecnósfera al servicio de la Biósfera.» — «La Paz Es El Camino.»
+
+## Languages
+
+- [Español](#español)
+- [English](#english)
+- [Français](#français)
+
+---
+
+## Español
+
+### ¿Qué explora?
+
+Crystal-Lattice-Lab es un laboratorio visual para conectar la simetría cristalina con propiedades y limitaciones de los materiales. Sirve de puente didáctico entre el átomo aislado y la materia macroscópica: permite observar cómo se repite una red en tres dimensiones y cómo los planos y defectos modifican la descripción geométrica.
+
+### Funciones
+
+- **14 redes de Bravais:** selector con las combinaciones cristalográficas válidas: aP; mP, mC; oP, oC, oI, oF; tP, tI; hP; hR; cP, cI, cF.
+- **Parámetros métricos:** ajustar a, b, c y α, β, γ con restricciones de simetría aplicadas en la interfaz.
+- **Visor 3D propio:** Canvas 2D, proyección ortográfica, rotación por arrastre, celdas repetidas de 1×1×1 a 3×3×3, esferas o esqueleto.
+- **Planos de Miller:** corte orientativo (hkl), incluidos índices negativos.
+- **Defectos puntuales esquemáticos:** vacante, intersticial y sustitucional.
+- **Telemetría:** volumen de celda, nodos de red por celda, número de coordinación, distancia al vecino más próximo y factor de empaquetamiento atómico (FEA) para el modelo de esferas rígidas.
+- **Interfaz ES / FR / EN**, modo oscuro inicial y modo claro.
+
+### Uso en el aula
+
+1. Seleccionar una red y pedir al alumnado que prediga cuántos nodos de red contiene la celda convencional.
+2. Modificar un parámetro de red y observar cómo cambia el volumen.
+3. Comparar cP, cI y cF: el número de coordinación y el FEA dependen de la geometría de la red.
+4. Mostrar planos (100), (110) y (111); cambiar signos y explicar cómo cambia la orientación.
+5. Introducir defectos y debatir por qué los materiales reales no son cristales perfectos.
+
+**Preguntas para el aula:** ¿qué diferencia hay entre una red y una estructura cristalina? ¿Por qué una vacante no equivale a una dislocación? ¿Qué simplificaciones hacen que un FEA de esferas rígidas sea útil, pero no una predicción de porosidad experimental?
+
+### Modelo matemático
+
+Los parámetros métricos son las longitudes a, b, c y los ángulos interaxiales α = ∠(b,c), β = ∠(c,a), γ = ∠(a,b). Con a orientado sobre el eje x y b sobre el plano xy, una base cartesiana equivalente es:
+
+\[
+\mathbf a=(a,0,0),\quad
+\mathbf b=(b\cos\gamma,b\sin\gamma,0),
+\]
+\[
+\mathbf c=\left(c\cos\beta,\;c\frac{\cos\alpha-\cos\beta\cos\gamma}{\sin\gamma},\;c_z\right),
+\]
+\[
+c_z=\sqrt{c^2-c_x^2-c_y^2}.
+\]
+
+La transformación de coordenadas fraccionarias a cartesianas es:
+
+\[
+\mathbf r=x\mathbf a+y\mathbf b+z\mathbf c.
+\]
+
+El volumen de la celda convencional es el producto mixto:
+
+\[
+V=|\mathbf a\cdot(\mathbf b\times\mathbf c)|
+=abc\sqrt{1-\cos^2\alpha-\cos^2\beta-\cos^2\gamma+2\cos\alpha\cos\beta\cos\gamma}.
+\]
+
+Para una familia de planos de Miller, en coordenadas fraccionarias:
+
+\[
+hx+ky+lz=C.
+\]
+
+El visor escoge C para hacer pasar un plano representativo por el centro de la celda. No pretende mostrar todos los planos paralelos ni resolver la densidad planar cristalográfica completa para cualquier motivo químico.
+
+En el modelo de esferas rígidas, el radio se toma como la mitad de la distancia al vecino de red más próximo, r = d\_nn/2. El factor de empaquetamiento se calcula como:
+
+\[
+FEA=\frac{N\,(4\pi r^3/3)}{V},
+\]
+
+donde N es el número de nodos de red en la celda convencional. Para las celdas cúbicas ideales se recuperan los valores clásicos: SC = π/6 ≈ 0,524; BCC = √3π/8 ≈ 0,680; FCC = π/(3√2) ≈ 0,740.
+
+### Límites del modelo / Epistemological boundaries
+
+Este proyecto es una **idealización geométrica estática**, no una simulación de dinámica molecular ni un cálculo DFT.
+
+- Las posiciones de red se representan sin vibración térmica. A temperaturas superiores a 0 K, los átomos vibran; la descripción cuántica de esas excitaciones requiere fonones y modelos físicos que no están implementados.
+- Las esferas rígidas son una convención geométrica: la densidad electrónica no tiene un borde duro. El FEA depende de la hipótesis de esferas idénticas que se tocan a la distancia del vecino más próximo.
+- Una red de Bravais es un conjunto periódico de puntos. Una estructura cristalina real necesita además una **base o motivo atómico**. Por ello, el número de nodos de red no debe confundirse automáticamente con el número de átomos de una estructura química.
+- HCP (hexagonal compacto) es una estructura con una base de dos átomos sobre una red de Bravais hexagonal; no es una decimoquinta red de Bravais.
+- Los defectos introducidos son marcadores esquemáticos. No se calculan energías de formación, relajación atómica, concentraciones de equilibrio, movilidad ni campos elásticos.
+- No se representan dislocaciones, superficies, maclas, fronteras de grano ni la microestructura policristalina.
+- El corte de Miller es una ayuda de orientación. El visor no calcula aún una densidad planar rigurosa para bases multiatómicas y todas las métricas posibles.
+
+Usa el laboratorio para aprender geometría y vocabulario, no como sustituto de difracción, microscopía, cristalografía de refinamiento o simulaciones físicas.
+
+### Ejecución local y pruebas
+
+No necesita servidor de aplicaciones ni gestor de paquetes. Desde la raíz del proyecto:
+
+```bash
+python3 -m http.server 8000
+```
+
+Abre `http://localhost:8000`.
+
+```bash
+node --test tests/*.test.js
+python3 -m unittest -v test_lattice.py
+```
+
+### Arquitectura
+
+- `index.html`, `app.css`, `app.js`: interfaz y visor Canvas 2D sin dependencias externas.
+- `lattice-core.js`: motor geométrico ES module utilizado por la interfaz y tests de Node.
+- `lattice_core.py`: implementación de referencia Python estándar para cálculos y tests científicos básicos.
+- `test_lattice.py`: pruebas `unittest`.
+- `tests/*.test.js`: pruebas nativas del motor y de integridad del repositorio.
+- `.github/workflows/pages.yml`: despliegue automatizado en GitHub Pages después de ejecutar tests.
+
+### Referencias científicas y fuentes
+
+1. Burzlaff, H. & Zimmermann, H. (2006). “Bases, lattices, Bravais lattices and other classifications”. *International Tables for Crystallography*, Vol. A, ch. 9.1, pp. 742–749. DOI: [10.1107/97809553602060000517](https://doi.org/10.1107/97809553602060000517). Fuente de la clasificación de las 14 redes y de las bases convencionales.
+2. Koch, E. (2006). “General relations between direct and reciprocal lattices”. *International Tables for Crystallography*, Vol. C, §1.1.1. [IUCr online](https://onlinelibrary.wiley.com/iucr/itc/Cb/ch1o1v0001/sec1o1o1/). Fuente de bases directas y volumen métrico.
+3. Authier, A. “The reciprocal lattice”. *IUCr Teaching Pamphlet*. [IUCr](https://www.iucr.org/what-we-do/education/pamphlets/reciprocal-lattice). Explicación de índices de Miller y espacio recíproco.
+4. IUCr Online Dictionary of Crystallography. [Miller indices](https://dictionary.iucr.org/Miller_indices) y [centred lattice](https://dictionary.iucr.org/Centred_lattice). Definiciones de planos (hkl), centrados y multiplicidades.
+5. Grimmer, H. (2015). “Partial order among the 14 Bravais types of lattices: basics and applications”. *Acta Crystallographica A*, 71, 143–149. DOI: [10.1107/S2053273314027351](https://doi.org/10.1107/S2053273314027351).
+6. Benz, K.-W. & Neumann, W. (2014). “Characterization of Crystals”. DOI: [10.1002/9783527689248.ch4](https://doi.org/10.1002/9783527689248.ch4). Contexto de defectos cristalinos.
+7. “Crystalline defects”. *Deformation of Earth Materials* (2008), Cambridge University Press. DOI: [10.1017/CBO9780511804892.006](https://doi.org/10.1017/CBO9780511804892.006). Introducción a defectos puntuales, dislocaciones y fronteras de grano.
+8. Duke University, “Atomic Packing Factor”, material docente de ingeniería. [PDF](https://materials.duke.edu/XCOURSES/ME83/X_ME83L.pdf). Tabla de referencia para SC, BCC, FCC y HCP ideal.
+9. Duke University, “Crystal Structure”, material docente de ingeniería. [PDF](https://materials.duke.edu/XCOURSES/ME83/X04_Crystal_Structure.pdf). Distingue la red hexagonal de Bravais de la estructura HCP con base de dos átomos.
+
+### GitHub Pages
+
+El workflow publica desde `main` usando `configure-pages@v5`, `upload-pages-artifact@v3` con `path: "."` y `deploy-pages@v4`. Tras crear el repositorio y habilitar GitHub Pages mediante GitHub Actions, la web estará en:
+
+`https://amurlaniakea.github.io/cristalograf-lab/`
+
+---
+
+## English
+
+### What does it explore?
+
+Crystal-Lattice-Lab is a visual teaching lab linking crystal symmetry to the geometry of materials. It bridges the isolated atom and macroscopic matter by showing how a three-dimensional point lattice repeats and how planes and defects change the geometrical description.
+
+### Features
+
+- **14 Bravais lattices:** only valid crystallographic combinations: aP; mP, mC; oP, oC, oI, oF; tP, tI; hP; hR; cP, cI, cF.
+- **Metric parameters:** edit a, b, c and α, β, γ; symmetry constraints are applied in the interface.
+- **Custom 3D viewer:** Canvas 2D, orthographic projection, drag rotation, 1×1×1 to 3×3×3 supercells, sphere or wireframe mode.
+- **Miller planes:** an illustrative (hkl) cut, including negative indices.
+- **Schematic point defects:** vacancy, interstitial and substitutional.
+- **Telemetry:** cell volume, lattice points per conventional cell, coordination number, nearest-neighbour distance and hard-sphere atomic packing factor (APF).
+- **ES / FR / EN interface**, dark default and light theme.
+
+### Classroom sequence
+
+1. Select a Bravais type and ask learners to predict the number of lattice points in its conventional cell.
+2. Change a cell parameter and observe the volume.
+3. Compare cP, cI and cF: coordination number and APF depend on the point-lattice geometry.
+4. Display (100), (110) and (111); change index signs and discuss orientation.
+5. Introduce point defects and discuss why real materials are not perfect crystals.
+
+### Mathematical model
+
+The metric parameters are the lengths a, b, c and interaxial angles α = ∠(b,c), β = ∠(c,a), γ = ∠(a,b). With a along x and b in the xy plane:
+
+\[
+\mathbf a=(a,0,0),\quad \mathbf b=(b\cos\gamma,b\sin\gamma,0),
+\]
+\[
+\mathbf c=\left(c\cos\beta,\;c\frac{\cos\alpha-\cos\beta\cos\gamma}{\sin\gamma},\;c_z\right),\quad c_z=\sqrt{c^2-c_x^2-c_y^2}.
+\]
+
+Fractional-to-Cartesian transformation:
+
+\[
+\mathbf r=x\mathbf a+y\mathbf b+z\mathbf c.
+\]
+
+Conventional cell volume:
+
+\[
+V=|\mathbf a\cdot(\mathbf b\times\mathbf c)|=abc\sqrt{1-\cos^2\alpha-\cos^2\beta-\cos^2\gamma+2\cos\alpha\cos\beta\cos\gamma}.
+\]
+
+A Miller family is represented in fractional coordinates by \(hx+ky+lz=C\). The viewer chooses C so that one representative plane passes through the cell centre.
+
+For the hard-sphere model, r = d\_nn/2 and:
+
+\[
+APF=\frac{N(4\pi r^3/3)}{V}.
+\]
+
+For ideal cubic cells, the engine recovers SC = π/6 ≈ 0.524, BCC = √3π/8 ≈ 0.680 and FCC = π/(3√2) ≈ 0.740.
+
+### Model boundaries / Epistemological boundaries
+
+This project is a **static geometric idealization**, not molecular dynamics or a DFT calculation.
+
+- Lattice sites do not vibrate in this model. At temperatures above 0 K atoms undergo thermal motion; phonon physics is not implemented.
+- Hard spheres are a geometrical convention. Electron density has no hard boundary, and APF relies on identical spheres touching at the nearest-neighbour distance.
+- A Bravais lattice is a periodic point set. A real crystal structure also needs an **atomic basis (motif)**; lattice points must not automatically be equated with atoms in a chemical structure.
+- HCP is a two-atom-basis structure on a hexagonal Bravais lattice, not a fifteenth Bravais lattice.
+- Defects are schematic markers. Formation energies, atomic relaxation, equilibrium concentrations, mobility and elastic fields are not calculated.
+- Dislocations, surfaces, twins, grain boundaries and polycrystalline microstructure are not represented.
+- The Miller cut is an orientation aid; rigorous planar-density calculation for arbitrary multi-atom bases and metrics is not yet implemented.
+
+Use the lab to learn geometry and vocabulary, not as a substitute for diffraction, microscopy, crystallographic refinement or physical simulation.
+
+### Run and test
+
+```bash
+python3 -m http.server 8000
+node --test tests/*.test.js
+python3 -m unittest -v test_lattice.py
+```
+
+Open `http://localhost:8000`. No package manager, runtime library or build step is required.
+
+### Architecture
+
+`index.html`, `app.css`, `app.js` are the interface and Canvas viewer; `lattice-core.js` is the browser/Node geometry engine; `lattice_core.py` is the standard-library Python reference implementation; `test_lattice.py` and `tests/*.test.js` test the calculations and repository integrity. GitHub Pages deployment is defined in `.github/workflows/pages.yml`.
+
+### Scientific references
+
+See the numbered references in the Spanish section. Key DOI records are Burzlaff & Zimmermann (2006), [10.1107/97809553602060000517](https://doi.org/10.1107/97809553602060000517); Grimmer (2015), [10.1107/S2053273314027351](https://doi.org/10.1107/S2053273314027351); Benz & Neumann (2014), [10.1002/9783527689248.ch4](https://doi.org/10.1002/9783527689248.ch4); and Cambridge University Press (2008), [10.1017/CBO9780511804892.006](https://doi.org/10.1017/CBO9780511804892.006).
+
+---
+
+## Français
+
+### Que permet-il d’explorer ?
+
+Crystal-Lattice-Lab est un laboratoire pédagogique visuel qui relie la symétrie cristalline à la géométrie des matériaux. Il fait le lien entre l’atome isolé et la matière macroscopique en montrant la répétition tridimensionnelle d’un réseau et le rôle des plans et des défauts.
+
+### Fonctionnalités
+
+- **14 réseaux de Bravais :** uniquement les combinaisons cristallographiques valides : aP ; mP, mC ; oP, oC, oI, oF ; tP, tI ; hP ; hR ; cP, cI, cF.
+- **Paramètres métriques :** modification de a, b, c et α, β, γ avec contraintes de symétrie.
+- **Visualiseur 3D spécifique :** Canvas 2D, projection orthographique, rotation par glissement, supermailles de 1×1×1 à 3×3×3, sphères ou armature.
+- **Plans de Miller :** coupe illustrative (hkl), indices négatifs compris.
+- **Défauts ponctuels schématiques :** lacune, interstitiel et substitutionnel.
+- **Télémétrie :** volume de maille, nœuds du réseau par maille conventionnelle, nombre de coordination, distance au plus proche voisin et facteur de compactage des sphères dures.
+- **Interface ES / FR / EN**, thème sombre par défaut et thème clair.
+
+### Séquence pédagogique
+
+1. Choisir un réseau et demander aux élèves de prédire le nombre de nœuds dans la maille conventionnelle.
+2. Modifier un paramètre et observer le volume.
+3. Comparer cP, cI et cF : coordination et facteur de compactage dépendent de la géométrie.
+4. Afficher (100), (110) et (111), puis changer les signes des indices.
+5. Introduire des défauts et discuter les limites du cristal parfait.
+
+### Modèle mathématique
+
+Les paramètres métriques sont les longueurs a, b, c et les angles α = ∠(b,c), β = ∠(c,a), γ = ∠(a,b). En plaçant a sur x et b dans le plan xy :
+
+\[
+\mathbf a=(a,0,0),\quad \mathbf b=(b\cos\gamma,b\sin\gamma,0),
+\]
+\[
+\mathbf c=\left(c\cos\beta,\;c\frac{\cos\alpha-\cos\beta\cos\gamma}{\sin\gamma},\;c_z\right),\quad c_z=\sqrt{c^2-c_x^2-c_y^2}.
+\]
+
+Transformation des coordonnées fractionnaires en coordonnées cartésiennes :
+
+\[
+\mathbf r=x\mathbf a+y\mathbf b+z\mathbf c.
+\]
+
+Volume de la maille conventionnelle :
+
+\[
+V=|\mathbf a\cdot(\mathbf b\times\mathbf c)|=abc\sqrt{1-\cos^2\alpha-\cos^2\beta-\cos^2\gamma+2\cos\alpha\cos\beta\cos\gamma}.
+\]
+
+Une famille de plans de Miller est représentée en coordonnées fractionnaires par \(hx+ky+lz=C\). Le visualiseur choisit C afin qu’un plan représentatif traverse le centre de la maille.
+
+Dans le modèle des sphères dures, r = d\_nn/2 et :
+
+\[
+FEA=\frac{N(4\pi r^3/3)}{V}.
+\]
+
+Pour les mailles cubiques idéales, le moteur retrouve SC = π/6 ≈ 0,524, BCC = √3π/8 ≈ 0,680 et FCC = π/(3√2) ≈ 0,740.
+
+### Limites du modèle / frontières épistémologiques
+
+Ce projet est une **idéalisation géométrique statique**, et non une dynamique moléculaire ou un calcul DFT.
+
+- Les sites du réseau ne vibrent pas dans ce modèle. Au-dessus de 0 K, les atomes sont en mouvement thermique ; les phonons ne sont pas simulés.
+- Les sphères dures sont une convention géométrique. La densité électronique n’a pas de frontière dure ; le FEA suppose des sphères identiques en contact à la distance du plus proche voisin.
+- Un réseau de Bravais est un ensemble périodique de points. Une structure cristalline réelle nécessite aussi une **base atomique (motif)** ; les nœuds du réseau ne sont donc pas automatiquement des atomes chimiques.
+- HCP est une structure à deux atomes par base sur un réseau de Bravais hexagonal, et non un quinzième réseau de Bravais.
+- Les défauts sont des marqueurs schématiques. Les énergies de formation, relaxations atomiques, concentrations d’équilibre, mobilités et champs élastiques ne sont pas calculés.
+- Les dislocations, surfaces, macles, joints de grains et microstructures polycristallines ne sont pas représentés.
+- La coupe de Miller aide à visualiser l’orientation ; le calcul rigoureux de densité planaire pour toute base multiatomique et toute métrique n’est pas encore implémenté.
+
+Utiliser ce laboratoire pour apprendre la géométrie et le vocabulaire, et non comme substitut à la diffraction, la microscopie, l’affinement cristallographique ou la simulation physique.
+
+### Lancement et tests
+
+```bash
+python3 -m http.server 8000
+node --test tests/*.test.js
+python3 -m unittest -v test_lattice.py
+```
+
+Ouvrir `http://localhost:8000`. Aucun gestionnaire de paquets ni dépendance d’exécution n’est nécessaire.
+
+### Architecture
+
+`index.html`, `app.css`, `app.js` contiennent l’interface et le visualiseur Canvas ; `lattice-core.js` est le moteur géométrique utilisé par le navigateur et Node ; `lattice_core.py` est l’implémentation Python standard de référence ; `test_lattice.py` et `tests/*.test.js` vérifient les calculs et l’intégrité du dépôt. Le déploiement GitHub Pages est décrit dans `.github/workflows/pages.yml`.
+
+### Références scientifiques
+
+Voir la bibliographie numérotée dans la section espagnole. DOI principaux : Burzlaff & Zimmermann (2006), [10.1107/97809553602060000517](https://doi.org/10.1107/97809553602060000517) ; Grimmer (2015), [10.1107/S2053273314027351](https://doi.org/10.1107/S2053273314027351) ; Benz & Neumann (2014), [10.1002/9783527689248.ch4](https://doi.org/10.1002/9783527689248.ch4) ; Cambridge University Press (2008), [10.1017/CBO9780511804892.006](https://doi.org/10.1017/CBO9780511804892.006).
+
+---
+
+## Contribution
+
+Issues and pull requests are welcome. Keep the application dependency-free, document scientific assumptions, and add tests for any new lattice or metric formula.
+
+## License and contact
+
+Copyright (C) 2026 Pedro Sordo Martínez. Distributed under the GNU Affero General Public License v3.0 or later. See [`LICENSE`](LICENSE).
+
+Project: [github.com/amurlaniakea/Crystal-Lattice-Lab](https://github.com/amurlaniakea/cristalograf-lab) · Blog: [dev.to/magopredator](https://dev.to/magopredator)

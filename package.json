@@ -1,0 +1,11 @@
+{
+  "name": "cristalograf-lab",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Dependency-free interactive crystallography field lab",
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "test:python": "python3 -m unittest -v test_lattice.py"
+  }
+}

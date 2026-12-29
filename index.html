@@ -1,0 +1,144 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later
+     Copyright (C) 2026 Pedro Sordo Martínez -->
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a1220">
+  <meta name="description" content="Laboratorio didáctico interactivo para explorar las 14 redes de Bravais, los planos de Miller y los defectos cristalinos.">
+  <title>Crystal-Lattice-Lab · Interactive crystallography</title>
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="Crystal-Lattice-Lab home">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span><strong>CRYSTAL</strong><small>LATTICE LAB</small></span>
+      </a>
+      <div class="top-meta"><span class="eyebrow" data-i18n="topEyebrow">SOLID STATE · INTERACTIVE FIELD LAB</span><span class="live-dot"></span><span data-i18n="localModel">LOCAL MODEL</span></div>
+      <div class="top-actions">
+        <label class="select-wrap" aria-label="Language"><span class="sr-only" data-i18n="language">Language</span>
+          <select id="language" aria-label="Language selector"><option value="es">ES</option><option value="fr">FR</option><option value="en">EN</option></select>
+        </label>
+        <button id="theme-toggle" class="icon-button" type="button" aria-label="Toggle light and dark theme" title="Toggle theme">☼</button>
+        <a class="github-link" href="https://github.com/amurlaniakea/cristalograf-lab" target="_blank" rel="noreferrer"><span aria-hidden="true">↗</span> <span data-i18n="sourceCode">Source code</span></a>
+      </div>
+    </header>
+
+    <main id="top" class="workspace">
+      <aside class="left-column">
+        <section class="panel control-panel">
+          <div class="panel-heading"><div><span class="eyebrow" data-i18n="explorer">EXPLORER 01</span><h1 data-i18n="latticeExplorer">Lattice explorer</h1></div><span class="step-index">01 / 03</span></div>
+          <label class="field-label" for="bravais-select" data-i18n="bravaisType">Bravais lattice</label>
+          <select id="bravais-select" class="full-select">
+            <option value="cI">cI · Cubic body-centred</option>
+            <option value="cP">cP · Cubic primitive</option>
+            <option value="cF">cF · Cubic face-centred</option>
+            <option value="tP">tP · Tetragonal primitive</option>
+            <option value="tI">tI · Tetragonal body-centred</option>
+            <option value="oP">oP · Orthorhombic primitive</option>
+            <option value="oC">oC · Orthorhombic C-centred</option>
+            <option value="oI">oI · Orthorhombic body-centred</option>
+            <option value="oF">oF · Orthorhombic face-centred</option>
+            <option value="hP">hP · Hexagonal primitive</option>
+            <option value="hR">hR · Rhombohedral (hexagonal axes)</option>
+            <option value="mP">mP · Monoclinic primitive</option>
+            <option value="mC">mC · Monoclinic C-centred</option>
+            <option value="aP">aP · Triclinic primitive</option>
+          </select>
+          <div class="basis-control" id="basis-control">
+            <label class="field-label" for="basis-select" data-i18n="basisMotif">Atomic basis / motif</label>
+            <select id="basis-select" class="full-select">
+              <option value="bravais" data-i18n="bravaisPoints">Bravais lattice points only</option>
+              <option value="hcp" data-i18n="hcpBasis">HCP basis · 2 atoms</option>
+            </select>
+            <p class="hint" data-i18n="hcpBasisHint">HCP is a two-atom crystal structure on an hP Bravais lattice.</p>
+          </div>
+          <div class="system-chip-row"><span id="system-chip" class="system-chip">CUBIC SYSTEM</span><span id="centering-chip" class="muted-micro">I · BODY CENTRED</span></div>
+
+          <div class="subheading"><span data-i18n="cellParameters">Cell parameters</span><span class="unit-note">Å / °</span></div>
+          <div class="parameter-grid" id="parameter-grid">
+            <label class="parameter"><span>a</span><input id="param-a" type="range" min="0.2" max="10" step="0.1" value="1.0"><small id="value-a">1.0 Å</small></label>
+            <label class="parameter"><span>b</span><input id="param-b" type="range" min="0.2" max="10" step="0.1" value="1.0"><small id="value-b">1.0 Å</small></label>
+            <label class="parameter"><span>c</span><input id="param-c" type="range" min="0.2" max="10" step="0.1" value="1.0"><small id="value-c">1.0 Å</small></label>
+            <label class="parameter angle"><span>α</span><input id="param-alpha" type="range" min="30" max="150" step="1" value="90"><small id="value-alpha">90 °</small></label>
+            <label class="parameter angle"><span>β</span><input id="param-beta" type="range" min="30" max="150" step="1" value="90"><small id="value-beta">90 °</small></label>
+            <label class="parameter angle"><span>γ</span><input id="param-gamma" type="range" min="30" max="150" step="1" value="90"><small id="value-gamma">90 °</small></label>
+          </div>
+          <div class="subheading"><span data-i18n="displayMode">Display mode</span></div>
+          <div class="segmented" role="group" aria-label="Atom display mode">
+            <button type="button" class="segment active" data-render="spheres" data-i18n="hardSpheres">Hard spheres</button>
+            <button type="button" class="segment" data-render="wire" data-i18n="wireframe">Wireframe</button>
+          </div>
+          <div class="range-row"><label for="supercell" data-i18n="supercell">Supercell</label><output id="supercell-value">2 × 2 × 2</output></div>
+          <input id="supercell" class="range" type="range" min="1" max="3" step="1" value="2">
+          <p class="hint" data-i18n="latticeHint">The 14 valid combinations are shown; centring options are constrained by crystal family.</p>
+        </section>
+
+        <section class="panel tool-panel">
+          <div class="panel-heading compact"><div><span class="eyebrow" data-i18n="geometryTool">GEOMETRY TOOL 02</span><h2 data-i18n="millerPlanes">Miller planes</h2></div><span class="mini-icon">⌗</span></div>
+          <div class="miller-grid">
+            <label><span>h</span><input id="miller-h" type="number" step="1" value="1"></label>
+            <label><span>k</span><input id="miller-k" type="number" step="1" value="1"></label>
+            <label><span>l</span><input id="miller-l" type="number" step="1" value="1"></label>
+          </div>
+          <div class="plane-readout"><span class="plane-symbol">( <b id="plane-h">1</b> <b id="plane-k">1</b> <b id="plane-l">1</b> )</span><span class="plane-status" data-i18n="planeThroughCell">CUT THROUGH CELL</span></div>
+          <label class="check-row"><input id="show-plane" type="checkbox" checked><span data-i18n="showPlane">Show translucent plane</span></label>
+          <p class="hint" data-i18n="millerHint">The plane is positioned through the cell centre to make its orientation visible. Negative indices are supported.</p>
+        </section>
+
+        <section class="panel tool-panel defect-panel">
+          <div class="panel-heading compact"><div><span class="eyebrow" data-i18n="imperfectionTool">IMPERFECTION TOOL 03</span><h2 data-i18n="crystalDefects">Crystal defects</h2></div><span class="mini-icon">◌</span></div>
+          <div class="defect-buttons">
+            <button type="button" class="defect-button" data-defect="vacancy"><span class="defect-glyph vacancy-glyph">○</span><span data-i18n="vacancy">Vacancy</span></button>
+            <button type="button" class="defect-button" data-defect="interstitial"><span class="defect-glyph interstitial-glyph">＋</span><span data-i18n="interstitial">Interstitial</span></button>
+            <button type="button" class="defect-button" data-defect="substitutional"><span class="defect-glyph substitution-glyph">◉</span><span data-i18n="substitutional">Substitutional</span></button>
+          </div>
+          <div class="defect-state" id="defect-state" data-i18n="idealCrystal">IDEAL CRYSTAL · NO DEFECT</div>
+          <button type="button" class="text-button" id="clear-defect" data-i18n="clearDefect">↺ Reset to ideal lattice</button>
+          <p class="hint" data-i18n="defectHint">One deterministic illustrative defect is inserted near the supercell centre; no relaxation or energetics are simulated.</p>
+        </section>
+      </aside>
+
+      <section class="center-column">
+        <section class="panel viewer-panel">
+          <div class="viewer-header"><div><span class="eyebrow" data-i18n="liveViewport">LIVE VIEWPORT</span><h2 data-i18n="unitCellView">Unit cell visualization</h2></div><div class="view-actions"><span class="axis-key"><i class="axis-a"></i>a <i class="axis-b"></i>b <i class="axis-c"></i>c</span><button type="button" id="reset-view" class="small-button" data-i18n="resetView">Reset view</button></div></div>
+          <div class="canvas-wrap">
+            <canvas id="lattice-canvas" aria-label="Interactive three-dimensional lattice visualisation. Drag to rotate."></canvas>
+            <div class="canvas-corner top-left"><span class="corner-tag" id="cell-code">cI / I</span><span id="cell-description" data-i18n="cubicBody">Cubic · body-centred</span></div>
+            <div class="canvas-corner bottom-left"><span class="drag-indicator">⤧</span><span data-i18n="dragToRotate">DRAG TO ROTATE</span></div>
+            <div class="canvas-corner bottom-right"><span class="render-dot"></span><span id="render-label" data-i18n="hardSphereRender">HARD-SPHERE RENDER</span></div>
+            <div class="canvas-watermark">CL<span>/</span>LAB</div>
+          </div>
+          <div class="viewer-footer"><div class="legend"><span><i class="legend-dot atom-dot"></i><span data-i18n="latticeNode">Lattice node</span></span><span><i class="legend-dot plane-dot"></i><span data-i18n="millerPlaneLegend">Miller plane</span></span><span><i class="legend-dot defect-dot"></i><span data-i18n="pointDefect">Point defect</span></span></div><div class="viewer-scale"><span data-i18n="projection">ORTHOGRAPHIC PROJECTION</span><span class="scale-line"></span><b id="scale-label">1.0 Å</b></div></div>
+        </section>
+        <div class="lower-grid">
+          <section class="panel insight-card"><span class="eyebrow" data-i18n="conceptNote">CONCEPT NOTE</span><h3 data-i18n="perfectModel">A perfect lattice is a useful fiction.</h3><p data-i18n="perfectModelText">A Bravais lattice describes translational order. Real crystals add an atomic basis, thermal motion, impurities, dislocations and grain boundaries.</p><a href="https://dictionary.iucr.org/Bravais_lattice" target="_blank" rel="noreferrer" data-i18n="readIUCr">Explore IUCr definition ↗</a></section>
+          <section class="panel equation-card"><span class="eyebrow" data-i18n="mathUnderHood">MATH UNDER THE HOOD</span><div class="equation">V = <span>abc</span> √<span class="radicand">1 − cos²α − cos²β − cos²γ<br>+ 2 cos α cos β cos γ</span></div><p data-i18n="volumeEquation">Conventional unit-cell volume from metric parameters.</p></section>
+        </div>
+      </section>
+
+      <aside class="right-column">
+        <section class="panel telemetry-panel">
+          <div class="panel-heading"><div><span class="eyebrow" data-i18n="telemetry">TELEMETRY</span><h2 data-i18n="liveMetrics">Live metrics</h2></div><span class="pulse-tag"><i></i><span data-i18n="calculated">CALCULATED</span></span></div>
+          <div class="metric-primary"><div><span data-i18n="unitCellVolume">UNIT CELL VOLUME</span><strong id="metric-volume">1.000</strong><small>Å³</small></div><div class="metric-graphic" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div></div>
+          <div class="metric-list">
+            <div class="metric-row"><span id="points-label" data-i18n="latticePoints">Lattice points / cell</span><strong id="metric-points">2</strong></div>
+            <div class="metric-row"><span data-i18n="coordination">Coordination number</span><strong id="metric-coordination">8</strong></div>
+            <div class="metric-row"><span data-i18n="nearestDistance">Nearest-neighbour distance</span><strong id="metric-nearest">0.866 Å</strong></div>
+          </div>
+          <div class="packing-block"><div class="packing-head"><span data-i18n="packingFactor">ATOMIC PACKING FACTOR</span><strong id="metric-apf">0.680</strong></div><div class="packing-track"><span id="packing-fill" style="width:68%"></span></div><div class="packing-foot"><span data-i18n="occupiedVolume">Occupied fraction in hard-sphere model</span><span id="metric-apf-percent">68.0%</span></div></div>
+          <p class="metric-note" data-i18n="metricNote">APF assumes identical hard spheres touching at the nearest-neighbour distance. It is not a measured porosity.</p>
+        </section>
+        <section class="panel coordinate-panel"><div class="panel-heading compact"><div><span class="eyebrow" data-i18n="coordinateSystem">COORDINATE SYSTEM</span><h2 data-i18n="basisVectors">Basis vectors</h2></div></div><div class="vector-row"><span class="vector-label vec-a">a</span><code id="vector-a">(1.00, 0.00, 0.00)</code></div><div class="vector-row"><span class="vector-label vec-b">b</span><code id="vector-b">(0.00, 1.00, 0.00)</code></div><div class="vector-row"><span class="vector-label vec-c">c</span><code id="vector-c">(0.00, 0.00, 1.00)</code></div><div class="coord-foot"><span data-i18n="cartesianBasis">Cartesian representation · Å</span><button id="copy-vectors" type="button" class="copy-button" data-i18n="copy">COPY</button></div></section>
+        <section class="panel model-boundary"><div class="boundary-icon">ⓘ</div><div><strong data-i18n="modelBoundary">Model boundary</strong><p data-i18n="boundaryText">Static geometry only. No phonons, electron density, DFT, interatomic forces or grain-boundary networks.</p></div></section>
+      </aside>
+    </main>
+
+    <footer class="site-footer"><div class="footer-left"><span class="footer-mark">CRYSTAL-LATTICE-LAB</span><span data-i18n="footerCredit">An open educational field lab for crystallography.</span></div><div class="footer-links"><a href="https://github.com/amurlaniakea/cristalograf-lab" target="_blank" rel="noreferrer" data-i18n="repository">Repository</a><a href="README.md" data-i18n="documentation">Documentation</a><a href="https://dev.to/magopredator" target="_blank" rel="noreferrer"><b class="signature-green">MagoPredator</b> <b class="signature-red">SPAIN</b></a></div><div class="footer-motto">«Tecnósfera al servicio de la Biósfera.» <span>·</span> «La Paz Es El Camino.»</div><div class="copyright">© 2026 Pedro Sordo Martínez · AGPL-3.0-or-later</div></footer>
+  </div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
