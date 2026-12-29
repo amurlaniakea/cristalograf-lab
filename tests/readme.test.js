@@ -52,3 +52,29 @@ test('binary phase guide derives tie-line and lever-rule equations in all three 
   assert.match(guide, /10\.1007\/s11837-997-0024-5/);
   assert.match(guide, /10\.3390\/met14111266/);
 });
+
+
+test('README documents TTT/CCT, martensite and tempering in ES, EN and FR', async () => {
+  const readme = await read('../README.md');
+  for (const phrase of ['Cinética y tratamientos térmicos','Steel kinetics and heat treatment','Cinétique et traitements thermiques']) assert.ok(readme.includes(phrase));
+  assert.ok(readme.includes(String.raw`f_M=1-\exp[-\alpha(M_s-T)]`));
+  for (const file of ['heat-treatment.js','heat-treatment-ui.js','heat-treatment.css','docs/heat-treatment-guide.md']) assert.ok(readme.includes(file));
+});
+
+test('TTT/CCT guide documents empirical martensite scope and no grade-specific data claim', async () => {
+  const guide = await read('../docs/heat-treatment-guide.md');
+  for (const language of ['## Español','## English','## Français']) assert.ok(guide.includes(language));
+  assert.match(guide, /10\.1016\/0001-6160\(59\)90170-1/);
+  assert.match(guide, /10\.31399\/asm\.tb\.phtbp\.t59310163/);
+  assert.match(guide, /do not represent a steel composition, grade or published dilatometry dataset/i);
+});
+
+test('README reference numbering is continuous and model limits are synchronized in ES, EN and FR', async () => {
+  const readme = await read('../README.md');
+  const start = readme.indexOf('### Referencias científicas y fuentes');
+  const end = readme.indexOf('### GitHub Pages', start);
+  const section = readme.slice(start, end);
+  const numbers = [...section.matchAll(/^(\d+)\. /gm)].map(match => Number(match[1]));
+  assert.deepEqual(numbers, Array.from({length: numbers.length}, (_, index) => index + 1));
+  for (const phrase of ['TTT/CCT envelopes are schematic','Les enveloppes TTT/CCT sont schématiques']) assert.ok(readme.includes(phrase));
+});
