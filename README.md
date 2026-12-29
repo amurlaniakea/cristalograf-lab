@@ -34,6 +34,11 @@ Crystal-Lattice-Lab es un laboratorio visual para conectar la simetría cristali
 - **Telemetría:** volumen de celda, nodos de red por celda, número de coordinación, distancia al vecino más próximo y factor de empaquetamiento atómico (FEA) para el modelo de esferas rígidas.
 - **Interfaz ES / FR / EN**, modo oscuro inicial y modo claro.
 - **Guía interactiva de las 14 redes:** simetría, centrado, conteo de nodos, observaciones y ejemplos materiales por fase; guía de Miller traducida.
+- **Exploración 3D ampliada:** controles de giro e inclinación, zoom y superceldas con motivos atómicos sin solapamientos.
+- **Cinco fichas estructurales documentadas:** Cu, α-Fe, Mg, Si y NaCl, con grupo espacial, base, coordinación y condiciones de referencia.
+- **Prácticas guiadas ES / FR / EN:** cuatro preguntas autocorregibles con explicación, sobre redes, bases, coordinación y vacantes.
+
+Los parámetros y fuentes de cada ficha se detallan en [Ejemplos de materiales](docs/material-examples.md).
 
 ### Uso en el aula
 
@@ -124,6 +129,7 @@ python3 -m unittest -v test_lattice.py
 
 - `index.html`, `app.css`, `app.js`: interfaz y visor Canvas 2D sin dependencias externas.
 - `lattice-core.js`: motor geométrico ES module utilizado por la interfaz y tests de Node.
+- `materials.js` y `docs/material-examples.md`: presets estructurales con procedencia documentada y prácticas guiadas trilingües.
 - `lattice_core.py`: implementación de referencia Python estándar para cálculos y tests científicos básicos.
 - `test_lattice.py`: pruebas `unittest`.
 - `tests/*.test.js`: pruebas nativas del motor y de integridad del repositorio.
@@ -165,6 +171,11 @@ Crystal-Lattice-Lab is a visual teaching lab linking crystal symmetry to the geo
 - **Telemetry:** cell volume, lattice points per conventional cell, coordination number, nearest-neighbour distance and hard-sphere atomic packing factor (APF).
 - **ES / FR / EN interface**, dark default and light theme.
 - **Interactive guide to all 14 lattices:** symmetry, centring, point counts, observations and phase-specific material examples; translated Miller walkthrough.
+- **Enhanced 3D exploration:** rotation and tilt controls, zoom and motif-bearing supercells without overlapping sites.
+- **Five documented structure cards:** Cu, α-Fe, Mg, Si and NaCl, with space group, basis, coordination and reference conditions.
+- **Guided ES / FR / EN practice:** four self-checking questions with explanations about lattices, bases, coordination and vacancies.
+
+Reference parameters and sources are listed in [Material examples](docs/material-examples.md).
 
 ### Classroom sequence
 
@@ -235,7 +246,7 @@ Open `http://localhost:8000`. No package manager, runtime library or build step 
 
 ### Architecture
 
-`index.html`, `app.css`, `app.js` are the interface and Canvas viewer; `lattice-core.js` is the browser/Node geometry engine; `lattice_core.py` is the standard-library Python reference implementation; `test_lattice.py` and `tests/*.test.js` test the calculations and repository integrity. GitHub Pages deployment is defined in `.github/workflows/pages.yml`.
+`index.html`, `app.css`, `app.js` are the interface and Canvas viewer; `lattice-core.js` is the browser/Node geometry engine; `lattice_core.py` is the standard-library Python reference implementation; `materials.js` stores the documented material presets and multilingual practice content; `docs/material-examples.md` records their provenance; `test_lattice.py` and `tests/*.test.js` test the calculations and repository integrity. GitHub Pages deployment is defined in `.github/workflows/pages.yml`.
 
 ### Scientific references
 
@@ -259,6 +270,11 @@ Crystal-Lattice-Lab est un laboratoire pédagogique visuel qui relie la symétri
 - **Télémétrie :** volume de maille, nœuds du réseau par maille conventionnelle, nombre de coordination, distance au plus proche voisin et facteur de compactage des sphères dures.
 - **Interface ES / FR / EN**, thème sombre par défaut et thème clair.
 - **Guide interactif des 14 réseaux :** symétrie, centrage, comptage des nœuds, observations et exemples matériels par phase ; guide de Miller traduit.
+- **Exploration 3D améliorée :** commandes de rotation et d’inclinaison, zoom et supermailles avec motifs atomiques sans chevauchement.
+- **Cinq fiches structurales documentées :** Cu, α-Fe, Mg, Si et NaCl, avec groupe spatial, base, coordination et conditions de référence.
+- **Exercices guidés ES / FR / EN :** quatre questions autocorrigées avec explications sur les réseaux, les bases, la coordination et les lacunes.
+
+Les paramètres et les sources sont détaillés dans [Exemples de matériaux](docs/material-examples.md).
 
 ### Séquence pédagogique
 
@@ -329,7 +345,7 @@ Ouvrir `http://localhost:8000`. Aucun gestionnaire de paquets ni dépendance d�
 
 ### Architecture
 
-`index.html`, `app.css`, `app.js` contiennent l’interface et le visualiseur Canvas ; `lattice-core.js` est le moteur géométrique utilisé par le navigateur et Node ; `lattice_core.py` est l’implémentation Python standard de référence ; `test_lattice.py` et `tests/*.test.js` vérifient les calculs et l’intégrité du dépôt. Le déploiement GitHub Pages est décrit dans `.github/workflows/pages.yml`.
+`index.html`, `app.css`, `app.js` contiennent l’interface et le visualiseur Canvas ; `lattice-core.js` est le moteur géométrique utilisé par le navigateur et Node ; `lattice_core.py` est l’implémentation Python standard de référence ; `materials.js` contient les exemples structuraux documentés et les exercices trilingues ; `docs/material-examples.md` indique leur provenance ; `test_lattice.py` et `tests/*.test.js` vérifient les calculs et l’intégrité du dépôt. Le déploiement GitHub Pages est décrit dans `.github/workflows/pages.yml`.
 
 ### Références scientifiques
 

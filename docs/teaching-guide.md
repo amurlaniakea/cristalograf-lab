@@ -57,6 +57,8 @@ Los símbolos P, I, F, C y R describen traslaciones de red. En nomenclatura inde
 
 **Cuidado con los ejemplos:** el azufre α tiene moléculas S₈ por celda convencional; no es una colección de esferas monoatómicas. HCP requiere una base de dos sitios sobre hP. En CsCl la red de Bravais es cúbica P con una base de dos especies, no cI; NaCl se describe como FCC más una base iónica. La estructura no se obtiene mirando solamente el dibujo de una celda.
 
+Para consultar parámetros de celda, coordenadas de base, condiciones experimentales y fuentes de los presets de Cu, α-Fe, Mg, Si y NaCl, véase [Ejemplos de materiales](material-examples.md).
+
 ### Lectura de los índices de Miller
 
 Para un plano cuyos interceptos son `a/h`, `b/k` y `c/l`, los índices son los recíprocos de los interceptos expresados en unidades de los vectores de red. En coordenadas fraccionarias:
@@ -118,6 +120,8 @@ Chalcanthite CuSO₄·5H₂O (P1, aP); baddeleyite ZrO₂ (P2₁/c, mP); gypsum 
 
 The phase and conditions matter. α-sulfur contains S₈ molecules in its conventional cell; HCP is a two-site basis on hP. CsCl is simple-cubic Bravais plus a two-species basis, not cI; NaCl is FCC plus an ionic basis.
 
+For the unit-cell parameters, basis coordinates, experimental conditions and sources behind the Cu, α-Fe, Mg, Si and NaCl presets, see [Material examples](material-examples.md).
+
 ### Miller indices
 
 For intercepts `a/h`, `b/k`, `c/l`, the indices are the reciprocals of the intercepts expressed in lattice-vector units. In fractional coordinates:
@@ -166,6 +170,8 @@ See the linked IUCr Miller-index dictionary and reciprocal-lattice pamphlet, the
 Chalcanthite CuSO₄·5H₂O (P1, aP) ; baddeleyite ZrO₂ (P2₁/c, mP) ; gypse CaSO₄·2H₂O (C2/c, mC) ; célestine SrSO₄ (Pnma, oP) ; uranium α (Cmcm, oC) ; soufre α S₈ (Fddd, oF) ; rutile TiO₂ (P4₂/mnm, tP) ; étain β (I4₁/amd, tI) ; magnésium HCP (hP avec une base de deux sites) ; calcite CaCO₃ (R-3c, hR) ; polonium α (cP) ; fer α et tungstène (cI) ; cuivre, aluminium et nickel (cF). Aucun matériau oI unique n’est attribué dans ce guide : vérifiez le réseau de translations du groupe spatial ou le fichier CIF au lieu de déduire le type à partir d’un dessin.
 
 La phase et les conditions comptent. Le soufre α contient des molécules S₈ dans sa maille conventionnelle ; HCP est une base à deux sites sur hP. CsCl est un réseau de Bravais cubique P avec une base de deux espèces, et non cI ; NaCl est FCC avec une base ionique.
+
+Pour les paramètres de maille, les coordonnées de base, les conditions expérimentales et les sources des exemples Cu, α-Fe, Mg, Si et NaCl, voir [Exemples de matériaux](material-examples.md).
 
 ### Indices de Miller
 

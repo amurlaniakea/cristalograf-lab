@@ -111,11 +111,31 @@
           <button type="button" class="text-button" id="clear-defect" data-i18n="clearDefect">↺ Reset to ideal lattice</button>
           <p class="hint" data-i18n="defectHint">One deterministic illustrative defect is inserted near the supercell centre; no relaxation or energetics are simulated.</p>
         </section>
+        <section class="panel materials-panel" aria-live="polite">
+          <div class="panel-heading compact"><div><span class="eyebrow" id="materials-eyebrow">MATERIALES REALES</span><h2 id="materials-heading">De la red al material</h2></div><span class="mini-icon">◆</span></div>
+          <p class="hint" id="materials-intro"></p>
+          <label class="field-label" for="material-select" id="material-select-label">Material de referencia</label>
+          <select id="material-select" class="full-select"><option value="">Selecciona un material…</option></select>
+          <div id="material-details" class="material-details" hidden>
+            <div class="material-title-row"><strong id="material-name"></strong><span id="material-bravais" class="learning-code"></span></div>
+            <p id="material-description" class="material-description"></p>
+            <p class="material-description"><strong id="material-basis-label">Base atómica / motivo</strong>: <span id="material-basis"></span></p>
+            <div class="material-facts">
+              <div><span id="material-spacegroup-label">Grupo espacial</span><b id="material-spacegroup"></b></div>
+              <div><span id="material-atoms-label">Átomos / celda</span><b id="material-atoms"></b></div>
+              <div><span id="material-coordination-label">Coordinación</span><b id="material-coordination"></b></div>
+              <div><span id="material-nearest-label">Primer vecino</span><b id="material-nearest"></b></div>
+            </div>
+            <p id="material-condition" class="material-condition"></p>
+            <p id="material-state" class="material-state"></p>
+            <a id="material-source" class="material-source" href="https://www.iucr.org/" target="_blank" rel="noreferrer">Fuente de datos ↗</a>
+          </div>
+        </section>
       </aside>
 
       <section class="center-column">
         <section class="panel viewer-panel">
-          <div class="viewer-header"><div><span class="eyebrow" data-i18n="liveViewport">LIVE VIEWPORT</span><h2 data-i18n="unitCellView">Unit cell visualization</h2></div><div class="view-actions"><span class="axis-key"><i class="axis-a"></i>a <i class="axis-b"></i>b <i class="axis-c"></i>c</span><button type="button" id="reset-view" class="small-button" data-i18n="resetView">Reset view</button></div></div>
+          <div class="viewer-header"><div><span class="eyebrow" data-i18n="liveViewport">LIVE VIEWPORT</span><h2 data-i18n="unitCellView">Unit cell visualization</h2></div><div class="view-actions"><span class="axis-key"><i class="axis-a"></i>a <i class="axis-b"></i>b <i class="axis-c"></i>c</span><div class="camera-tools" id="camera-tools" role="group" aria-label="Camera controls"><button type="button" class="camera-button" data-camera="left" aria-label="Rotate left" title="Rotate left">↶</button><button type="button" class="camera-button" data-camera="right" aria-label="Rotate right" title="Rotate right">↷</button><button type="button" class="camera-button" data-camera="up" aria-label="Tilt up" title="Tilt up">↑</button><button type="button" class="camera-button" data-camera="down" aria-label="Tilt down" title="Tilt down">↓</button></div><label class="zoom-control"><span id="zoom-label">Zoom</span><input id="zoom-slider" type="range" min="0.6" max="2" step="0.1" value="1" aria-label="Zoom level"><b id="zoom-value">1.0×</b></label><button type="button" id="reset-view" class="small-button" data-i18n="resetView">Reset view</button></div></div>
           <div class="canvas-wrap">
             <canvas id="lattice-canvas" aria-label="Interactive three-dimensional lattice visualisation. Drag to rotate."></canvas>
             <div class="canvas-corner top-left"><span class="corner-tag" id="cell-code">cI / I</span><span id="cell-description" data-i18n="cubicBody">Cubic · body-centred</span></div>
@@ -141,6 +161,14 @@
           <div class="material-caveat" id="material-caveat"></div>
           <div class="motif-callout"><strong id="motif-title">A lattice is not the whole structure</strong><p id="motif-text"></p></div>
         </section>
+        <section class="panel practice-panel" aria-live="polite">
+          <div class="panel-heading compact"><div><span class="eyebrow" id="practice-eyebrow">TALLER GUIADO</span><h2 id="practice-heading">Pon a prueba tu intuición</h2></div><span class="learning-code" id="practice-progress">1 / 4</span></div>
+          <p class="learning-intro" id="practice-intro"></p>
+          <h3 id="practice-question" class="practice-question"></h3>
+          <div id="practice-choices" class="practice-choices" role="group" aria-label="Answer choices"></div>
+          <div class="practice-actions"><button id="practice-check" type="button" class="small-button">Comprobar respuesta</button><button id="practice-next" type="button" class="small-button" disabled>Siguiente reto</button></div>
+          <p id="practice-feedback" class="practice-feedback" role="status" aria-live="polite"></p>
+        </section>
       </section>
 
       <aside class="right-column">
@@ -153,7 +181,7 @@
             <div class="metric-row"><span data-i18n="nearestDistance">Nearest-neighbour distance</span><strong id="metric-nearest">0.866 Å</strong></div>
           </div>
           <div class="packing-block"><div class="packing-head"><span data-i18n="packingFactor">ATOMIC PACKING FACTOR</span><strong id="metric-apf">0.680</strong></div><div class="packing-track"><span id="packing-fill" style="width:68%"></span></div><div class="packing-foot"><span data-i18n="occupiedVolume">Occupied fraction in hard-sphere model</span><span id="metric-apf-percent">68.0%</span></div></div>
-          <p class="metric-note" data-i18n="metricNote">APF assumes identical hard spheres touching at the nearest-neighbour distance. It is not a measured porosity.</p>
+          <p id="metric-note" class="metric-note" data-i18n="metricNote">APF assumes identical hard spheres touching at the nearest-neighbour distance. It is not a measured porosity.</p>
         </section>
         <section class="panel coordinate-panel"><div class="panel-heading compact"><div><span class="eyebrow" data-i18n="coordinateSystem">COORDINATE SYSTEM</span><h2 data-i18n="basisVectors">Basis vectors</h2></div></div><div class="vector-row"><span class="vector-label vec-a">a</span><code id="vector-a">(1.00, 0.00, 0.00)</code></div><div class="vector-row"><span class="vector-label vec-b">b</span><code id="vector-b">(0.00, 1.00, 0.00)</code></div><div class="vector-row"><span class="vector-label vec-c">c</span><code id="vector-c">(0.00, 0.00, 1.00)</code></div><div class="coord-foot"><span data-i18n="cartesianBasis">Cartesian representation · Å</span><button id="copy-vectors" type="button" class="copy-button" data-i18n="copy">COPY</button></div></section>
         <section class="panel model-boundary"><div class="boundary-icon">ⓘ</div><div><strong data-i18n="modelBoundary">Model boundary</strong><p data-i18n="boundaryText">Static geometry only. No phonons, electron density, DFT, interatomic forces or grain-boundary networks.</p></div></section>

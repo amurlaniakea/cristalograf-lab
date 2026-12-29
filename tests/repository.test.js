@@ -6,7 +6,7 @@ import {readFile} from 'node:fs/promises';
 
 const read=path=>readFile(new URL(path,import.meta.url),'utf8');
 test('code files carry the expected SPDX identifier and attribution',async()=>{
-  for(const path of ['../app.js','../learning-content.js','../lattice-core.js','../lattice_core.py','../test_lattice.py']){
+  for(const path of ['../app.js','../learning-content.js','../materials.js','../lattice-core.js','../lattice_core.py','../test_lattice.py']){
     const source=await read(path);
     assert.match(source,/SPDX-License-Identifier: AGPL-3\.0-or-later/);
     assert.match(source,/Pedro Sordo Martínez/);
@@ -34,4 +34,30 @@ test('license and citation metadata exist',async()=>{
   assert.match(license,/GNU AFFERO GENERAL PUBLIC LICENSE/);
   assert.match(citation,/family-names: \"Sordo Martínez\"/);
   assert.match(citation,/given-names: \"Pedro\"/);
+});
+
+test('material presets, multilingual practice and camera controls are integrated',async()=>{
+  const html=await read('../index.html');
+  const app=await read('../app.js');
+  const docs=await read('../docs/material-examples.md');
+  assert.match(html,/id=\"material-select\"/);
+  assert.match(html,/id=\"practice-check\"/);
+  assert.match(html,/data-camera=\"left\"/);
+  assert.match(html,/id=\"metric-note\"/);
+  for(const label of ['rotateLeft:', 'rotateRight:', 'tiltUp:', 'tiltDown:']) assert.equal((app.match(new RegExp(label,'g'))||[]).length,3);
+  for(const id of ['Cu','α-Fe','Mg','Si','NaCl']) assert.ok(docs.includes(id));
+  assert.match(docs,/10\.17188\/1204433/);
+});
+
+test('all literal DOM lookups resolve to unique HTML ids',async()=>{
+  const html=await read('../index.html');
+  const app=await read('../app.js');
+  const ids=[...html.matchAll(/\sid="([^"]+)"/g)].map(match=>match[1]);
+  assert.equal(new Set(ids).size,ids.length,'HTML ids must be unique');
+  const references=[...app.matchAll(/\$\('([^']+)'\)/g)].map(match=>match[1]);
+  for(const id of references) assert.ok(ids.includes(id),`missing HTML id: ${id}`);
+  for(const key of ['a','b','c','alpha','beta','gamma']){
+    assert.ok(ids.includes(`param-${key}`));
+    assert.ok(ids.includes(`value-${key}`));
+  }
 });

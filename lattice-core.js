@@ -92,16 +92,8 @@ export function calculateMetrics(code,p){
 }
 
 export function calculateHcpMetrics(p){
-  const vectors=latticeVectors(p), basis=[[0,0,0],[2/3,1/3,.5]], distances=[];
-  for(let i=-2;i<=2;i++) for(let j=-2;j<=2;j++) for(let k=-2;k<=2;k++) for(const q of basis){
-    const f=[i+q[0],j+q[1],k+q[2]];
-    if(Math.abs(f[0])+Math.abs(f[1])+Math.abs(f[2])<1e-10) continue;
-    distances.push(norm(fractionalToCartesian(f,vectors)));
-  }
-  distances.sort((a,b)=>a-b);
-  const nearest=distances[0],coordination=distances.filter(d=>Math.abs(d-nearest)<=Math.max(1e-8,nearest*1e-6)).length;
-  const volume=cellVolume(p),points=2,radius=nearest/2,apf=points*(4*Math.PI*radius**3/3)/volume;
-  return {volume,points,coordination,nearest,radius,apf};
+  const basis=[{position:[1/3,2/3,1/4],element:'Mg'},{position:[2/3,1/3,3/4],element:'Mg'}];
+  return crystalMetrics('hP',p,basis);
 }
 
 export function atomPositions(code,n=1){
@@ -109,6 +101,62 @@ export function atomPositions(code,n=1){
   const sites=centeringPositions(code),out=[];
   for(let i=0;i<n;i++) for(let j=0;j<n;j++) for(let k=0;k<n;k++) for(const q of sites) out.push([i+q[0],j+q[1],k+q[2]]);
   return out;
+}
+
+
+
+/* Expand a Bravais lattice by a crystallographic basis (motif).
+ * Basis positions are fractional coordinates in the conventional cell.
+ * Species metadata is retained for educational colour coding. */
+function expandedBasisSites(code,basis){
+  if(!Array.isArray(basis)||basis.length===0) throw new TypeError('A crystal basis must contain at least one site');
+  const centres=centeringPositions(code),normalised=basis.map((site,index)=>{
+    const position=site.position;
+    if(!Array.isArray(position)||position.length!==3||!position.every(Number.isFinite)||position.some(x=>x<0||x>=1)) throw new RangeError(`Invalid fractional basis position at index ${index}`);
+    if(typeof site.element!=='string'||!site.element.trim()) throw new TypeError(`Missing element label at basis index ${index}`);
+    const radiusScale=site.radiusScale??1;
+    if(!Number.isFinite(radiusScale)||radiusScale<=0) throw new RangeError(`Invalid radius scale at basis index ${index}`);
+    return {...site,position:[...position],radiusScale};
+  });
+  const sites=[];
+  for(const centre of centres) for(const site of normalised){
+    const position=centre.map((value,axis)=>{const sum=value+site.position[axis];return ((sum%1)+1)%1;});
+    const existing=sites.find(candidate=>candidate.position.every((value,axis)=>Math.abs(value-position[axis])<1e-8));
+    if(existing){
+      if(existing.element!==site.element) throw new RangeError('Different species cannot occupy the same crystallographic site');
+      continue;
+    }
+    sites.push({...site,position});
+  }
+  return sites;
+}
+
+export function crystalPositions(code,n=1,basis=[{position:[0,0,0],element:'X',color:'#62bfcf'}]){
+  if(!Number.isInteger(n)||n<1||n>3) throw new RangeError('Supercell size must be an integer from 1 to 3');
+  const sites=expandedBasisSites(code,basis),out=[];
+  for(let i=0;i<n;i++)for(let j=0;j<n;j++)for(let k=0;k<n;k++)for(const site of sites){
+    out.push({f:[i+site.position[0],j+site.position[1],k+site.position[2]],element:site.element,color:site.color||'#62bfcf',radiusScale:site.radiusScale});
+  }
+  return out;
+}
+
+/* Nearest shell for a basis-bearing structure, measured from the first basis
+ * site. A 1% tolerance groups nominal HCP neighbours when experimental c/a
+ * slightly splits their distances. */
+export function crystalMetrics(code,p,basis){
+  const vectors=latticeVectors(p),sites=expandedBasisSites(code,basis),origin=sites[0].position,distances=[];
+  for(let i=-2;i<=2;i++)for(let j=-2;j<=2;j++)for(let k=-2;k<=2;k++)for(const site of sites){
+    const f=[i+site.position[0]-origin[0],j+site.position[1]-origin[1],k+site.position[2]-origin[2]];
+    const distance=norm(fractionalToCartesian(f,vectors));
+    if(distance>1e-8)distances.push(distance);
+  }
+  distances.sort((a,b)=>a-b);
+  if(!distances.length) throw new RangeError('No neighbouring sites were generated');
+  const nearest=distances[0],coordination=distances.filter(distance=>distance<=nearest*1.01).length;
+  const volume=cellVolume(p),points=sites.length,radius=nearest/2;
+  const singleSpecies=new Set(sites.map(site=>site.element)).size===1;
+  const apf=singleSpecies?points*(4*Math.PI*radius**3/3)/volume:null;
+  return {volume,points,coordination,nearest,radius,apf};
 }
 
 export function millerPlane(h,k,l){
