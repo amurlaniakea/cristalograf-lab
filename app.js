@@ -4,6 +4,7 @@ import {BRAVAIS,defaultParameters,latticeVectors,calculateMetrics,calculateHcpMe
 import {MATERIALS,MATERIAL_COPY,PRACTICE} from './materials.js';
 import {LEARNING,millerTeaching} from './learning-content.js';
 import {DEFORMATION_COPY,dislocationGeometry,deformationProfile} from './deformation.js';
+import {initDiffractionPanel} from './diffraction-ui.js';
 
 const $=id=>document.getElementById(id);
 const translations={
@@ -198,4 +199,4 @@ $('theme-toggle').addEventListener('click',()=>{const html=document.documentElem
 $('copy-vectors').addEventListener('click',async()=>{if(!vectors)return;const text=vectors.map((v,i)=>`${'abc'[i]} = (${v.map(x=>fmt(x,5)).join(', ')}) Å`).join('\n');try{await navigator.clipboard.writeText(text);$('copy-vectors').textContent='OK';setTimeout(()=>$('copy-vectors').textContent=t('copy'),1100);}catch{$('copy-vectors').textContent='—';}});
 canvas.addEventListener('pointerdown',e=>{state.drag={x:e.clientX,y:e.clientY,id:e.pointerId};canvas.setPointerCapture(e.pointerId);});canvas.addEventListener('pointermove',e=>{if(!state.drag)return;const dx=e.clientX-state.drag.x,dy=e.clientY-state.drag.y;state.drag={x:e.clientX,y:e.clientY,id:e.pointerId};state.yaw+=dx*.009;state.pitch=Math.max(-1.35,Math.min(1.35,state.pitch+dy*.009));drawScene();});canvas.addEventListener('pointerup',()=>{state.drag=null;});canvas.addEventListener('pointercancel',()=>{state.drag=null;});
 window.addEventListener('resize',drawScene);const resizeObserver=new ResizeObserver(drawScene);resizeObserver.observe(canvas);
-updateLanguage();syncParameters();updateAll();
+updateLanguage();syncParameters();updateAll();initDiffractionPanel();

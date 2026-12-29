@@ -6,7 +6,7 @@ import {readFile} from 'node:fs/promises';
 
 const read=path=>readFile(new URL(path,import.meta.url),'utf8');
 test('code files carry the expected SPDX identifier and attribution',async()=>{
-  for(const path of ['../app.js','../learning-content.js','../materials.js','../deformation.js','../lattice-core.js','../lattice_core.py','../test_lattice.py']){
+  for(const path of ['../app.js','../learning-content.js','../materials.js','../deformation.js','../diffraction.js','../diffraction-ui.js','../lattice-core.js','../lattice_core.py','../test_lattice.py']){
     const source=await read(path);
     assert.match(source,/SPDX-License-Identifier: AGPL-3\.0-or-later/);
     assert.match(source,/Pedro Sordo Martínez/);
@@ -52,9 +52,10 @@ test('material presets, multilingual practice and camera controls are integrated
 test('all literal DOM lookups resolve to unique HTML ids',async()=>{
   const html=await read('../index.html');
   const app=await read('../app.js');
+  const xrd=await read('../diffraction-ui.js');
   const ids=[...html.matchAll(/\sid="([^"]+)"/g)].map(match=>match[1]);
   assert.equal(new Set(ids).size,ids.length,'HTML ids must be unique');
-  const references=[...app.matchAll(/\$\('([^']+)'\)/g)].map(match=>match[1]);
+  const references=[...app.matchAll(/\$\('([^']+)'\)/g),...xrd.matchAll(/\$\('([^']+)'\)/g)].map(match=>match[1]);
   for(const id of references) assert.ok(ids.includes(id),`missing HTML id: ${id}`);
   for(const key of ['a','b','c','alpha','beta','gamma']){
     assert.ok(ids.includes(`param-${key}`));

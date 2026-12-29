@@ -38,8 +38,9 @@ Crystal-Lattice-Lab es un laboratorio visual para conectar la simetría cristali
 - **Cinco fichas estructurales documentadas:** Cu, α-Fe, Mg, Si y NaCl, con grupo espacial, base, coordinación y condiciones de referencia.
 - **Prácticas guiadas ES / FR / EN:** seis preguntas autocorregibles con explicación, ahora también sobre el carácter de las dislocaciones y el deslizamiento basal del magnesio.
 - **Módulo de mecánica cristalina:** esquemas de dislocaciones de arista, hélice y mixtas; vector de Burgers, línea de dislocación y sistemas de deslizamiento de Cu, α-Fe, Mg y Si.
+- **Difracción de rayos X (DRX):** ley de Bragg, distancias interplanares, factor de estructura, extinciones sistemáticas y patrones ideales de Cu, α-Fe, Mg, Si y NaCl. Incluye una práctica de identificación FCC / BCC / HCP.
 
-Los parámetros y fuentes de cada ficha se detallan en [Ejemplos de materiales](docs/material-examples.md). La nueva [guía de dislocaciones y deslizamiento](docs/deformation-guide.md) desarrolla los conceptos y sus límites en ES / EN / FR.
+La [guía científica de DRX](docs/xrd-guide.md) está disponible en ES / EN / FR y detalla ecuaciones, fuentes y límites del modelo. Los parámetros y fuentes de cada ficha se detallan en [Ejemplos de materiales](docs/material-examples.md). La nueva [guía de dislocaciones y deslizamiento](docs/deformation-guide.md) desarrolla los conceptos y sus límites en ES / EN / FR.
 
 ### Uso en el aula
 
@@ -49,6 +50,7 @@ Los parámetros y fuentes de cada ficha se detallan en [Ejemplos de materiales](
 4. Mostrar planos (100), (110) y (111); cambiar signos y explicar cómo cambia la orientación.
 5. Introducir defectos puntuales y dislocaciones; comparar los sistemas de deslizamiento de Cu, α-Fe y Mg.
 6. Debatir por qué el esquema de dislocaciones no predice por sí solo la ductilidad ni la fractura.
+7. Comparar patrones DRX de Cu, α-Fe y Mg, cambiar λ y resolver una muestra sorpresa por sus reflexiones permitidas.
 
 La [guía didáctica ampliada](docs/teaching-guide.md) incluye las 14 redes, ejemplos estructurales documentados, una secuencia docente y fuentes cristalográficas.
 
@@ -182,8 +184,9 @@ Crystal-Lattice-Lab is a visual teaching lab linking crystal symmetry to the geo
 - **Five documented structure cards:** Cu, α-Fe, Mg, Si and NaCl, with space group, basis, coordination and reference conditions.
 - **Guided ES / FR / EN practice:** six self-checking questions with explanations, including dislocation character and basal slip in magnesium.
 - **Crystal mechanics module:** edge, screw and mixed dislocation schematics; Burgers vector, dislocation line and slip systems in Cu, α-Fe, Mg and Si.
+- **X-ray diffraction (XRD):** Bragg law, interplanar spacings, structure factor, systematic absences and ideal patterns for Cu, α-Fe, Mg, Si and NaCl. Includes an FCC / BCC / HCP phase-identification exercise.
 
-Reference parameters and sources are listed in [Material examples](docs/material-examples.md). The new [Dislocations and slip guide](docs/deformation-guide.md) explains the concepts and model boundaries in ES / EN / FR.
+The [XRD scientific guide](docs/xrd-guide.md) is available in ES / EN / FR and documents equations, sources and model boundaries. Reference parameters and sources are listed in [Material examples](docs/material-examples.md). The new [Dislocations and slip guide](docs/deformation-guide.md) explains the concepts and model boundaries in ES / EN / FR.
 
 ### Classroom sequence
 
@@ -193,6 +196,7 @@ Reference parameters and sources are listed in [Material examples](docs/material
 4. Display (100), (110) and (111); change index signs and discuss orientation.
 5. Introduce point defects and dislocations; compare the slip systems of Cu, α-Fe and Mg.
 6. Discuss why a dislocation schematic alone cannot predict ductility or fracture.
+7. Compare XRD patterns for Cu, α-Fe and Mg, change λ and solve a mystery sample from its allowed reflections.
 
 The [extended teaching guide](docs/teaching-guide.md) contains all 14 lattices, documented structure examples, a classroom sequence and crystallographic sources.
 
@@ -283,8 +287,9 @@ Crystal-Lattice-Lab est un laboratoire pédagogique visuel qui relie la symétri
 - **Cinq fiches structurales documentées :** Cu, α-Fe, Mg, Si et NaCl, avec groupe spatial, base, coordination et conditions de référence.
 - **Exercices guidés ES / FR / EN :** six questions autocorrigées avec explications, également sur le caractère des dislocations et le glissement basal du magnésium.
 - **Module de mécanique cristalline :** schémas de dislocations coin, vis et mixtes ; vecteur de Burgers, ligne de dislocation et systèmes de glissement de Cu, α-Fe, Mg et Si.
+- **Diffraction des rayons X (DRX) :** loi de Bragg, distances interréticulaires, facteur de structure, extinctions systématiques et diagrammes idéaux pour Cu, α-Fe, Mg, Si et NaCl. Inclut un exercice d’identification FCC / BCC / HCP.
 
-Les paramètres et les sources sont détaillés dans [Exemples de matériaux](docs/material-examples.md). Le nouveau [guide des dislocations et du glissement](docs/deformation-guide.md) présente les concepts et les limites du modèle en ES / EN / FR.
+Le [guide scientifique DRX](docs/xrd-guide.md) est disponible en ES / EN / FR et décrit les équations, les sources et les limites du modèle. Les paramètres et les sources sont détaillés dans [Exemples de matériaux](docs/material-examples.md). Le nouveau [guide des dislocations et du glissement](docs/deformation-guide.md) présente les concepts et les limites du modèle en ES / EN / FR.
 
 ### Séquence pédagogique
 
@@ -294,6 +299,7 @@ Les paramètres et les sources sont détaillés dans [Exemples de matériaux](do
 4. Afficher (100), (110) et (111), puis changer les signes des indices.
 5. Introduire les défauts ponctuels et les dislocations ; comparer les systèmes de glissement de Cu, α-Fe et Mg.
 6. Discuter pourquoi un schéma de dislocation ne prédit pas à lui seul la ductilité ou la rupture.
+7. Comparer les diagrammes DRX de Cu, α-Fe et Mg, modifier λ et identifier un échantillon mystère à partir de ses réflexions permises.
 
 Le [guide pédagogique étendu](docs/teaching-guide.md) présente les 14 réseaux, des exemples structuraux documentés, une séquence de cours et des sources cristallographiques.
 

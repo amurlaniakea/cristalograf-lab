@@ -199,6 +199,35 @@
           <div class="practice-actions"><button id="practice-check" type="button" class="small-button">Comprobar respuesta</button><button id="practice-next" type="button" class="small-button" disabled>Siguiente reto</button></div>
           <p id="practice-feedback" class="practice-feedback" role="status" aria-live="polite"></p>
         </section>
+        <section id="diffraction-panel" class="panel diffraction-panel" aria-live="polite">
+          <div class="panel-heading compact"><div><span class="eyebrow" id="xrd-eyebrow">CARACTERIZACIÓN · MÓDULO 06</span><h2 id="xrd-heading">Difracción de rayos X (DRX)</h2></div><span class="learning-code">XRD</span></div>
+          <p id="xrd-intro" class="learning-intro"></p>
+          <div class="xrd-controls">
+            <label class="xrd-field xrd-material-field"><span id="xrd-material-label">Material de referencia</span><select id="xrd-material" class="full-select"><option value="copper">Cobre (Cu)</option></select></label>
+            <label class="xrd-field"><span id="xrd-wavelength-label">Longitud de onda λ (Å)</span><input id="xrd-wavelength" type="number" min="0.1" max="10" step="0.000001" value="1.540598"></label>
+            <label class="xrd-field"><span id="xrd-min-label">2θ mínimo (°)</span><input id="xrd-range-min" type="number" min="0" max="179" step="1" value="10"></label>
+            <label class="xrd-field"><span id="xrd-max-label">2θ máximo (°)</span><input id="xrd-range-max" type="number" min="1" max="180" step="1" value="100"></label>
+            <label class="xrd-field xrd-width-field"><span id="xrd-fwhm-label">Anchura visual FWHM (°)</span><input id="xrd-fwhm" type="range" min="0.04" max="0.6" step="0.01" value="0.16"><output id="xrd-fwhm-value">0.16°</output><small id="xrd-fwhm-note">Solo suavizado gráfico</small></label>
+          </div>
+          <div class="xrd-equation"><div><strong id="xrd-equation-title">Ley de Bragg</strong><p id="xrd-equation-note">nλ = 2dₕₖₗ sin θ · el detector representa 2θ</p></div><div class="xrd-equation-math">nλ = 2d sin θ</div></div>
+          <div class="xrd-chart-head"><strong id="xrd-chart-title">Patrón de polvo simulado</strong><span id="xrd-pattern-name">Cobre (Cu)</span></div>
+          <div class="xrd-chart-wrap"><canvas id="xrd-chart" role="img" aria-label="Simulated powder pattern"></canvas></div>
+          <p id="xrd-chart-summary" class="xrd-summary"></p>
+          <p id="xrd-error" class="xrd-error" role="alert" hidden></p>
+          <div class="xrd-metrics">
+            <div><span id="xrd-count-label">Reflexiones permitidas</span><strong id="xrd-peak-count">—</strong></div>
+            <div><span id="xrd-strongest-label">Reflexión geométrica mayor</span><strong id="xrd-strongest">—</strong></div>
+            <div><span id="xrd-angle-label">Posición 2θ</span><strong id="xrd-strongest-angle">—</strong></div>
+          </div>
+          <div class="xrd-table-block"><div class="xrd-table-title" id="xrd-table-title">Reflexiones en el intervalo</div><div class="xrd-table-scroll"><table class="xrd-table"><thead><tr><th id="xrd-th-two-theta">2θ (°)</th><th id="xrd-th-spacing">d (Å)</th><th id="xrd-th-hkl">Índices (hkl)</th><th id="xrd-th-multiplicity">Multiplicidad</th><th id="xrd-th-relative">I geom. (%)</th></tr></thead><tbody id="xrd-peak-rows"></tbody></table></div><p id="xrd-table-caption" class="xrd-table-caption"></p></div>
+          <div class="xrd-quiz">
+            <div><span class="eyebrow" id="xrd-quiz-eyebrow">IDENTIFICACIÓN DE FASE · PRÁCTICA</span><h3 id="xrd-quiz-heading">¿Qué familia de red revela el patrón?</h3><p id="xrd-quiz-intro" class="learning-intro"></p></div>
+            <div class="xrd-quiz-controls"><button id="xrd-quiz-new" type="button" class="small-button">Nuevo patrón sorpresa</button><div class="xrd-quiz-answers" role="group" aria-label="Lattice family"><button type="button" class="xrd-answer" data-xrd-answer="cF" aria-pressed="false">Cúbica F · FCC</button><button type="button" class="xrd-answer" data-xrd-answer="cI" aria-pressed="false">Cúbica I · BCC</button><button type="button" class="xrd-answer" data-xrd-answer="hP" aria-pressed="false">Hexagonal P · HCP</button></div><button id="xrd-quiz-check" type="button" class="small-button" disabled>Comprobar</button></div>
+            <p id="xrd-quiz-feedback" class="practice-feedback" role="status" aria-live="polite"></p>
+          </div>
+          <div class="xrd-limits"><strong id="xrd-limits-title">Alcance y límites del cálculo</strong><p id="xrd-limits"></p></div>
+          <div class="xrd-sources"><span id="xrd-source-label">Referencias</span><a id="xrd-doc-link" href="docs/xrd-guide.md">Guía científica DRX</a><a id="xrd-source-iucr" href="https://www.iucr.org/what-we-do/education/pamphlets/introduction-calculation-of-structure-factors" target="_blank" rel="noreferrer">IUCr</a><a id="xrd-source-nist" href="https://nvlpubs.nist.gov/nistpubs/Legacy/MONO/nbsmonograph25-17.pdf" target="_blank" rel="noreferrer">NIST</a><a id="xrd-source-cromer" href="https://dictionary.iucr.org/Cromer%E2%80%93Mann_coefficients" target="_blank" rel="noreferrer">Cromer–Mann</a><a id="xrd-source-cod" href="https://www.crystallography.net/cod/" target="_blank" rel="noreferrer">COD</a></div>
+        </section>
       </section>
 
       <aside class="right-column">
