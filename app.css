@@ -153,3 +153,30 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 /* Keyboard access and tactile controls. */
 .camera-button:focus-visible,.practice-choice:focus-visible,.practice-actions button:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
 #lattice-canvas{touch-action:pan-y}
+
+/* Dislocation geometry and slip-system teaching module.
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ * Copyright (C) 2026 Pedro Sordo Martínez */
+.deformation-panel{display:grid;gap:15px;padding:22px}
+.deformation-panel .panel-heading{align-items:center;margin-bottom:0}
+.deformation-controls{display:flex;align-items:end;gap:16px;flex-wrap:wrap}
+.deformation-field{display:grid;gap:7px;min-width:min(100%,240px);flex:1;color:var(--muted);font-size:12px;font-weight:700}
+.deformation-toggle{min-height:44px;padding:8px 0}
+.deformation-grid{display:grid;grid-template-columns:minmax(210px,.8fr) minmax(0,1.4fr);gap:12px}
+.deformation-metrics,.deformation-facts{display:grid;gap:8px;align-content:start}
+.deformation-metrics>div,.deformation-facts>div{display:grid;gap:5px;min-width:0;padding:12px;border:1px solid var(--stroke);border-radius:10px;background:var(--panel2)}
+.deformation-metrics span,.deformation-facts span{color:var(--muted);font-size:11px;font-weight:750;letter-spacing:.025em}
+.deformation-metrics b,.deformation-facts strong{color:var(--cyan);font-size:14px;line-height:1.45;overflow-wrap:anywhere}
+.deformation-metrics b{font-family:ui-monospace,monospace}
+.deformation-explain{margin:0;padding:13px 15px;border-left:3px solid var(--violet);border-radius:0 10px 10px 0;background:#a79aff12;color:var(--text);font-size:13px;line-height:1.65}
+.deformation-note{padding:14px 16px;border:1px solid var(--stroke2);border-radius:11px;background:var(--panel2)}
+.deformation-note strong{display:block;margin-bottom:6px;color:var(--text);font-size:14px}
+.deformation-note p,.deformation-compare p{margin:0;color:var(--muted);font-size:13px;line-height:1.65}
+.deformation-compare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.deformation-compare>div{grid-column:1/-1}
+.deformation-compare article{padding:14px;border:1px solid var(--stroke);border-radius:10px;background:var(--panel2)}
+.deformation-compare article strong{display:block;margin-bottom:6px;color:var(--text);font-size:14px}
+.deformation-caveat{margin:0;padding:12px 14px;border:1px dashed var(--stroke2);border-radius:10px;color:var(--muted);font-size:12px;line-height:1.65}
+#show-dislocation{accent-color:var(--cyan)}
+@media(max-width:820px){.deformation-grid{grid-template-columns:1fr}.deformation-controls{align-items:stretch}.deformation-field{min-width:100%}}
+@media(max-width:560px){.deformation-panel{padding:16px}.deformation-compare{grid-template-columns:1fr}.deformation-compare>div{grid-column:auto}.deformation-metrics b,.deformation-facts strong{font-size:13px}}

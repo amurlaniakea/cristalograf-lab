@@ -36,9 +36,10 @@ Crystal-Lattice-Lab es un laboratorio visual para conectar la simetría cristali
 - **Guía interactiva de las 14 redes:** simetría, centrado, conteo de nodos, observaciones y ejemplos materiales por fase; guía de Miller traducida.
 - **Exploración 3D ampliada:** controles de giro e inclinación, zoom y superceldas con motivos atómicos sin solapamientos.
 - **Cinco fichas estructurales documentadas:** Cu, α-Fe, Mg, Si y NaCl, con grupo espacial, base, coordinación y condiciones de referencia.
-- **Prácticas guiadas ES / FR / EN:** cuatro preguntas autocorregibles con explicación, sobre redes, bases, coordinación y vacantes.
+- **Prácticas guiadas ES / FR / EN:** seis preguntas autocorregibles con explicación, ahora también sobre el carácter de las dislocaciones y el deslizamiento basal del magnesio.
+- **Módulo de mecánica cristalina:** esquemas de dislocaciones de arista, hélice y mixtas; vector de Burgers, línea de dislocación y sistemas de deslizamiento de Cu, α-Fe, Mg y Si.
 
-Los parámetros y fuentes de cada ficha se detallan en [Ejemplos de materiales](docs/material-examples.md).
+Los parámetros y fuentes de cada ficha se detallan en [Ejemplos de materiales](docs/material-examples.md). La nueva [guía de dislocaciones y deslizamiento](docs/deformation-guide.md) desarrolla los conceptos y sus límites en ES / EN / FR.
 
 ### Uso en el aula
 
@@ -46,7 +47,8 @@ Los parámetros y fuentes de cada ficha se detallan en [Ejemplos de materiales](
 2. Modificar un parámetro de red y observar cómo cambia el volumen.
 3. Comparar cP, cI y cF: el número de coordinación y el FEA dependen de la geometría de la red.
 4. Mostrar planos (100), (110) y (111); cambiar signos y explicar cómo cambia la orientación.
-5. Introducir defectos y debatir por qué los materiales reales no son cristales perfectos.
+5. Introducir defectos puntuales y dislocaciones; comparar los sistemas de deslizamiento de Cu, α-Fe y Mg.
+6. Debatir por qué el esquema de dislocaciones no predice por sí solo la ductilidad ni la fractura.
 
 La [guía didáctica ampliada](docs/teaching-guide.md) incluye las 14 redes, ejemplos estructurales documentados, una secuencia docente y fuentes cristalográficas.
 
@@ -129,7 +131,8 @@ python3 -m unittest -v test_lattice.py
 
 - `index.html`, `app.css`, `app.js`: interfaz y visor Canvas 2D sin dependencias externas.
 - `lattice-core.js`: motor geométrico ES module utilizado por la interfaz y tests de Node.
-- `materials.js` y `docs/material-examples.md`: presets estructurales con procedencia documentada y prácticas guiadas trilingües.
+- `materials.js` y `docs/material-examples.md`: presets estructurales documentados y prácticas trilingües.
+- `deformation.js` y `docs/deformation-guide.md`: clasificación geométrica de dislocaciones, sistemas de deslizamiento y límites del esquema; explicaciones ES / EN / FR.
 - `lattice_core.py`: implementación de referencia Python estándar para cálculos y tests científicos básicos.
 - `test_lattice.py`: pruebas `unittest`.
 - `tests/*.test.js`: pruebas nativas del motor y de integridad del repositorio.
@@ -146,6 +149,10 @@ python3 -m unittest -v test_lattice.py
 7. “Crystalline defects”. *Deformation of Earth Materials* (2008), Cambridge University Press. DOI: [10.1017/CBO9780511804892.006](https://doi.org/10.1017/CBO9780511804892.006). Introducción a defectos puntuales, dislocaciones y fronteras de grano.
 8. Duke University, “Atomic Packing Factor”, material docente de ingeniería. [PDF](https://materials.duke.edu/XCOURSES/ME83/X_ME83L.pdf). Tabla de referencia para SC, BCC, FCC y HCP ideal.
 9. Duke University, “Crystal Structure”, material docente de ingeniería. [PDF](https://materials.duke.edu/XCOURSES/ME83/X04_Crystal_Structure.pdf). Distingue la red hexagonal de Bravais de la estructura HCP con base de dos átomos.
+10. DoITPoMS, University of Cambridge. [Introduction to Dislocations](https://www.doitpoms.ac.uk/tlplib/dislocations/printall.php) y [Burgers vector](https://www.doitpoms.ac.uk/tlplib/dislocations/burgers.php). Definiciones de dislocaciones de arista, hélice y mixtas.
+11. Hosford, W. F. (2012). “Deformation Mechanisms and Crystallographic Textures”, *Iron and Steel*. DOI: [10.1017/CBO9781139086233.008](https://doi.org/10.1017/CBO9781139086233.008). Sistemas de deslizamiento en hierro BCC.
+12. Frydrych, K. et al. (2021). “On the role of slip, twinning and detwinning in magnesium alloy AZ31B sheet”. *Materials Science and Engineering: A*, 813, 141152. DOI: [10.1016/j.msea.2021.141152](https://doi.org/10.1016/j.msea.2021.141152).
+13. Sen, D. et al. (2010). “Atomistic Study of Crack-Tip Cleavage to Dislocation Emission Transition in Silicon Single Crystals”. *Physical Review Letters*, 104, 235502. DOI: [10.1103/PhysRevLett.104.235502](https://doi.org/10.1103/PhysRevLett.104.235502).
 
 ### GitHub Pages
 
@@ -173,9 +180,10 @@ Crystal-Lattice-Lab is a visual teaching lab linking crystal symmetry to the geo
 - **Interactive guide to all 14 lattices:** symmetry, centring, point counts, observations and phase-specific material examples; translated Miller walkthrough.
 - **Enhanced 3D exploration:** rotation and tilt controls, zoom and motif-bearing supercells without overlapping sites.
 - **Five documented structure cards:** Cu, α-Fe, Mg, Si and NaCl, with space group, basis, coordination and reference conditions.
-- **Guided ES / FR / EN practice:** four self-checking questions with explanations about lattices, bases, coordination and vacancies.
+- **Guided ES / FR / EN practice:** six self-checking questions with explanations, including dislocation character and basal slip in magnesium.
+- **Crystal mechanics module:** edge, screw and mixed dislocation schematics; Burgers vector, dislocation line and slip systems in Cu, α-Fe, Mg and Si.
 
-Reference parameters and sources are listed in [Material examples](docs/material-examples.md).
+Reference parameters and sources are listed in [Material examples](docs/material-examples.md). The new [Dislocations and slip guide](docs/deformation-guide.md) explains the concepts and model boundaries in ES / EN / FR.
 
 ### Classroom sequence
 
@@ -183,7 +191,8 @@ Reference parameters and sources are listed in [Material examples](docs/material
 2. Change a cell parameter and observe the volume.
 3. Compare cP, cI and cF: coordination number and APF depend on the point-lattice geometry.
 4. Display (100), (110) and (111); change index signs and discuss orientation.
-5. Introduce point defects and discuss why real materials are not perfect crystals.
+5. Introduce point defects and dislocations; compare the slip systems of Cu, α-Fe and Mg.
+6. Discuss why a dislocation schematic alone cannot predict ductility or fracture.
 
 The [extended teaching guide](docs/teaching-guide.md) contains all 14 lattices, documented structure examples, a classroom sequence and crystallographic sources.
 
@@ -246,7 +255,7 @@ Open `http://localhost:8000`. No package manager, runtime library or build step 
 
 ### Architecture
 
-`index.html`, `app.css`, `app.js` are the interface and Canvas viewer; `lattice-core.js` is the browser/Node geometry engine; `lattice_core.py` is the standard-library Python reference implementation; `materials.js` stores the documented material presets and multilingual practice content; `docs/material-examples.md` records their provenance; `test_lattice.py` and `tests/*.test.js` test the calculations and repository integrity. GitHub Pages deployment is defined in `.github/workflows/pages.yml`.
+`index.html`, `app.css`, `app.js` are the interface and Canvas viewer; `lattice-core.js` is the browser/Node geometry engine; `lattice_core.py` is the standard-library Python reference implementation; `materials.js` stores documented material presets and multilingual practice content; `deformation.js` classifies dislocation geometry and contains slip-system teaching data; `docs/material-examples.md` and `docs/deformation-guide.md` record data provenance and model boundaries; `test_lattice.py` and `tests/*.test.js` test the calculations and repository integrity. GitHub Pages deployment is defined in `.github/workflows/pages.yml`.
 
 ### Scientific references
 
@@ -272,9 +281,10 @@ Crystal-Lattice-Lab est un laboratoire pédagogique visuel qui relie la symétri
 - **Guide interactif des 14 réseaux :** symétrie, centrage, comptage des nœuds, observations et exemples matériels par phase ; guide de Miller traduit.
 - **Exploration 3D améliorée :** commandes de rotation et d’inclinaison, zoom et supermailles avec motifs atomiques sans chevauchement.
 - **Cinq fiches structurales documentées :** Cu, α-Fe, Mg, Si et NaCl, avec groupe spatial, base, coordination et conditions de référence.
-- **Exercices guidés ES / FR / EN :** quatre questions autocorrigées avec explications sur les réseaux, les bases, la coordination et les lacunes.
+- **Exercices guidés ES / FR / EN :** six questions autocorrigées avec explications, également sur le caractère des dislocations et le glissement basal du magnésium.
+- **Module de mécanique cristalline :** schémas de dislocations coin, vis et mixtes ; vecteur de Burgers, ligne de dislocation et systèmes de glissement de Cu, α-Fe, Mg et Si.
 
-Les paramètres et les sources sont détaillés dans [Exemples de matériaux](docs/material-examples.md).
+Les paramètres et les sources sont détaillés dans [Exemples de matériaux](docs/material-examples.md). Le nouveau [guide des dislocations et du glissement](docs/deformation-guide.md) présente les concepts et les limites du modèle en ES / EN / FR.
 
 ### Séquence pédagogique
 
@@ -282,7 +292,8 @@ Les paramètres et les sources sont détaillés dans [Exemples de matériaux](do
 2. Modifier un paramètre et observer le volume.
 3. Comparer cP, cI et cF : coordination et facteur de compactage dépendent de la géométrie.
 4. Afficher (100), (110) et (111), puis changer les signes des indices.
-5. Introduire des défauts et discuter les limites du cristal parfait.
+5. Introduire les défauts ponctuels et les dislocations ; comparer les systèmes de glissement de Cu, α-Fe et Mg.
+6. Discuter pourquoi un schéma de dislocation ne prédit pas à lui seul la ductilité ou la rupture.
 
 Le [guide pédagogique étendu](docs/teaching-guide.md) présente les 14 réseaux, des exemples structuraux documentés, une séquence de cours et des sources cristallographiques.
 
@@ -345,13 +356,15 @@ Ouvrir `http://localhost:8000`. Aucun gestionnaire de paquets ni dépendance d�
 
 ### Architecture
 
-`index.html`, `app.css`, `app.js` contiennent l’interface et le visualiseur Canvas ; `lattice-core.js` est le moteur géométrique utilisé par le navigateur et Node ; `lattice_core.py` est l’implémentation Python standard de référence ; `materials.js` contient les exemples structuraux documentés et les exercices trilingues ; `docs/material-examples.md` indique leur provenance ; `test_lattice.py` et `tests/*.test.js` vérifient les calculs et l’intégrité du dépôt. Le déploiement GitHub Pages est décrit dans `.github/workflows/pages.yml`.
+`index.html`, `app.css`, `app.js` contiennent l’interface et le visualiseur Canvas ; `lattice-core.js` est le moteur géométrique utilisé par le navigateur et Node ; `lattice_core.py` est l’implémentation Python standard de référence ; `materials.js` contient les exemples structuraux documentés et les exercices trilingues ; `deformation.js` classe la géométrie des dislocations et contient les données pédagogiques de glissement ; `docs/material-examples.md` et `docs/deformation-guide.md` indiquent la provenance des données et les limites du modèle ; `test_lattice.py` et `tests/*.test.js` vérifient les calculs et l’intégrité du dépôt. Le déploiement GitHub Pages est décrit dans `.github/workflows/pages.yml`.
 
 ### Références scientifiques
 
 Voir la bibliographie numérotée dans la section espagnole. DOI principaux : Burzlaff & Zimmermann (2006), [10.1107/97809553602060000517](https://doi.org/10.1107/97809553602060000517) ; Grimmer (2015), [10.1107/S2053273314027351](https://doi.org/10.1107/S2053273314027351) ; Benz & Neumann (2014), [10.1002/9783527689248.ch4](https://doi.org/10.1002/9783527689248.ch4) ; Cambridge University Press (2008), [10.1017/CBO9780511804892.006](https://doi.org/10.1017/CBO9780511804892.006).
 
 ---
+
+Références ajoutées : DoITPoMS / University of Cambridge, [Introduction to Dislocations](https://www.doitpoms.ac.uk/tlplib/dislocations/printall.php) ; Hosford (2012), DOI [10.1017/CBO9781139086233.008](https://doi.org/10.1017/CBO9781139086233.008) ; Frydrych et al. (2021), DOI [10.1016/j.msea.2021.141152](https://doi.org/10.1016/j.msea.2021.141152) ; Sen et al. (2010), DOI [10.1103/PhysRevLett.104.235502](https://doi.org/10.1103/PhysRevLett.104.235502).
 
 ## Contribution
 

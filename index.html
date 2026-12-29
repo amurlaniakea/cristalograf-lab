@@ -149,6 +149,36 @@
           <section class="panel insight-card"><span class="eyebrow" data-i18n="conceptNote">CONCEPT NOTE</span><h3 data-i18n="perfectModel">A perfect lattice is a useful fiction.</h3><p data-i18n="perfectModelText">A Bravais lattice describes translational order. Real crystals add an atomic basis, thermal motion, impurities, dislocations and grain boundaries.</p><a href="https://dictionary.iucr.org/Bravais_lattice" target="_blank" rel="noreferrer" data-i18n="readIUCr">Explore IUCr definition ↗</a></section>
           <section class="panel equation-card"><span class="eyebrow" data-i18n="mathUnderHood">MATH UNDER THE HOOD</span><div class="equation">V = <span>abc</span> √<span class="radicand">1 − cos²α − cos²β − cos²γ<br>+ 2 cos α cos β cos γ</span></div><p data-i18n="volumeEquation">Conventional unit-cell volume from metric parameters.</p></section>
         </div>
+        <section id="deformation-panel" class="panel deformation-panel" aria-live="polite">
+          <div class="panel-heading compact"><div><span class="eyebrow" id="deformation-eyebrow">MECÁNICA CRISTALINA · MÓDULO 05</span><h2 id="deformation-heading">Dislocaciones y deslizamiento</h2></div><span class="learning-code">b / ξ</span></div>
+          <p class="learning-intro" id="deformation-intro"></p>
+          <div class="deformation-controls">
+            <label class="deformation-field"><span id="dislocation-type-label">Tipo de dislocación</span><select id="dislocation-type" class="full-select"><option value="edge">Arista</option><option value="screw">Hélice</option><option value="mixed">Mixta</option></select></label>
+            <label class="check-row deformation-toggle"><input id="show-dislocation" type="checkbox"><span id="dislocation-overlay-label">Mostrar esquema en el visor</span></label>
+          </div>
+          <div class="deformation-grid">
+            <div class="deformation-metrics">
+              <div><span id="deformation-geometry-label">Esquema geométrico ilustrativo</span><b id="deformation-relation">b ⟂ ξ · perpendicular</b></div>
+              <div><span id="deformation-angle-label">Ángulo |b, ξ|</span><b id="deformation-angle">90°</b></div>
+              <div><span id="deformation-line-label">Línea de dislocación (ξ)</span><b id="deformation-line">[0, 0, 1] · esquema</b></div>
+            </div>
+            <div class="deformation-facts">
+              <div><span id="deformation-material-label">Material de referencia</span><strong id="deformation-material">Cobre · FCC</strong></div>
+              <div><span id="deformation-slip-label">Sistema(s) de deslizamiento</span><strong id="deformation-slip">{111} ⟨110⟩</strong></div>
+              <div><span id="deformation-count-label">Sistemas de la familia principal</span><strong id="deformation-count">12 sistemas equivalentes</strong></div>
+              <div><span id="deformation-burgers-label">Vector de Burgers</span><strong id="deformation-burgers">a/2 ⟨110⟩</strong></div>
+            </div>
+          </div>
+          <p id="deformation-mode-explain" class="deformation-explain"></p>
+          <div class="deformation-note"><strong id="deformation-note-label">Interpretación</strong><p id="deformation-note"></p></div>
+          <div class="deformation-compare">
+            <div><span class="learning-step-label" id="deformation-compare-title">Dos respuestas materiales, no una regla universal</span></div>
+            <article><strong id="deformation-compare-copper-title">Cobre FCC</strong><p id="deformation-compare-copper-text"></p></article>
+            <article><strong id="deformation-compare-silicon-title">Silicio</strong><p id="deformation-compare-silicon-text"></p></article>
+          </div>
+          <p id="deformation-caveat" class="deformation-caveat"></p>
+          <a id="deformation-source" class="material-source" href="https://www.doitpoms.ac.uk/tlplib/dislocations/summary.php" target="_blank" rel="noreferrer">Referencia científica ↗</a>
+        </section>
         <section class="panel learning-panel" aria-live="polite">
           <div class="panel-heading compact"><div><span class="eyebrow" id="learning-eyebrow">FIELD GUIDE 04</span><h2 id="learning-heading">Learn to read this lattice</h2></div><span class="learning-code" id="learning-code">cI</span></div>
           <p class="learning-intro" id="learning-intro"></p>

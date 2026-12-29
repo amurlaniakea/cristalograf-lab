@@ -20,7 +20,7 @@ test('material catalogue contains five documented reference structures',()=>{
 test('material cards and guided practice are complete in Spanish, English and French',()=>{
   for(const language of ['es','en','fr']){
     assert.deepEqual(Object.keys(MATERIAL_COPY[language].items).sort(),Object.keys(MATERIALS).sort());
-    assert.equal(PRACTICE[language].questions.length,4);
+    assert.equal(PRACTICE[language].questions.length,6);
     for(const material of Object.values(MATERIAL_COPY[language].items)) assert.ok(material.basis);
     for(const material of Object.values(MATERIALS)) assert.ok(material.conditions[language]);
     for(const question of PRACTICE[language].questions){

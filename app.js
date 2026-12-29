@@ -3,6 +3,7 @@
 import {BRAVAIS,defaultParameters,latticeVectors,calculateMetrics,calculateHcpMetrics,atomPositions,crystalPositions,crystalMetrics,millerPlane,fractionalToCartesian,norm} from './lattice-core.js';
 import {MATERIALS,MATERIAL_COPY,PRACTICE} from './materials.js';
 import {LEARNING,millerTeaching} from './learning-content.js';
+import {DEFORMATION_COPY,dislocationGeometry,deformationProfile} from './deformation.js';
 
 const $=id=>document.getElementById(id);
 const translations={
@@ -11,7 +12,7 @@ const translations={
  fr:{topEyebrow:'ÉTAT SOLIDE · LABORATOIRE INTERACTIF',localModel:'MODÈLE LOCAL',language:'Langue',sourceCode:'Code source',explorer:'EXPLORATEUR 01',latticeExplorer:'Explorateur de réseaux',bravaisType:'Réseau de Bravais',cellParameters:'Paramètres de maille',displayMode:'Mode d’affichage',hardSpheres:'Sphères dures',wireframe:'Boules et bâtonnets',supercell:'Supermaille',latticeHint:'Les 14 combinaisons valides sont proposées ; le centrage dépend de la famille cristalline.',basisMotif:'Base atomique / motif',bravaisPoints:'Points du réseau de Bravais seuls',hcpBasis:'Base HCP · 2 atomes',atomsPerCell:'Atomes / maille (base HCP)',hcpBasisHint:'HCP est une structure à deux atomes sur un réseau de Bravais hP.',geometryTool:'OUTIL GÉOMÉTRIQUE 02',millerPlanes:'Plans de Miller',planeThroughCell:'COUPE DE LA MAILLE',showPlane:'Afficher le plan translucide',millerHint:'Le plan traverse le centre de la maille pour rendre son orientation visible. Les indices négatifs sont acceptés.',imperfectionTool:'OUTIL DES IMPERFECTIONS 03',crystalDefects:'Défauts cristallins',vacancy:'Lacune',interstitial:'Interstitiel',substitutional:'Substitutionnel',idealCrystal:'CRISTAL IDÉAL · SANS DÉFAUT',illustrative:'SCHÉMATIQUE',clearDefect:'↺ Revenir au réseau idéal',defectHint:'Un défaut illustratif déterministe est placé près du centre de la supermaille ; ni relaxation ni énergie ne sont simulées.',liveViewport:'VUE EN DIRECT',unitCellView:'Visualisation de la maille élémentaire',resetView:'Réinitialiser la vue',rotateLeft:'Tourner à gauche',rotateRight:'Tourner à droite',tiltUp:'Incliner vers le haut',tiltDown:'Incliner vers le bas',zoom:'Zoom',cameraGroup:'Commandes de caméra',canvasLabel:'Vue cristalline tridimensionnelle interactive. Faire glisser pour tourner.',answerChoices:'Choix de réponse',cubicBody:'Cubique · centré',dragToRotate:'FAIRE GLISSER POUR TOURNER',hardSphereRender:'RENDU EN SPHÈRES',latticeNode:'Nœud du réseau',millerPlaneLegend:'Plan de Miller',pointDefect:'Défaut ponctuel',projection:'PROJECTION ORTHOGRAPHIQUE',conceptNote:'NOTE CONCEPTUELLE',perfectModel:'Un réseau parfait est une fiction utile.',perfectModelText:'Un réseau de Bravais décrit l’ordre translationnel. Les cristaux réels ajoutent une base atomique, le mouvement thermique, des impuretés, des dislocations et des joints de grains.',readIUCr:'Voir la définition IUCr ↗',mathUnderHood:'MATHÉMATIQUES DU MOTEUR',volumeEquation:'Volume de la maille conventionnelle à partir des paramètres métriques.',telemetry:'TÉLÉMÉTRIE',liveMetrics:'Mesures en direct',calculated:'CALCULÉ',unitCellVolume:'VOLUME DE LA MAILLE',latticePoints:'Nœuds du réseau / maille',coordination:'Nombre de coordination',nearestDistance:'Distance au plus proche voisin',packingFactor:'FACTEUR DE COMPACTAGE',occupiedVolume:'Fraction occupée dans le modèle de sphères dures',metricNote:'Le FEA suppose des sphères dures identiques en contact à la distance du plus proche voisin. Ce n’est pas une porosité mesurée.',coordinateSystem:'SYSTÈME DE COORDONNÉES',basisVectors:'Vecteurs de base',cartesianBasis:'Représentation cartésienne · Å',copy:'COPIER',modelBoundary:'Limites du modèle',boundaryText:'Géométrie statique uniquement. Sans phonons, densité électronique, DFT, forces interatomiques ni réseaux de joints de grains.',footerCredit:'Un laboratoire pédagogique ouvert pour la cristallographie.',repository:'Dépôt',documentation:'Documentation',dragTip:'Faire glisser pour tourner',invalidCell:'Paramètres métriques non valides',copied:'Vecteurs copiés',systemNames:{triclinic:'TRICLINIQUE',monoclinic:'MONOCLINIQUE',orthorhombic:'ORTHORHOMBIQUE',tetragonal:'TÉTRAGONAL',trigonal:'TRIGONAL',hexagonal:'HEXAGONAL',cubic:'CUBIQUE'},descriptions:{aP:'Triclinique · primitif',mP:'Monoclinique · primitif',mC:'Monoclinique · centré C',oP:'Orthorhombique · primitif',oC:'Orthorhombique · centré C',oI:'Orthorhombique · centré',oF:'Orthorhombique · centré faces',tP:'Tétragonal · primitif',tI:'Tétragonal · centré',hP:'Hexagonal · primitif',hR:'Trigonal · rhomboédrique (axes hexagonaux)',cP:'Cubique · primitif',cI:'Cubique · centré',cF:'Cubique · centré faces'}}
 };
 
-const state={code:'cI',params:defaultParameters('cI'),n:2,render:'spheres',structure:'bravais',materialId:null,materialModified:false,zoom:1,plane:{h:1,k:1,l:1,visible:true},defect:null,yaw:-.58,pitch:.42,drag:null};
+const state={code:'cI',params:defaultParameters('cI'),n:2,render:'spheres',structure:'bravais',materialId:null,materialModified:false,zoom:1,plane:{h:1,k:1,l:1,visible:true},defect:null,dislocationMode:'edge',showDislocation:false,yaw:-.58,pitch:.42,drag:null};
 const practiceState={index:0,selected:null,checked:false};
 let metrics=null,vectors=null,canvasContext=null;
 const canvas=$('lattice-canvas');
@@ -22,7 +23,7 @@ function fmt(value,digits=3){return Number.isFinite(value)?value.toFixed(digits)
 function materialCopy(){return MATERIAL_COPY[$('language').value]||MATERIAL_COPY.es;}
 function practiceCopy(){return PRACTICE[$('language').value]||PRACTICE.es;}
 function updateDefectStatus(){$('defect-state').textContent=state.defect?`${t(state.defect).toUpperCase()} · ${t('illustrative')}`:t('idealCrystal');}
-function updateLanguage(){const language=$('language').value,copy=translations[language]||translations.es;document.documentElement.lang=language;const currentDescriptions=copy.descriptions;$('bravais-select').innerHTML=Object.keys(BRAVAIS).map(code=>`<option value="${code}">${code} · ${currentDescriptions[code]}</option>`).join('');$('bravais-select').value=state.code;document.querySelectorAll('[data-i18n]').forEach(node=>{const key=node.dataset.i18n;if(copy[key]!==undefined)node.textContent=copy[key];});document.querySelectorAll('[data-camera]').forEach(button=>{const label=copy[{left:'rotateLeft',right:'rotateRight',up:'tiltUp',down:'tiltDown'}[button.dataset.camera]];button.setAttribute('aria-label',label);button.title=label;});$('camera-tools').setAttribute('aria-label',copy.cameraGroup);$('zoom-label').textContent=copy.zoom;$('zoom-slider').setAttribute('aria-label',copy.zoom);canvas.setAttribute('aria-label',copy.canvasLabel);$('practice-choices').setAttribute('aria-label',copy.answerChoices);updateLabels();updateDefectStatus();updateLearningPanel();updateMillerGuide();updateMaterialPanel();updatePracticePanel();}
+function updateLanguage(){const language=$('language').value,copy=translations[language]||translations.es;document.documentElement.lang=language;const currentDescriptions=copy.descriptions;$('bravais-select').innerHTML=Object.keys(BRAVAIS).map(code=>`<option value="${code}">${code} · ${currentDescriptions[code]}</option>`).join('');$('bravais-select').value=state.code;document.querySelectorAll('[data-i18n]').forEach(node=>{const key=node.dataset.i18n;if(copy[key]!==undefined)node.textContent=copy[key];});document.querySelectorAll('[data-camera]').forEach(button=>{const label=copy[{left:'rotateLeft',right:'rotateRight',up:'tiltUp',down:'tiltDown'}[button.dataset.camera]];button.setAttribute('aria-label',label);button.title=label;});$('camera-tools').setAttribute('aria-label',copy.cameraGroup);$('zoom-label').textContent=copy.zoom;$('zoom-slider').setAttribute('aria-label',copy.zoom);canvas.setAttribute('aria-label',copy.canvasLabel);$('practice-choices').setAttribute('aria-label',copy.answerChoices);updateLabels();updateDefectStatus();updateLearningPanel();updateMillerGuide();updateMaterialPanel();updateDeformationPanel();updatePracticePanel();}
 function allowedAngles(){const code=state.code;const set=(id,locked,value)=>{const input=$(id);input.disabled=locked;if(locked)input.value=value;};
   if(['cP','cI','cF'].includes(code)){set('param-b',true,state.params.a);set('param-c',true,state.params.a);['param-alpha','param-beta','param-gamma'].forEach(id=>set(id,true,90));}
   else if(['tP','tI'].includes(code)){set('param-b',true,state.params.a);['param-alpha','param-beta','param-gamma'].forEach(id=>set(id,true,90));}
@@ -63,10 +64,11 @@ function drawScene(){if(!canvasContext)return;const ctx=canvasContext,rect=canva
   const baseRadius=Math.max(3,Math.min(18,metrics.radius*sorted[0]?.p.scale*.9||7));
   if(state.render==='wire'){for(let i=0;i<sorted.length;i++)for(let j=i+1;j<sorted.length;j++){const a=fractionalToCartesian(sorted[i].f,vectors),b=fractionalToCartesian(sorted[j].f,vectors),distance=norm(a.map((x,k)=>x-b[k]));if(distance<=metrics.nearest*1.015)drawLine(ctx,sorted[i].p,sorted[j].p,'#8eb6c4a0',2.2);}}
   for(const atom of sorted){const color=atom.kind==='substitutional'||atom.kind==='interstitial'?'#f3be75':atom.color||'#62bfcf';if(state.render==='wire'){ctx.beginPath();ctx.arc(atom.p.x,atom.p.y,Math.max(2,baseRadius*.35*(atom.radiusScale||1)),0,Math.PI*2);ctx.fillStyle=color;ctx.fill();ctx.strokeStyle='#c9e8efaa';ctx.lineWidth=1;ctx.stroke();}else{const r=(atom.kind==='interstitial'?baseRadius*.48:baseRadius)*(atom.radiusScale||1);drawSphere(ctx,atom.p,r,color);}}
+  drawDislocationOverlay(ctx);
   // draw a small triad in the lower right, away from the atom cloud
   const ox=rect.width-55,oy=rect.height-45;ctx.font='9px ui-monospace,monospace';ctx.fillStyle='#e58b82';ctx.fillText('a',ox+12,oy+4);ctx.fillStyle='#7bd49d';ctx.fillText('b',ox-11,oy-11);ctx.fillStyle='#7caef0';ctx.fillText('c',ox+1,oy-20);
 }
-function updateAll(){updateLabels();updateTelemetry();updateLearningPanel();updateMillerGuide();updateMaterialPanel();updatePracticePanel();drawScene();}
+function updateAll(){updateLabels();updateTelemetry();updateLearningPanel();updateMillerGuide();updateMaterialPanel();updateDeformationPanel();updatePracticePanel();drawScene();}
 function updateLearningPanel(){const copy=LEARNING[$('language').value]||LEARNING.es;const lesson=copy.lattices[state.code];$('learning-eyebrow').textContent=copy.eyebrow;$('learning-heading').textContent=copy.heading;$('learning-code').textContent=state.code;$('learning-intro').textContent=copy.intro;$('learning-geometry-label').textContent=copy.geometry;$('learning-centering-label').textContent=copy.centering;$('learning-material-label').textContent=copy.material;$('learning-geometry-title').textContent=copy.symmetryLabel;$('learning-centering-title').textContent=copy.centeringLabel;$('learning-example-title').textContent=copy.exampleLabel;$('learning-geometry').textContent=lesson.symmetry;$('learning-centering').textContent=lesson.points;$('learning-example').textContent=lesson.example||copy.noExample;$('learning-observation-title').textContent=copy.observationLabel;$('learning-observation').textContent=lesson.observation;$('learning-source').textContent=lesson.source||copy.sourceLabel;$('learning-source').href=lesson.url||'https://www.iucr.org/';$('material-caveat').textContent=copy.materialCaveat;$('motif-title').textContent=copy.motifTitle;$('motif-text').textContent=copy.motifText;}
 function updateMillerGuide(){const copy=LEARNING[$('language').value]||LEARNING.es;const guide=millerTeaching(state.plane.h,state.plane.k,state.plane.l,$('language').value);$('miller-guide-title').textContent=copy.millerTitle;$('miller-intercepts-label').textContent=copy.interceptLabel;$('miller-equation-label').textContent=copy.equationLabel;$('miller-intercepts').textContent=guide.valid?guide.intercepts:'—';$('miller-equation').textContent=guide.valid?guide.equation:guide.error;$('miller-rule').textContent=guide.valid?guide.rule:guide.error;$('miller-normal').textContent=guide.valid?guide.normal:'';$('miller-canvas-note').textContent=guide.valid?guide.canvas:'';$('miller-guide').classList.toggle('is-invalid',!guide.valid);}
 function updateMaterialPanel(){
@@ -94,6 +96,68 @@ function loadMaterial(id){
   document.querySelectorAll('.defect-button').forEach(button=>button.classList.remove('active'));
   syncParameters();updateDefectStatus();updateAll();
 }
+function updateDeformationPanel(){
+  const language=$('language').value,copy=DEFORMATION_COPY[language]||DEFORMATION_COPY.es;
+  const selected=deformationProfile(state.materialId,state.code),profile=selected.profile;
+  const profileCopy=profile?copy.profiles[selected.id]:copy.profiles.generic;
+  const geometry=dislocationGeometry(state.dislocationMode),mode=copy.modes[state.dislocationMode];
+  $('deformation-eyebrow').textContent=copy.eyebrow;$('deformation-heading').textContent=copy.heading;$('deformation-intro').textContent=copy.intro;
+  $('dislocation-type-label').textContent=copy.mode;$('dislocation-overlay-label').textContent=copy.overlay;
+  $('dislocation-type').replaceChildren(...Object.entries(copy.modes).map(([id,item])=>{const option=document.createElement('option');option.value=id;option.textContent=item.label;return option;}));
+  $('dislocation-type').value=state.dislocationMode;$('show-dislocation').checked=state.showDislocation;
+  $('deformation-geometry-label').textContent=copy.geometryLabel;$('deformation-relation').textContent=mode.relation;
+  $('deformation-angle-label').textContent=copy.angle;$('deformation-angle').textContent=`${fmt(geometry.angleDegrees,1)}°`;
+  $('deformation-line-label').textContent=copy.line;$('deformation-line').textContent=`[${geometry.line.map(value=>fmt(value,2)).join(', ')}] · ${copy.schematic}`;
+  $('deformation-material-label').textContent=copy.material;$('deformation-material').textContent=profileCopy.name;
+  $('deformation-slip-label').textContent=copy.slip;$('deformation-slip').textContent=profileCopy.slip;
+  $('deformation-count-label').textContent=copy.systemCount;$('deformation-count').textContent=profileCopy.count;
+  $('deformation-burgers-label').textContent=copy.burger;$('deformation-burgers').textContent=profileCopy.burgers;
+  $('deformation-mode-explain').textContent=mode.explain;
+  $('deformation-note-label').textContent=copy.note;$('deformation-note').textContent=profileCopy.note;
+  $('deformation-compare-title').textContent=copy.compareTitle;
+  $('deformation-compare-copper-title').textContent=copy.compareCopper;$('deformation-compare-copper-text').textContent=copy.compareCopperText;
+  $('deformation-compare-silicon-title').textContent=copy.compareSilicon;$('deformation-compare-silicon-text').textContent=copy.compareSiliconText;
+  $('deformation-caveat').textContent=copy.caveat;
+  $('deformation-source').textContent=`${copy.source} ↗`;$('deformation-source').href=profile?.source||'https://www.doitpoms.ac.uk/tlplib/dislocations/summary.php';
+}
+function drawArrow(ctx,from,to,color,label){
+  drawLine(ctx,from,to,color,2.4);const angle=Math.atan2(to.y-from.y,to.x-from.x),head=7;
+  ctx.beginPath();ctx.moveTo(to.x,to.y);ctx.lineTo(to.x-head*Math.cos(angle-.48),to.y-head*Math.sin(angle-.48));ctx.lineTo(to.x-head*Math.cos(angle+.48),to.y-head*Math.sin(angle+.48));ctx.closePath();ctx.fillStyle=color;ctx.fill();
+  ctx.font='bold 11px ui-monospace,monospace';ctx.fillStyle=color;ctx.fillText(label,to.x+5,to.y-5);
+}
+function drawDislocationOverlay(ctx){
+  if(!state.showDislocation||!vectors||!metrics)return;
+  const geometry=dislocationGeometry(state.dislocationMode),centre=[state.n/2,state.n/2,state.n/2],half=Math.min(.36*state.n,.9);
+  const unit=vector=>{const length=Math.hypot(...vector);return vector.map(value=>value/length);};
+  const line=unit(geometry.line),burgers=unit(geometry.burgers);
+  const add=(origin,vector,scale)=>origin.map((value,index)=>value+vector[index]*scale);
+  const start=add(centre,line,-half),end=add(centre,line,half),core=project(centre);
+  const selected=deformationProfile(state.materialId,state.code).profile;
+  if(selected?.planeIndices){
+    const [h,k,l]=selected.planeIndices;try{const plane=millerPlane(h,k,l),offset=Math.floor(state.n/2);if(plane.vertices.length>=3){const points=plane.vertices.map(vertex=>project(vertex.map(value=>value+offset)));drawPolygon(ctx,points,'#79d6a51a','#79d6a58a');}}catch{}
+  }
+  if(state.dislocationMode==='edge'||state.dislocationMode==='mixed'){
+    const sheet=[[centre[0],centre[1]-half,centre[2]-half],[centre[0],centre[1],centre[2]-half],[centre[0],centre[1],centre[2]+half],[centre[0],centre[1]-half,centre[2]+half]].map(project);
+    drawPolygon(ctx,sheet,'#f3be752c','#f3be75a0');
+  }
+  if(state.dislocationMode==='screw'||state.dislocationMode==='mixed'){
+    const radius=half*.34;ctx.beginPath();
+    for(let step=0;step<=72;step++){const angle=step/72*Math.PI*4,position=[centre[0]+radius*Math.cos(angle),centre[1]+radius*Math.sin(angle),centre[2]-half+step/72*2*half],point=project(position);if(step===0)ctx.moveTo(point.x,point.y);else ctx.lineTo(point.x,point.y);}
+    ctx.strokeStyle='#a79aff';ctx.lineWidth=2.2;ctx.stroke();
+  }
+  drawLine(ctx,project(start),project(end),'#f08d9b',3.3);
+  const bEnd=project(add(centre,burgers,half*.92));
+  const lineEnd=project(add(centre,line,half*.92));
+  drawArrow(ctx,core,bEnd,'#62d5df','b');
+  const lineCore={x:core.x+(state.dislocationMode==='screw'?5:-5),y:core.y+(state.dislocationMode==='screw'?8:0)};
+  const lineTip={x:lineEnd.x+(state.dislocationMode==='screw'?5:-5),y:lineEnd.y+(state.dislocationMode==='screw'?8:0)};
+  drawArrow(ctx,lineCore,lineTip,'#a79aff','ξ');
+  if(state.dislocationMode==='edge'){
+    const label=project([centre[0],centre[1]-half*.55,centre[2]+half*.8]);ctx.font='10px system-ui';ctx.fillStyle='#f3be75';ctx.fillText(languageText('extraHalfPlane'),label.x+4,label.y);
+  }
+}
+function languageText(key){return ({es:{extraHalfPlane:'semiplano extra'},en:{extraHalfPlane:'extra half-plane'},fr:{extraHalfPlane:'demi-plan supplémentaire'}}[$('language').value]||{} )[key]||key;}
+
 function updatePracticePanel(){
   const keepChoiceFocus=$('practice-choices').contains(document.activeElement);
   const copy=practiceCopy(),question=copy.questions[practiceState.index];
@@ -126,6 +190,8 @@ $('clear-defect').addEventListener('click',()=>{state.defect=null;document.query
 $('reset-view').addEventListener('click',()=>{state.yaw=-.58;state.pitch=.42;state.zoom=1;$('zoom-slider').value='1';updateTelemetry();drawScene();});
 document.querySelectorAll('[data-camera]').forEach(button=>button.addEventListener('click',()=>rotateCamera(button.dataset.camera)));
 $('zoom-slider').addEventListener('input',e=>{state.zoom=Number(e.target.value);$('zoom-value').textContent=`${state.zoom.toFixed(1)}×`;drawScene();});
+$('dislocation-type').addEventListener('change',event=>{state.dislocationMode=event.target.value;updateDeformationPanel();drawScene();});
+$('show-dislocation').addEventListener('change',event=>{state.showDislocation=event.target.checked;drawScene();});
 $('practice-check').addEventListener('click',checkPractice);
 $('practice-next').addEventListener('click',nextPractice);
 $('theme-toggle').addEventListener('click',()=>{const html=document.documentElement;html.dataset.theme=html.dataset.theme==='dark'?'light':'dark';drawScene();});
