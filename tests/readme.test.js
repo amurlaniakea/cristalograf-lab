@@ -78,3 +78,12 @@ test('README reference numbering is continuous and model limits are synchronized
   assert.deepEqual(numbers, Array.from({length: numbers.length}, (_, index) => index + 1));
   for (const phrase of ['TTT/CCT envelopes are schematic','Les enveloppes TTT/CCT sont schématiques']) assert.ok(readme.includes(phrase));
 });
+
+
+test('README documents the mechanical-properties module in all three languages', async () => {
+  const readme = await read('../README.md');
+  for (const phrase of ['Propiedades mecánicas y tracción','Mechanical properties and tensile testing','Propriétés mécaniques et traction']) assert.ok(readme.includes(phrase), `Missing README phrase: ${phrase}`);
+  for (const file of ['mechanical-properties.js','mechanical-properties-ui.js','mechanical-properties.css','docs/mechanical-properties-guide.md']) assert.ok(readme.includes(file));
+  assert.match(readme, /ASTM E8\/E8M-25/);
+  assert.match(readme, /ASTM E140/);
+});

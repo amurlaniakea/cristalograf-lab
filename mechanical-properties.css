@@ -1,0 +1,45 @@
+/* SPDX-License-Identifier: AGPL-3.0-or-later
+ * Copyright (C) 2026 Pedro Sordo Martínez */
+.mechanical-panel{display:grid;gap:16px;margin-top:18px;padding:22px;min-width:0}
+.mechanical-controls{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.mechanical-field{display:flex;flex-direction:column;gap:8px;min-width:0;color:var(--muted,#a8b4c8);font-size:13px}
+.mechanical-field select,.mechanical-field input{width:100%;min-width:0}
+.mechanical-field output{color:var(--text,#edf3fb);font-weight:700;font-variant-numeric:tabular-nums}
+.mechanical-readout{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.mechanical-readout>div,.mechanical-metrics>div{display:grid;gap:5px;padding:13px 15px;border:1px solid var(--line,#26364b);border-radius:12px;background:var(--surface-2,rgba(255,255,255,.025));min-width:0}
+.mechanical-readout span,.mechanical-metrics span{color:var(--muted,#a8b4c8);font-size:12px}
+.mechanical-readout strong{font-size:19px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.mechanical-readout small{color:var(--accent,#79c7c2);font-size:12px}
+.mechanical-chart-head,.mechanical-metrics-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.mechanical-chart-head span,.mechanical-metrics-head span{color:var(--muted,#a8b4c8);font-size:12px}
+.mechanical-chart{border:1px solid var(--line,#26364b);border-radius:14px;background:var(--surface-2,rgba(255,255,255,.02));overflow:hidden;min-width:0}
+.mechanical-chart svg{display:block;width:100%;height:auto;min-height:240px}
+.mechanical-grid{stroke:var(--line,#26364b);stroke-width:1;stroke-dasharray:3 5}
+.mechanical-tick{fill:var(--muted,#a8b4c8);font-size:11px}
+.mechanical-axis{stroke:var(--muted,#a8b4c8);stroke-width:1.4}
+.mechanical-axis-label{fill:var(--text,#edf3fb);font-size:12px}
+.mechanical-stress-curve{fill:none;stroke:var(--accent,#70c9c4);stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+.mechanical-offset-line{stroke:var(--warning,#e9b56c);stroke-width:1.8;stroke-dasharray:7 5}
+.mechanical-yield-dot{fill:var(--warning,#e9b56c);stroke:var(--surface,#0b1421);stroke-width:1.5}
+.mechanical-uts-dot{fill:var(--accent-2,#bd9bf2);stroke:var(--surface,#0b1421);stroke-width:1.5}
+.mechanical-measured-dot{fill:var(--danger,#f28c8c);stroke:var(--surface,#0b1421);stroke-width:2}
+.mechanical-measured-ring{fill:none;stroke:var(--danger,#f28c8c);stroke-width:1.5;stroke-dasharray:2 3}
+.mechanical-legend{display:flex;gap:18px;flex-wrap:wrap;color:var(--muted,#a8b4c8);font-size:12px}
+.mechanical-legend span{display:inline-flex;align-items:center;gap:7px}
+.mechanical-legend i{display:inline-block;width:22px;height:3px;border-radius:4px;background:var(--accent,#70c9c4)}
+.mechanical-legend-offset{background:var(--warning,#e9b56c)!important;border-top:1px dashed currentColor}
+.mechanical-legend-point{width:9px!important;height:9px!important;border-radius:50%!important;background:var(--danger,#f28c8c)!important}
+.mechanical-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.mechanical-metrics strong{font-size:17px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.mechanical-note,.mechanical-energy-note,.mechanical-hardness,.mechanical-limits{margin:0;padding:13px 15px;border-left:3px solid var(--accent,#70c9c4);border-radius:0 10px 10px 0;background:var(--surface-2,rgba(255,255,255,.025));color:var(--muted,#a8b4c8);font-size:13px;line-height:1.65}
+.mechanical-energy-note p,.mechanical-hardness p,.mechanical-limits p{margin:5px 0 0}
+.mechanical-hardness{border-left-color:var(--warning,#e9b56c)}
+.mechanical-quiz{display:grid;gap:12px;padding:16px;border:1px solid var(--line,#26364b);border-radius:13px}
+.mechanical-quiz h3{margin:5px 0 0;font-size:19px}
+.mechanical-sources{display:flex;gap:14px;flex-wrap:wrap;align-items:center;font-size:12px;color:var(--muted,#a8b4c8)}
+.mechanical-sources a{color:var(--accent,#70c9c4);text-decoration:none}
+.mechanical-sources a:hover{text-decoration:underline}
+.mechanical-sources a:focus-visible,.mechanical-panel button:focus-visible,.mechanical-panel select:focus-visible,.mechanical-panel input:focus-visible{outline:2px solid var(--accent,#70c9c4);outline-offset:3px}
+@media(max-width:900px){.mechanical-controls{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.mechanical-panel{padding:16px;gap:13px}.mechanical-controls,.mechanical-readout,.mechanical-metrics{grid-template-columns:1fr 1fr}.mechanical-readout>div:first-child{grid-column:1/-1}.mechanical-chart svg{min-height:190px}.mechanical-readout strong,.mechanical-metrics strong{font-size:16px}}
+@media(max-width:390px){.mechanical-controls,.mechanical-readout,.mechanical-metrics{grid-template-columns:1fr}}
