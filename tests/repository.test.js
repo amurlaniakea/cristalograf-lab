@@ -6,7 +6,7 @@ import {readFile} from 'node:fs/promises';
 
 const read=path=>readFile(new URL(path,import.meta.url),'utf8');
 test('code files carry the expected SPDX identifier and attribution',async()=>{
-  for(const path of ['../app.js','../learning-content.js','../materials.js','../deformation.js','../diffraction.js','../diffraction-ui.js','../lattice-core.js','../lattice_core.py','../test_lattice.py']){
+  for(const path of ['../app.js','../learning-content.js','../materials.js','../deformation.js','../diffraction.js','../diffraction-ui.js','../binary-phase.js','../binary-phase-ui.js','../lattice-core.js','../lattice_core.py','../test_lattice.py']){
     const source=await read(path);
     assert.match(source,/SPDX-License-Identifier: AGPL-3\.0-or-later/);
     assert.match(source,/Pedro Sordo Martínez/);

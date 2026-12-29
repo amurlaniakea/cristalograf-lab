@@ -40,8 +40,9 @@ Crystal-Lattice-Lab es un laboratorio visual para conectar la simetría cristali
 - **Módulo de mecánica cristalina:** esquemas de dislocaciones de arista, hélice y mixtas; vector de Burgers, línea de dislocación y sistemas de deslizamiento de Cu, α-Fe, Mg y Si.
 - **Difracción de rayos X (DRX):** ley de Bragg, distancias interplanares, factor de estructura, extinciones sistemáticas y patrones ideales de Cu, α-Fe, Mg, Si y NaCl. Incluye una práctica de identificación FCC / BCC / HCP.
 - **Equilibrio y transformaciones de fase:** secuencia alotrópica aproximada del hierro puro cerca de 1 bar (α-BCC → γ-FCC → δ-BCC → líquido), punto de Curie, criterio de estabilidad de Gibbs y calculadora genérica de Clapeyron.
+- **Diagramas binarios A–B:** modelo isomorfo ideal con liquidus, solidus, línea de enlace, composiciones de equilibrio y regla de la palanca para fracciones molares de líquido y sólido.
 
-La [guía científica de DRX](docs/xrd-guide.md) está disponible en ES / EN / FR y detalla ecuaciones, fuentes y límites del modelo. La [guía de equilibrio de fases](docs/phase-equilibria-guide.md) explica el ejemplo del hierro y las hipótesis termodinámicas. Los parámetros y fuentes de cada ficha se detallan en [Ejemplos de materiales](docs/material-examples.md). La [guía de dislocaciones y deslizamiento](docs/deformation-guide.md) desarrolla los conceptos y sus límites en ES / EN / FR.
+La [guía científica de DRX](docs/xrd-guide.md) está disponible en ES / EN / FR y detalla ecuaciones, fuentes y límites del modelo. La [guía de equilibrio de fases](docs/phase-equilibria-guide.md) explica el ejemplo del hierro y las hipótesis termodinámicas. La [guía de diagramas binarios](docs/binary-phase-guide.md) deriva el modelo ideal A–B, las líneas liquidus/solidus y la regla de la palanca. Los parámetros y fuentes de cada ficha se detallan en [Ejemplos de materiales](docs/material-examples.md). La [guía de dislocaciones y deslizamiento](docs/deformation-guide.md) desarrolla los conceptos y sus límites en ES / EN / FR.
 
 ### Uso en el aula
 
@@ -53,6 +54,7 @@ La [guía científica de DRX](docs/xrd-guide.md) está disponible en ES / EN / F
 6. Debatir por qué el esquema de dislocaciones no predice por sí solo la ductilidad ni la fractura.
 7. Comparar patrones DRX de Cu, α-Fe y Mg, cambiar λ y resolver una muestra sorpresa por sus reflexiones permitidas.
 8. Seguir las regiones α, γ y δ del hierro puro; separar el punto de Curie magnético de las transformaciones estructurales y discutir el criterio de mínimo de Gibbs.
+9. Explorar un sistema binario ideal A–B, trazar una línea de enlace y calcular las fracciones molares de líquido y sólido con la regla de la palanca.
 
 La [guía didáctica ampliada](docs/teaching-guide.md) incluye las 14 redes, ejemplos estructurales documentados, una secuencia docente y fuentes cristalográficas.
 
@@ -113,7 +115,8 @@ Este proyecto es una **idealización geométrica estática**, no una simulación
 - Los defectos introducidos son marcadores esquemáticos. No se calculan energías de formación, relajación atómica, concentraciones de equilibrio, movilidad ni campos elásticos.
 - No se representan dislocaciones, superficies, maclas, fronteras de grano ni la microestructura policristalina.
 - El corte de Miller es una ayuda de orientación. El visor no calcula aún una densidad planar rigurosa para bases multiatómicas y todas las métricas posibles.
-- El módulo termodinámico usa hierro puro cerca de 1 bar con temperaturas de referencia aproximadas. Sus curvas de Gibbs son esquemáticas y adimensionales, no datos CALPHAD; la calculadora de Clapeyron es genérica y no ajusta fronteras reales del hierro.
+- El módulo termodinámico del hierro usa temperaturas de referencia aproximadas cerca de 1 bar; sus curvas de Gibbs son esquemáticas y adimensionales, no datos CALPHAD.
+- El nuevo diagrama binario es un sistema isomorfo ideal: supone soluciones ideales en sólido y líquido, entalpías de fusión constantes y ΔCp de fusión despreciable. No representa eutécticos, peritécticos, compuestos intermetálicos, brechas de miscibilidad ni datos experimentales de una aleación real.
 
 Usa el laboratorio para aprender geometría y vocabulario, no como sustituto de difracción, microscopía, cristalografía de refinamiento o simulaciones físicas.
 
@@ -140,6 +143,7 @@ python3 -m unittest -v test_lattice.py
 - `deformation.js` y `docs/deformation-guide.md`: clasificación geométrica de dislocaciones, sistemas de deslizamiento y límites del esquema; explicaciones ES / EN / FR.
 - `diffraction.js`, `diffraction-ui.js` y `docs/xrd-guide.md`: ley de Bragg, factor de estructura, patrones geométricos de polvo y límites del modelo DRX.
 - `phase-equilibria.js`, `phase-equilibria-ui.js` y `docs/phase-equilibria-guide.md`: secuencia de fases del hierro puro, curvas de Gibbs esquemáticas y calculadora genérica de Clapeyron.
+- `binary-phase.js`, `binary-phase-ui.js` y `docs/binary-phase-guide.md`: equilibrio sólido–líquido de un sistema binario ideal, líneas liquidus/solidus, línea de enlace y regla de la palanca.
 - `lattice_core.py`: implementación de referencia Python estándar para cálculos y tests científicos básicos.
 - `test_lattice.py`: pruebas `unittest`.
 - `tests/*.test.js`: pruebas nativas del motor y de integridad del repositorio.
@@ -164,6 +168,9 @@ python3 -m unittest -v test_lattice.py
 15. Laughlin, D. E. (2018). “The β Iron Controversy Revisited”. *Journal of Phase Equilibria and Diffusion*, 39, 274–279. DOI: [10.1007/s11669-018-0638-z](https://doi.org/10.1007/s11669-018-0638-z).
 16. Patiño Douce, A. E. (2011). “Phase equilibrium and phase diagrams”. *Thermodynamics of the Earth and Planets*, Cambridge University Press. DOI: [10.1017/CBO9780511974854.007](https://doi.org/10.1017/CBO9780511974854.007).
 17. Abe, T. (2026). “CALPHAD”. *Netsu Sokutei*, 53(2), 71–77. DOI: [10.11311/jscta.53.2_71](https://doi.org/10.11311/jscta.53.2_71).
+18. Kattner, U. R. (1997). “The thermodynamic modeling of multicomponent phase equilibria”. *JOM*, 49(12), 14–19. DOI: [10.1007/s11837-997-0024-5](https://doi.org/10.1007/s11837-997-0024-5). [NIST record](https://www.metallurgy.nist.gov/phase/papers/jom/thermo_model.html).
+19. Kőrösy, G., Roósz, A. & Mende, T. (2024). “The Concept of the Estimation of Phase Diagrams, Part I: Binary Equilibrium Phase Diagrams”. *Metals*, 14(11), 1266. DOI: [10.3390/met14111266](https://doi.org/10.3390/met14111266).
+20. Pelton, A. D. (2020). “Temperature–Composition Phase Diagrams”. *Phase Transitions in Materials*, Cambridge University Press, pp. 21–58. DOI: [10.1017/9781108641449.004](https://doi.org/10.1017/9781108641449.004).
 
 ### GitHub Pages
 
@@ -195,8 +202,9 @@ Crystal-Lattice-Lab is a visual teaching lab linking crystal symmetry to the geo
 - **Crystal mechanics module:** edge, screw and mixed dislocation schematics; Burgers vector, dislocation line and slip systems in Cu, α-Fe, Mg and Si.
 - **X-ray diffraction (XRD):** Bragg law, interplanar spacings, structure factor, systematic absences and ideal patterns for Cu, α-Fe, Mg, Si and NaCl. Includes an FCC / BCC / HCP phase-identification exercise.
 - **Phase equilibrium and transformations:** approximate pure-iron sequence near 1 bar (α-BCC → γ-FCC → δ-BCC → liquid), Curie point, Gibbs stability criterion and a generic Clapeyron calculator.
+- **Binary A–B phase diagrams:** ideal isomorphous model with liquidus, solidus, tie-line, equilibrium compositions and the lever rule for liquid/solid mole fractions.
 
-The [XRD scientific guide](docs/xrd-guide.md) is available in ES / EN / FR and documents equations, sources and model boundaries. The [phase-equilibrium guide](docs/phase-equilibria-guide.md) explains the pure-iron example and its thermodynamic assumptions. Reference parameters and sources are listed in [Material examples](docs/material-examples.md). The [Dislocations and slip guide](docs/deformation-guide.md) explains the concepts and model boundaries in ES / EN / FR.
+The [XRD scientific guide](docs/xrd-guide.md) is available in ES / EN / FR and documents equations, sources and model boundaries. The [phase-equilibrium guide](docs/phase-equilibria-guide.md) explains the pure-iron example and its thermodynamic assumptions. The [binary phase-diagram guide](docs/binary-phase-guide.md) derives the ideal A–B model, liquidus/solidus boundaries and lever rule. Reference parameters and sources are listed in [Material examples](docs/material-examples.md). The [Dislocations and slip guide](docs/deformation-guide.md) explains the concepts and model boundaries in ES / EN / FR.
 
 ### Classroom sequence
 
@@ -208,6 +216,7 @@ The [XRD scientific guide](docs/xrd-guide.md) is available in ES / EN / FR and d
 6. Discuss why a dislocation schematic alone cannot predict ductility or fracture.
 7. Compare XRD patterns for Cu, α-Fe and Mg, change λ and solve a mystery sample from its allowed reflections.
 8. Follow the α, γ and δ regions of pure iron; distinguish the magnetic Curie point from structural transformations and discuss the minimum-Gibbs criterion.
+9. Explore an ideal binary A–B system, draw a tie-line and calculate liquid/solid mole fractions with the lever rule.
 
 The [extended teaching guide](docs/teaching-guide.md) contains all 14 lattices, documented structure examples, a classroom sequence and crystallographic sources.
 
@@ -255,7 +264,8 @@ This project is a **static geometric idealization**, not molecular dynamics or a
 - Defects are schematic markers. Formation energies, atomic relaxation, equilibrium concentrations, mobility and elastic fields are not calculated.
 - Dislocations, surfaces, twins, grain boundaries and polycrystalline microstructure are not represented.
 - The Miller cut is an orientation aid; rigorous planar-density calculation for arbitrary multi-atom bases and metrics is not yet implemented.
-- The thermodynamics module uses pure iron near 1 bar and approximate reference temperatures. Gibbs curves are schematic and dimensionless, not CALPHAD data; the Clapeyron calculator is generic and is not fitted to iron boundaries.
+- The pure-iron thermodynamics module uses approximate reference temperatures near 1 bar; its Gibbs curves are schematic and dimensionless, not CALPHAD data.
+- The binary diagram is an ideal isomorphous system: it assumes ideal solid and liquid solutions, constant fusion enthalpies and negligible fusion ΔCp. It does not represent eutectics, peritectics, intermetallic compounds, miscibility gaps or experimental data for a real alloy.
 
 Use the lab to learn geometry and vocabulary, not as a substitute for diffraction, microscopy, crystallographic refinement or physical simulation.
 
@@ -272,7 +282,7 @@ Open `http://localhost:8000`. No package manager, runtime library or build step 
 ### Architecture
 
 `index.html`, `app.css`, `app.js` are the interface and Canvas viewer; `lattice-core.js` is the browser/Node geometry engine; `lattice_core.py` is the standard-library Python reference implementation; `materials.js` stores documented material presets and multilingual practice content; `deformation.js` classifies dislocation geometry and contains slip-system teaching data; `docs/material-examples.md` and `docs/deformation-guide.md` record data provenance and model boundaries; `test_lattice.py` and `tests/*.test.js` test the calculations and repository integrity. GitHub Pages deployment is defined in `.github/workflows/pages.yml`.
-`diffraction.js` and `diffraction-ui.js` implement the ideal powder-pattern teaching model; `phase-equilibria.js` and `phase-equilibria-ui.js` provide the pure-iron phase sequence, schematic Gibbs curves and generic Clapeyron calculator. See `docs/xrd-guide.md` and `docs/phase-equilibria-guide.md` for assumptions and limits.
+`diffraction.js` and `diffraction-ui.js` implement the ideal powder-pattern teaching model; `phase-equilibria.js` and `phase-equilibria-ui.js` provide the pure-iron phase sequence, schematic Gibbs curves and generic Clapeyron calculator; `binary-phase.js` and `binary-phase-ui.js` calculate an ideal isomorphous binary diagram and lever-rule fractions. See `docs/xrd-guide.md`, `docs/phase-equilibria-guide.md` and `docs/binary-phase-guide.md` for assumptions and limits.
 
 ### Scientific references
 
@@ -302,8 +312,9 @@ Crystal-Lattice-Lab est un laboratoire pédagogique visuel qui relie la symétri
 - **Module de mécanique cristalline :** schémas de dislocations coin, vis et mixtes ; vecteur de Burgers, ligne de dislocation et systèmes de glissement de Cu, α-Fe, Mg et Si.
 - **Diffraction des rayons X (DRX) :** loi de Bragg, distances interréticulaires, facteur de structure, extinctions systématiques et diagrammes idéaux pour Cu, α-Fe, Mg, Si et NaCl. Inclut un exercice d’identification FCC / BCC / HCP.
 - **Équilibre et transformations de phase :** séquence allotropique approximative du fer pur près de 1 bar (α-BCC → γ-FCC → δ-BCC → liquide), point de Curie, critère de stabilité de Gibbs et calculateur générique de Clapeyron.
+- **Diagrammes binaires A–B :** modèle isomorphe idéal avec liquidus, solidus, ligne de liaison, compositions d’équilibre et règle du levier pour les fractions molaires liquide/solide.
 
-Le [guide scientifique DRX](docs/xrd-guide.md) est disponible en ES / EN / FR et décrit les équations, les sources et les limites du modèle. Le [guide d’équilibre des phases](docs/phase-equilibria-guide.md) explique l’exemple du fer pur et les hypothèses thermodynamiques. Les paramètres et les sources sont détaillés dans [Exemples de matériaux](docs/material-examples.md). Le [guide des dislocations et du glissement](docs/deformation-guide.md) présente les concepts et les limites du modèle en ES / EN / FR.
+Le [guide scientifique DRX](docs/xrd-guide.md) est disponible en ES / EN / FR et décrit les équations, les sources et les limites du modèle. Le [guide d’équilibre des phases](docs/phase-equilibria-guide.md) explique l’exemple du fer pur et les hypothèses thermodynamiques. Le [guide des diagrammes binaires](docs/binary-phase-guide.md) dérive le modèle idéal A–B, les lignes liquidus/solidus et la règle du levier. Les paramètres et les sources sont détaillés dans [Exemples de matériaux](docs/material-examples.md). Le [guide des dislocations et du glissement](docs/deformation-guide.md) présente les concepts et les limites du modèle en ES / EN / FR.
 
 ### Séquence pédagogique
 
@@ -315,6 +326,7 @@ Le [guide scientifique DRX](docs/xrd-guide.md) est disponible en ES / EN / FR et
 6. Discuter pourquoi un schéma de dislocation ne prédit pas à lui seul la ductilité ou la rupture.
 7. Comparer les diagrammes DRX de Cu, α-Fe et Mg, modifier λ et identifier un échantillon mystère à partir de ses réflexions permises.
 8. Suivre les domaines α, γ et δ du fer pur ; distinguer le point de Curie magnétique des transformations structurales et discuter le critère du minimum de Gibbs.
+9. Explorer un système binaire idéal A–B, tracer une ligne de liaison et calculer les fractions molaires liquide/solide avec la règle du levier.
 
 Le [guide pédagogique étendu](docs/teaching-guide.md) présente les 14 réseaux, des exemples structuraux documentés, une séquence de cours et des sources cristallographiques.
 
@@ -362,7 +374,8 @@ Ce projet est une **idéalisation géométrique statique**, et non une dynamique
 - Les défauts sont des marqueurs schématiques. Les énergies de formation, relaxations atomiques, concentrations d’équilibre, mobilités et champs élastiques ne sont pas calculés.
 - Les dislocations, surfaces, macles, joints de grains et microstructures polycristallines ne sont pas représentés.
 - La coupe de Miller aide à visualiser l’orientation ; le calcul rigoureux de densité planaire pour toute base multiatomique et toute métrique n’est pas encore implémenté.
-- Le module thermodynamique utilise le fer pur près de 1 bar et des températures de référence approximatives. Les courbes de Gibbs sont schématiques et sans dimension, pas des données CALPHAD ; le calculateur de Clapeyron est générique et non ajusté aux frontières du fer.
+- Le module thermodynamique du fer utilise des températures de référence approximatives près de 1 bar ; ses courbes de Gibbs sont schématiques et sans dimension, pas des données CALPHAD.
+- Le diagramme binaire est un système isomorphe idéal : solutions idéales solide et liquide, enthalpies de fusion constantes et ΔCp de fusion négligée. Il ne représente ni eutectiques, péritectiques, composés intermétalliques, lacunes de miscibilité ni données expérimentales d’un alliage réel.
 
 Utiliser ce laboratoire pour apprendre la géométrie et le vocabulaire, et non comme substitut à la diffraction, la microscopie, l’affinement cristallographique ou la simulation physique.
 
@@ -379,7 +392,7 @@ Ouvrir `http://localhost:8000`. Aucun gestionnaire de paquets ni dépendance d�
 ### Architecture
 
 `index.html`, `app.css`, `app.js` contiennent l’interface et le visualiseur Canvas ; `lattice-core.js` est le moteur géométrique utilisé par le navigateur et Node ; `lattice_core.py` est l’implémentation Python standard de référence ; `materials.js` contient les exemples structuraux documentés et les exercices trilingues ; `deformation.js` classe la géométrie des dislocations et contient les données pédagogiques de glissement ; `docs/material-examples.md` et `docs/deformation-guide.md` indiquent la provenance des données et les limites du modèle ; `test_lattice.py` et `tests/*.test.js` vérifient les calculs et l’intégrité du dépôt. Le déploiement GitHub Pages est décrit dans `.github/workflows/pages.yml`.
-`diffraction.js` et `diffraction-ui.js` fournissent le modèle pédagogique de diagramme de poudre ; `phase-equilibria.js` et `phase-equilibria-ui.js` présentent la séquence du fer pur, des courbes de Gibbs schématiques et le calculateur générique de Clapeyron. Voir `docs/xrd-guide.md` et `docs/phase-equilibria-guide.md` pour les hypothèses et les limites.
+`diffraction.js` et `diffraction-ui.js` fournissent le modèle pédagogique de diagramme de poudre ; `phase-equilibria.js` et `phase-equilibria-ui.js` présentent la séquence du fer pur, des courbes de Gibbs schématiques et le calculateur générique de Clapeyron ; `binary-phase.js` et `binary-phase-ui.js` calculent un diagramme binaire isomorphe idéal et les fractions par la règle du levier. Voir `docs/xrd-guide.md`, `docs/phase-equilibria-guide.md` et `docs/binary-phase-guide.md` pour les hypothèses et les limites.
 
 ### Références scientifiques
 
