@@ -18,7 +18,7 @@ test('strengthening module is linked after diffusion with its stylesheet', async
 
 test('strengthening controls expose all four mechanisms and their physical inputs', async () => {
   const ui = await read('../strengthening-lab-ui.js');
-  for (const id of ['strengthening-base','strengthening-grain','strengthening-ky','strengthening-rho','strengthening-shear','strengthening-burgers','strengthening-alpha','strengthening-solute','strengthening-solution-k','strengthening-particle','strengthening-spacing','strengthening-use-grain','strengthening-use-dislocations','strengthening-use-solution','strengthening-use-precipitation','strengthening-total','strengthening-grain-chart','strengthening-quiz-options']) {
+  for (const id of ['strengthening-base','strengthening-grain','strengthening-ky','strengthening-rho','strengthening-shear','strengthening-burgers','strengthening-alpha','strengthening-solute','strengthening-solution-k','strengthening-particle','strengthening-spacing','strengthening-use-grain','strengthening-use-dislocations','strengthening-use-solution','strengthening-use-precipitation','strengthening-total','strengthening-grain-chart','strengthening-quiz-options','strengthening-quiz-feedback','strengthening-quiz-feedback-title','strengthening-quiz-feedback-detail']) {
     assert.ok(ui.includes(`id="${id}"`), `missing strengthening control ${id}`);
   }
   for (const method of ['calculateStrengthening','buildGrainSizeCurve']) assert.ok(ui.includes(method));
@@ -39,10 +39,26 @@ test('strengthening interface renders the reference result and reacts to inputs 
   const previousDocument = globalThis.document;
   const nodes = new Map();
   class FakeNode {
-    constructor(id) { this.id=id; this.value=''; this.innerHTML=''; this.textContent=''; this.checked=false; this.disabled=false; this.dataset={}; this.listeners={}; this.attributes={}; this.style={}; }
+    constructor(id) { this.id=id; this.value=''; this._innerHTML=''; this.children=[]; this.textContent=''; this.checked=false; this.disabled=false; this.hidden=false; this.className=''; this.dataset={}; this.listeners={}; this.attributes={}; this.style={}; }
+    get innerHTML() { return this._innerHTML; }
+    set innerHTML(html) {
+      this._innerHTML=html;
+      this.children=[];
+      for (const match of html.matchAll(/<button\b([^>]*)>([\s\S]*?)<\/button>/g)) {
+        const attrs=match[1], answer=attrs.match(/data-strengthening-answer="(\d+)"/);
+        if (!answer) continue;
+        const button=new FakeNode(`strengthening-answer-${answer[1]}`);
+        button.dataset.strengtheningAnswer=answer[1];
+        button.className=attrs.match(/class="([^"]+)"/)?.[1]??'';
+        button.disabled=/\sdisabled(?:\s|$)/.test(attrs);
+        button.attributes['aria-pressed']=attrs.match(/aria-pressed="([^"]+)"/)?.[1]??'false';
+        button.textContent=match[2].replace(/<[^>]*>/g,'').trim();
+        this.children.push(button);
+      }
+    }
     addEventListener(type, callback) { (this.listeners[type]??=[]).push(callback); }
     setAttribute(name, value) { this.attributes[name]=value; }
-    querySelectorAll() { return []; }
+    querySelectorAll(selector) { return selector.includes('data-strengthening-answer') ? this.children : []; }
     insertAdjacentHTML(_position, html) {
       for (const match of html.matchAll(/\bid="([^"]+)"/g)) getNode(match[1]);
       const defaults = {
@@ -85,10 +101,89 @@ test('strengthening interface renders the reference result and reacts to inputs 
   }
 });
 
-test('strengthening styles are responsive, keyboard accessible and respect reduced motion', async () => {
+test('guided practice evaluates a selected answer immediately and explains both outcomes', async () => {
+  const previousDocument = globalThis.document;
+  const nodes = new Map();
+  class FakeNode {
+    constructor(id) { this.id=id; this.value=''; this._innerHTML=''; this.children=[]; this.textContent=''; this.checked=false; this.disabled=false; this.hidden=false; this.className=''; this.dataset={}; this.listeners={}; this.attributes={}; this.style={}; }
+    get innerHTML() { return this._innerHTML; }
+    set innerHTML(html) {
+      this._innerHTML=html;
+      this.children=[];
+      for (const match of html.matchAll(/<button\b([^>]*)>([\s\S]*?)<\/button>/g)) {
+        const attrs=match[1], answer=attrs.match(/data-strengthening-answer="(\d+)"/);
+        if (!answer) continue;
+        const button=new FakeNode(`strengthening-answer-${answer[1]}`);
+        button.dataset.strengtheningAnswer=answer[1];
+        button.className=attrs.match(/class="([^"]+)"/)?.[1]??'';
+        button.disabled=/\sdisabled(?:\s|$)/.test(attrs);
+        button.textContent=match[2].replace(/<[^>]*>/g,'').trim();
+        this.children.push(button);
+      }
+    }
+    addEventListener(type, callback) { (this.listeners[type]??=[]).push(callback); }
+    querySelectorAll(selector) { return selector.includes('data-strengthening-answer') ? this.children : []; }
+    insertAdjacentHTML(_position, html) {
+      for (const match of html.matchAll(/\bid="([^"]+)"/g)) getNode(match[1]);
+      const defaults = {
+        'strengthening-base':'70','strengthening-grain':'15','strengthening-ky':'0.18','strengthening-rho':'14',
+        'strengthening-shear':'26','strengthening-burgers':'0.256','strengthening-alpha':'0.25','strengthening-solute':'2',
+        'strengthening-solution-k':'18','strengthening-particle':'25','strengthening-spacing':'200'
+      };
+      for (const [id,value] of Object.entries(defaults)) getNode(id).value=value;
+      for (const id of ['strengthening-use-grain','strengthening-use-dislocations','strengthening-use-solution','strengthening-use-precipitation']) getNode(id).checked=true;
+    }
+  }
+  function getNode(id) { if (!nodes.has(id)) nodes.set(id,new FakeNode(id)); return nodes.get(id); }
+  getNode('diffusion-panel');
+  getNode('language').value='es';
+  globalThis.document={ getElementById:id=>nodes.get(id)??null };
+  try {
+    await import(`../strengthening-lab-ui.js?quiz=${Date.now()}`);
+    const options=getNode('strengthening-quiz-options');
+    const feedback=getNode('strengthening-quiz-feedback');
+    const next=getNode('strengthening-quiz-next');
+    assert.equal(feedback.hidden,true);
+    assert.equal(next.disabled,true);
+
+    options.children[0].listeners.click[0]();
+    assert.equal(feedback.hidden,false);
+    assert.equal(feedback.dataset.state,'correct');
+    assert.match(getNode('strengthening-quiz-feedback-title').textContent,/Muy bien/);
+    assert.match(getNode('strengthening-quiz-feedback-detail').textContent,/√ρ/);
+    assert.match(options.children[0].className,/is-correct/);
+    assert.equal(options.children[1].disabled,true);
+    assert.equal(next.disabled,false);
+
+    next.listeners.click[0]();
+    assert.match(getNode('strengthening-quiz-question').textContent,/Hall–Petch/);
+    options.children[0].listeners.click[0]();
+    assert.equal(feedback.dataset.state,'incorrect');
+    assert.match(getNode('strengthening-quiz-feedback-title').textContent,/No exactamente/);
+    assert.match(getNode('strengthening-quiz-feedback-detail').textContent,/Granos más pequeños aumentan el límite elástico/);
+    assert.match(options.children[0].className,/is-incorrect/);
+    assert.match(options.children[1].className,/is-correct/);
+    assert.match(getNode('strengthening-quiz-feedback-detail').textContent,/σᵧ/);
+
+    getNode('language').value='en';
+    getNode('language').listeners.change[0]();
+    assert.equal(getNode('strengthening-quiz-feedback-title').textContent,'Not quite.');
+    assert.match(getNode('strengthening-quiz-feedback-detail').textContent,/Smaller grains raise yield strength/);
+  } finally {
+    if (previousDocument===undefined) delete globalThis.document;
+    else globalThis.document=previousDocument;
+  }
+});
+
+test('strengthening styles prevent field overlap and make quiz feedback explicit', async () => {
   const css = await read('../strengthening-lab.css');
+  assert.match(css, /grid-template-columns:minmax\(0,1fr\) minmax\(118px,140px\)/);
   assert.match(css, /@media\(max-width:850px\)/);
   assert.match(css, /@media\(max-width:560px\)/);
+  assert.match(css, /minmax\(100px,116px\)/);
+  assert.match(css, /strengthening-quiz-option\.is-correct/);
+  assert.match(css, /strengthening-quiz-option\.is-incorrect/);
+  assert.match(css, /practice-feedback\[hidden\]\{display:none\}/);
   assert.match(css, /focus-visible/);
   assert.match(css, /prefers-reduced-motion/);
 });

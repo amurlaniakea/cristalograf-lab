@@ -17,7 +17,7 @@ const COPY = {
     solutionName:'Átomos en solución sólida', solutionText:'Átomos sustitucionales o intersticiales distorsionan la red e interactúan con dislocaciones. La magnitud depende de la química, el tamaño relativo, la concentración y la temperatura.',
     grainName:'Fronteras de grano', grainText:'Las diferencias de orientación y la estructura de la frontera dificultan la transmisión del deslizamiento entre granos. La relación Hall–Petch es una aproximación para muchos policristales.',
     precipName:'Precipitados y dispersoides', precipText:'Partículas de segunda fase pueden cortarse o rodearse por dislocaciones. El cálculo usa una aproximación Orowan para obstáculos no cortables; el mecanismo real depende del tamaño, coherencia, forma y distribución.',
-    quizEyebrow:'PRÁCTICA GUIADA', quizTitle:'Razona el efecto de las dislocaciones', quizCheck:'Comprobar', quizNext:'Otra pregunta', correct:'Correcto. ', incorrect:'No exactamente. ',
+    quizEyebrow:'PRÁCTICA GUIADA', quizTitle:'Razona el efecto de las dislocaciones', quizNext:'Otra pregunta', quizCorrectTitle:'¡Muy bien!', quizIncorrectTitle:'No exactamente.', quizCorrectDetail:'Tu respuesta es correcta.', quizIncorrectDetail:'La respuesta correcta es:', quizExplanationLabel:'Explicación:',
     questions:[
       {q:'Si la densidad de dislocaciones aumenta cuatro veces, ¿qué ocurre con la contribución de Taylor?',a:['Se duplica','Se cuadruplica','Se reduce a la mitad'],ok:0,e:'La relación de Taylor es proporcional a √ρ. Multiplicar ρ por cuatro multiplica la contribución por √4 = 2.'},
       {q:'¿Qué predice Hall–Petch en su intervalo clásico?',a:['Granos más grandes aumentan el límite elástico','Granos más pequeños aumentan el límite elástico','El tamaño de grano no influye'],ok:1,e:'σᵧ = σ₀ + kᵧ d⁻¹ᐟ²: al disminuir d aumenta el término Hall–Petch, dentro del rango de validez.'},
@@ -42,7 +42,7 @@ const COPY = {
     solutionName:'Solute atoms', solutionText:'Substitutional or interstitial atoms distort the lattice and interact with dislocations. The magnitude depends on chemistry, size misfit, concentration and temperature.',
     grainName:'Grain boundaries', grainText:'Orientation changes and boundary structure make slip transfer between grains more difficult. Hall–Petch is an approximation for many polycrystals.',
     precipName:'Precipitates and dispersoids', precipText:'Second-phase particles may be sheared or bypassed by dislocations. The calculation uses a simplified Orowan estimate for non-shearable obstacles; the actual mechanism depends on size, coherency, shape and distribution.',
-    quizEyebrow:'GUIDED PRACTICE', quizTitle:'Reason about dislocations', quizCheck:'Check answer', quizNext:'Another question', correct:'Correct. ', incorrect:'Not quite. ',
+    quizEyebrow:'GUIDED PRACTICE', quizTitle:'Reason about dislocations', quizNext:'Another question', quizCorrectTitle:'Correct!', quizIncorrectTitle:'Not quite.', quizCorrectDetail:'Your answer is correct.', quizIncorrectDetail:'The correct answer is:', quizExplanationLabel:'Explanation:',
     questions:[
       {q:'If dislocation density increases fourfold, what happens to the Taylor contribution?',a:['It doubles','It quadruples','It halves'],ok:0,e:'The Taylor relation is proportional to √ρ. Multiplying ρ by four multiplies the contribution by √4 = 2.'},
       {q:'What does Hall–Petch predict in its classical range?',a:['Larger grains raise yield strength','Smaller grains raise yield strength','Grain size has no effect'],ok:1,e:'σᵧ = σ₀ + kᵧ d⁻¹ᐟ²: reducing d raises the Hall–Petch term within its validity range.'},
@@ -67,7 +67,7 @@ const COPY = {
     solutionName:'Atomes en solution solide', solutionText:'Les atomes substitutionnels ou interstitiels déforment le réseau et interagissent avec les dislocations. L’effet dépend de la chimie, de l’écart de taille, de la concentration et de la température.',
     grainName:'Joints de grains', grainText:'Les changements d’orientation et la structure du joint rendent le transfert du glissement entre grains plus difficile. Hall–Petch est une approximation pour de nombreux polycristaux.',
     precipName:'Précipités et dispersoïdes', precipText:'Les particules de seconde phase peuvent être cisaillées ou contournées par les dislocations. Le calcul utilise une approximation d’Orowan pour des obstacles non cisaillables ; le mécanisme réel dépend de la taille, de la cohérence, de la forme et de la distribution.',
-    quizEyebrow:'EXERCICE GUIDÉ', quizTitle:'Raisonner sur les dislocations', quizCheck:'Vérifier', quizNext:'Question suivante', correct:'Correct. ', incorrect:'Pas tout à fait. ',
+    quizEyebrow:'EXERCICE GUIDÉ', quizTitle:'Raisonner sur les dislocations', quizNext:'Question suivante', quizCorrectTitle:'Bonne réponse !', quizIncorrectTitle:'Pas tout à fait.', quizCorrectDetail:'Votre réponse est correcte.', quizIncorrectDetail:'La bonne réponse est :', quizExplanationLabel:'Explication :',
     questions:[
       {q:'Si la densité de dislocations est multipliée par quatre, que devient la contribution de Taylor ?',a:['Elle double','Elle quadruple','Elle est divisée par deux'],ok:0,e:'La relation de Taylor est proportionnelle à √ρ. Multiplier ρ par quatre multiplie la contribution par √4 = 2.'},
       {q:'Que prévoit Hall–Petch dans son domaine classique ?',a:['De gros grains augmentent la limite d’élasticité','De petits grains augmentent la limite d’élasticité','La taille des grains n’a aucun effet'],ok:1,e:'σᵧ = σ₀ + kᵧ d⁻¹ᐟ² : lorsque d diminue, le terme Hall–Petch augmente dans son domaine de validité.'},
@@ -132,7 +132,7 @@ const panel = `
       <article><span aria-hidden="true" class="strengthening-symbol">○ • ○</span><strong id="strengthening-precip-name"></strong><p id="strengthening-precip-text"></p></article>
     </div>
   </section>
-  <section class="strengthening-practice"><div class="panel-heading compact"><div><span class="eyebrow" id="strengthening-quiz-eyebrow"></span><h3 id="strengthening-quiz-title"></h3></div></div><p id="strengthening-quiz-question"></p><div id="strengthening-quiz-options" class="strengthening-quiz-options"></div><p id="strengthening-quiz-feedback" class="practice-feedback" role="status" aria-live="polite"></p><div class="strengthening-quiz-actions"><button id="strengthening-quiz-check" class="small-button" type="button"></button><button id="strengthening-quiz-next" class="small-button" type="button"></button></div></section>
+  <section class="strengthening-practice"><div class="panel-heading compact"><div><span class="eyebrow" id="strengthening-quiz-eyebrow"></span><h3 id="strengthening-quiz-title"></h3></div></div><p id="strengthening-quiz-question"></p><div id="strengthening-quiz-options" class="strengthening-quiz-options"></div><div id="strengthening-quiz-feedback" class="practice-feedback" role="status" aria-live="polite" hidden><strong id="strengthening-quiz-feedback-title"></strong><p id="strengthening-quiz-feedback-detail"></p></div><div class="strengthening-quiz-actions"><button id="strengthening-quiz-next" class="small-button" type="button"></button></div></section>
   <div class="strengthening-limits"><strong id="strengthening-limits-title"></strong><p id="strengthening-limits"></p><p id="strengthening-note" class="strengthening-note"></p></div>
   <div class="strengthening-sources"><span id="strengthening-sources-label"></span><a id="strengthening-guide" href="docs/strengthening-guide.md"></a><a href="https://archive.nptel.ac.in/content/storage2/courses/112108150/pdf/Lecture_Notes/MLN_06.pdf" target="_blank" rel="noreferrer">IISc · NPTEL</a><a href="https://link.springer.com/article/10.1134/S0031918X22601627" target="_blank" rel="noreferrer">Springer · Taylor / Hall–Petch</a><a href="https://www.doi.org/10.1016/j.pmatsci.2009.03.008" target="_blank" rel="noreferrer">Pande & Cooper</a></div>
   <p id="strengthening-status" class="strengthening-status" role="status" aria-live="polite"></p>
@@ -240,19 +240,37 @@ function render() {
 function renderPractice() {
   const copy = COPY[language], question = copy.questions[quizIndex];
   setText('strengthening-quiz-question', question.q);
-  $('strengthening-quiz-options').innerHTML = question.a.map((answer,index) => `<button type="button" class="strengthening-quiz-option${quizSelection===index?' is-selected':''}" data-strengthening-answer="${index}" aria-pressed="${quizSelection===index}" ${quizAnswered?'disabled':''}>${answer}</button>`).join('');
+  $('strengthening-quiz-options').innerHTML = question.a.map((answer,index) => {
+    const selected = quizSelection === index;
+    const correct = quizAnswered && index === question.ok;
+    const incorrect = quizAnswered && selected && !correct;
+    const stateClass = correct ? ' is-correct' : incorrect ? ' is-incorrect' : '';
+    return `<button type="button" class="strengthening-quiz-option${selected?' is-selected':''}${stateClass}" data-strengthening-answer="${index}" aria-pressed="${selected}" ${quizAnswered?'disabled':''}><span class="strengthening-quiz-marker" aria-hidden="true"></span><span>${answer}</span></button>`;
+  }).join('');
   for (const button of $('strengthening-quiz-options').querySelectorAll('[data-strengthening-answer]')) {
-    button.addEventListener('click', () => { if (!quizAnswered) { quizSelection = Number(button.dataset.strengtheningAnswer); renderPractice(); } });
+    button.addEventListener('click', () => {
+      if (!quizAnswered) {
+        quizSelection = Number(button.dataset.strengtheningAnswer);
+        quizAnswered = true;
+        renderPractice();
+      }
+    });
   }
-  $('strengthening-quiz-check').disabled = quizSelection === null || quizAnswered;
   $('strengthening-quiz-next').disabled = !quizAnswered;
+  const feedback = $('strengthening-quiz-feedback');
+  feedback.hidden = !quizAnswered;
   if (quizAnswered) {
     const correct = quizSelection === question.ok;
-    setText('strengthening-quiz-feedback', `${correct ? copy.correct : copy.incorrect}${question.e}`);
-    $('strengthening-quiz-feedback').dataset.state = correct ? 'correct' : 'incorrect';
+    setText('strengthening-quiz-feedback-title', correct ? copy.quizCorrectTitle : copy.quizIncorrectTitle);
+    const detail = correct
+      ? `${copy.quizCorrectDetail} ${copy.quizExplanationLabel} ${question.e}`
+      : `${copy.quizIncorrectDetail} ${question.a[question.ok]}. ${copy.quizExplanationLabel} ${question.e}`;
+    setText('strengthening-quiz-feedback-detail', detail);
+    feedback.dataset.state = correct ? 'correct' : 'incorrect';
   } else {
-    setText('strengthening-quiz-feedback', '');
-    $('strengthening-quiz-feedback').dataset.state = '';
+    setText('strengthening-quiz-feedback-title', '');
+    setText('strengthening-quiz-feedback-detail', '');
+    feedback.dataset.state = '';
   }
 }
 
@@ -288,7 +306,6 @@ if (document.getElementById('strengthening-panel')) {
   const inputs = ['strengthening-base','strengthening-grain','strengthening-ky','strengthening-rho','strengthening-shear','strengthening-burgers','strengthening-alpha','strengthening-solute','strengthening-solution-k','strengthening-particle','strengthening-spacing'];
   for (const id of inputs) $(id).addEventListener('input', render);
   for (const id of ['strengthening-use-grain','strengthening-use-dislocations','strengthening-use-solution','strengthening-use-precipitation']) $(id).addEventListener('change', render);
-  $('strengthening-quiz-check').addEventListener('click', () => { if (quizSelection !== null && !quizAnswered) { quizAnswered = true; renderPractice(); } });
   $('strengthening-quiz-next').addEventListener('click', () => { quizIndex = (quizIndex + 1) % COPY[language].questions.length; quizSelection = null; quizAnswered = false; renderPractice(); });
   $('language')?.addEventListener('change', setLanguage);
   setLanguage();
