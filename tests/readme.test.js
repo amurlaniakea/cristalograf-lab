@@ -87,3 +87,20 @@ test('README documents the mechanical-properties module in all three languages',
   assert.match(readme, /ASTM E8\/E8M-25/);
   assert.match(readme, /ASTM E140/);
 });
+
+test('README documents the diffusion module in ES, EN and FR with scientific limits', async () => {
+  const readme = await read('../README.md');
+  for (const phrase of ['Difusión en sólidos','Diffusion in solids','Diffusion dans les solides']) assert.ok(readme.includes(phrase), `Missing README phrase: ${phrase}`);
+  for (const file of ['diffusion.js','diffusion-lab-ui.js','diffusion-lab.css','docs/diffusion-guide.md']) assert.ok(readme.includes(file));
+  assert.match(readme, /Fick’s first law/);
+  assert.match(readme, /première loi de Fick/);
+  assert.match(readme, /NPTEL/);
+});
+
+test('diffusion guide documents Fick laws, Arrhenius and semi-infinite carburizing assumptions', async () => {
+  const guide = await read('../docs/diffusion-guide.md');
+  for (const language of ['## Español','## English','## Français']) assert.ok(guide.includes(language));
+  for (const phrase of ['J_A=-D_A', String.raw`\partial C`, 'erfc', 'D_0', '157$ kJ/mol', '10.1093/oso/9780198851875.003.0007', 'Kirkendall']) assert.ok(guide.includes(phrase), `Missing diffusion-guide detail: ${phrase}`);
+  assert.match(guide, /semi-infinite solid/i);
+  assert.match(guide, /not universal constants or a characterization of a commercial steel grade/i);
+});

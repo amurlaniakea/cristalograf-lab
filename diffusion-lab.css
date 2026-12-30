@@ -1,0 +1,61 @@
+/* SPDX-License-Identifier: AGPL-3.0-or-later
+ * Copyright (C) 2026 Pedro Sordo Martínez */
+.diffusion-panel{display:grid;gap:17px;margin-top:18px;padding:22px;min-width:0}
+.diffusion-panel>.panel-heading{margin-bottom:0}
+.diffusion-equations{display:flex;align-items:center;gap:9px 18px;flex-wrap:wrap;padding:12px 14px;border:1px solid var(--stroke);border-radius:11px;background:var(--panel2);color:var(--cyan);font:700 13px ui-monospace,monospace}
+.diffusion-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;min-width:0}
+.diffusion-subpanel{display:grid;align-content:start;gap:12px;min-width:0;padding:16px;border:1px solid var(--stroke2);border-radius:13px;background:var(--panel2)}
+.diffusion-subpanel .panel-heading{align-items:center;margin-bottom:0}
+.diffusion-subpanel .panel-heading h3{margin:5px 0 0;color:var(--text);font-size:16px;line-height:1.35}
+.diffusion-copy,.diffusion-note,.diffusion-status{margin:0;color:var(--muted);font-size:12px;line-height:1.65}
+.diffusion-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.diffusion-field{display:grid;align-content:start;gap:6px;min-width:0;color:var(--muted);font-size:11px;font-weight:700;line-height:1.4}
+.diffusion-field input{width:100%;min-width:0;min-height:40px;padding:8px 9px;border:1px solid var(--stroke2);border-radius:8px;background:var(--panel);color:var(--text);font:600 12px ui-monospace,monospace}
+.diffusion-field input:focus-visible,.diffusion-panel button:focus-visible,.diffusion-sources a:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+.diffusion-readouts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;min-width:0}
+.diffusion-readouts>div{display:grid;align-content:start;gap:5px;min-width:0;padding:10px;border:1px solid var(--stroke);border-radius:9px;background:var(--panel)}
+.diffusion-readouts span{color:var(--muted);font-size:10px;font-weight:700;line-height:1.4}
+.diffusion-readouts strong{color:var(--cyan);font:650 13px ui-monospace,monospace;overflow-wrap:anywhere}
+.diffusion-readouts small{color:var(--muted);font-size:10px}
+.diffusion-arrhenius-readout{grid-template-columns:1fr 1fr}
+.diffusion-status{min-height:23px;padding:10px 12px;border-left:3px solid var(--green);border-radius:0 8px 8px 0;background:var(--panel)}
+.diffusion-status[data-state=error]{border-left-color:var(--danger);color:var(--text)}
+.diffusion-note{padding:10px 12px;border:1px dashed var(--stroke2);border-radius:9px;background:var(--panel)}
+.diffusion-profile-panel{grid-column:1/-1}
+.diffusion-profile-controls{grid-template-columns:repeat(3,minmax(0,1fr))}
+.diffusion-chart-wrap{display:grid;gap:8px;min-width:0;padding:12px 10px 0;border:1px solid var(--stroke);border-radius:11px;background:var(--panel)}
+.diffusion-chart-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 4px}
+.diffusion-chart-head strong{color:var(--text);font-size:13px}
+.diffusion-chart-head span{color:var(--cyan);font-size:11px;font-weight:750}
+.diffusion-chart{width:100%;min-width:0;overflow:hidden}
+.diffusion-chart svg{display:block;width:100%;height:auto}
+.diffusion-gridline{stroke:var(--stroke);stroke-width:1;stroke-dasharray:3 5}
+.diffusion-axis{stroke:var(--muted);stroke-width:1.4}
+.diffusion-tick{fill:var(--muted);font-size:10px}
+.diffusion-axis-label{fill:var(--text);font-size:11px}
+.diffusion-reference{stroke:var(--muted);stroke-width:1.2;stroke-dasharray:4 5;opacity:.72}
+.diffusion-target-reference{stroke:var(--amber);stroke-dasharray:2 4}
+.diffusion-profile-line{fill:none;stroke:var(--cyan);stroke-width:3.3;stroke-linecap:round;stroke-linejoin:round}
+.diffusion-target-line{stroke:var(--amber);stroke-width:1.7;stroke-dasharray:5 4}
+.diffusion-target-point{fill:var(--amber);stroke:var(--panel);stroke-width:2}
+.diffusion-legend{fill:var(--muted);font-size:10px;font-weight:650}
+.diffusion-mechanisms{grid-column:1/-1}
+.diffusion-mechanism-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.diffusion-mechanism-grid article{display:grid;align-content:start;gap:7px;padding:12px;border:1px solid var(--stroke);border-radius:10px;background:var(--panel)}
+.diffusion-mechanism-grid strong{font-size:12px;color:var(--text)}
+.diffusion-mechanism-grid p,.diffusion-limits p{margin:0;color:var(--muted);font-size:12px;line-height:1.65}
+.diffusion-mechanism-icon{color:var(--cyan);font:700 14px ui-monospace,monospace}
+.diffusion-limits{display:grid;gap:6px;padding:13px 14px;border:1px dashed var(--stroke2);border-radius:10px;background:var(--panel)}
+.diffusion-limits strong{font-size:12px;color:var(--text)}
+.diffusion-sources{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap;color:var(--muted);font-size:11px}
+.diffusion-sources span{font-weight:750;color:var(--text)}
+.diffusion-sources a{color:var(--cyan);font-weight:650;text-decoration:none}
+.diffusion-sources a:hover{text-decoration:underline}
+.diffusion-quiz-text{margin:0;padding:12px 14px;border:1px solid var(--stroke);border-radius:10px;color:var(--muted);font-size:12px;line-height:1.65}
+@media(max-width:900px){.diffusion-profile-controls{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.diffusion-panel{padding:16px;gap:13px}.diffusion-grid,.diffusion-mechanism-grid{grid-template-columns:1fr}.diffusion-profile-panel,.diffusion-mechanisms{grid-column:auto}.diffusion-subpanel{padding:13px;gap:10px}.diffusion-profile-controls{grid-template-columns:repeat(2,minmax(0,1fr))}.diffusion-readouts{grid-template-columns:repeat(2,minmax(0,1fr))}.diffusion-readouts>div:last-child{grid-column:1/-1}.diffusion-chart-wrap{padding:9px 5px 0}.diffusion-tick{font-size:9px}.diffusion-axis-label{font-size:10px}}
+@media(max-width:390px){.diffusion-controls,.diffusion-profile-controls,.diffusion-readouts{grid-template-columns:1fr}.diffusion-readouts>div:last-child{grid-column:auto}.diffusion-equations{font-size:11px}.diffusion-sources{align-items:flex-start;flex-direction:column}}
+@media(prefers-reduced-motion:reduce){.diffusion-panel *{scroll-behavior:auto!important;transition:none!important}}
+.diffusion-target-label{fill:var(--amber);font-size:10px;font-weight:750}
+.diffusion-quiz-text{display:grid;gap:4px}
+.diffusion-quiz-text strong{color:var(--text);font-size:12px}
