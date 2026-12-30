@@ -41,8 +41,8 @@ $$
 Para un sólido semiinfinito, inicialmente uniforme a $C_0$, con concentración superficial mantenida a $C_s$ desde $t=0$, la solución es:
 
 $$
-\frac{C(x,t)-C_0}{C_s-C_0}=\operatorname{erfc}\!\left(\frac{x}{2\sqrt{Dt}}\right)
-=1-\operatorname{erf}\!\left(\frac{x}{2\sqrt{Dt}}\right).
+\frac{C(x,t)-C_0}{C_s-C_0}=\mathrm{erfc}\!\left(\frac{x}{2\sqrt{Dt}}\right)
+=1-\mathrm{erf}\!\left(\frac{x}{2\sqrt{Dt}}\right).
 $$
 
 La condición idealizada es $C(0,t)=C_s$ y $C(\infty,t)=C_0$. Para enriquecimiento superficial, $C_s>C_0$ y el perfil desciende desde la superficie hacia el interior. El módulo evalúa una aproximación numérica de erfc y encuentra por bisección la profundidad correspondiente a una concentración objetivo $C^*$.
@@ -123,8 +123,8 @@ $$
 For a semi-infinite solid initially uniform at $C_0$, with its surface held at $C_s$ from $t=0$:
 
 $$
-\frac{C(x,t)-C_0}{C_s-C_0}=\operatorname{erfc}\!\left(\frac{x}{2\sqrt{Dt}}\right)
-=1-\operatorname{erf}\!\left(\frac{x}{2\sqrt{Dt}}\right).
+\frac{C(x,t)-C_0}{C_s-C_0}=\mathrm{erfc}\!\left(\frac{x}{2\sqrt{Dt}}\right)
+=1-\mathrm{erf}\!\left(\frac{x}{2\sqrt{Dt}}\right).
 $$
 
 The ideal boundary conditions are $C(0,t)=C_s$ and $C(\infty,t)=C_0$. For surface enrichment, $C_s>C_0$ and concentration decreases into the solid. The module evaluates a numerical approximation to erfc and uses bisection to find the depth corresponding to a selected target concentration.
@@ -205,8 +205,8 @@ $$
 Pour un solide semi-infini, initialement uniforme à $C_0$, dont la surface est maintenue à $C_s$ dès $t=0$ :
 
 $$
-\frac{C(x,t)-C_0}{C_s-C_0}=\operatorname{erfc}\!\left(\frac{x}{2\sqrt{Dt}}\right)
-=1-\operatorname{erf}\!\left(\frac{x}{2\sqrt{Dt}}\right).
+\frac{C(x,t)-C_0}{C_s-C_0}=\mathrm{erfc}\!\left(\frac{x}{2\sqrt{Dt}}\right)
+=1-\mathrm{erf}\!\left(\frac{x}{2\sqrt{Dt}}\right).
 $$
 
 Les conditions idéales sont $C(0,t)=C_s$ et $C(\infty,t)=C_0$. Pour un enrichissement de surface, $C_s>C_0$ et la concentration diminue vers le cœur. Le module évalue une approximation numérique d’erfc et utilise une dichotomie pour trouver la profondeur correspondant à une concentration cible.

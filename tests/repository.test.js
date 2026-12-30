@@ -6,7 +6,7 @@ import {readFile} from 'node:fs/promises';
 
 const read=path=>readFile(new URL(path,import.meta.url),'utf8');
 test('code files carry the expected SPDX identifier and attribution',async()=>{
-  for(const path of ['../app.js','../learning-content.js','../materials.js','../deformation.js','../diffraction.js','../diffraction-ui.js','../binary-phase.js','../binary-phase-ui.js','../heat-treatment.js','../heat-treatment-ui.js','../heat-treatment.css','../mechanical-properties.js','../mechanical-properties-ui.js','../mechanical-properties.css','../fracture.js','../fracture-lab-ui.js','../fracture-lab.css','../diffusion.js','../diffusion-lab-ui.js','../diffusion-lab.css','../lattice-core.js','../lattice_core.py','../test_lattice.py']){
+  for(const path of ['../app.js','../learning-content.js','../materials.js','../deformation.js','../diffraction.js','../diffraction-ui.js','../binary-phase.js','../binary-phase-ui.js','../heat-treatment.js','../heat-treatment-ui.js','../heat-treatment.css','../mechanical-properties.js','../mechanical-properties-ui.js','../mechanical-properties.css','../fracture.js','../fracture-lab-ui.js','../fracture-lab.css','../diffusion.js','../diffusion-lab-ui.js','../diffusion-lab.css','../strengthening.js','../strengthening-lab-ui.js','../strengthening-lab.css','../lattice-core.js','../lattice_core.py','../test_lattice.py']){
     const source=await read(path);
     assert.match(source,/SPDX-License-Identifier: AGPL-3\.0-or-later/);
     assert.match(source,/Pedro Sordo Martínez/);
@@ -28,6 +28,13 @@ test('static app does not load external runtime dependencies',async()=>{
   assert.doesNotMatch(html,/<script[^>]+src="https?:/i);
   assert.doesNotMatch(html,/<link[^>]+href="https?:/i);
 });
+test('all teaching panels reference their local styles and the strengthening panel loads last',async()=>{
+  const html=await read('../index.html');
+  for(const name of ['heat-treatment.css','mechanical-properties.css','fracture-lab.css','diffusion-lab.css','strengthening-lab.css']) assert.match(html,new RegExp(`href="${name.replaceAll('.','\\.')}"`));
+  for(const name of ['heat-treatment-ui.js','mechanical-properties-ui.js','fracture-lab-ui.js','diffusion-lab-ui.js','strengthening-lab-ui.js']) assert.match(html,new RegExp(`src="${name.replaceAll('.','\\.')}"`));
+  assert.ok(html.indexOf('diffusion-lab-ui.js')<html.indexOf('strengthening-lab-ui.js'));
+});
+
 test('license and citation metadata exist',async()=>{
   const license=await read('../LICENSE');
   const citation=await read('../CITATION.cff');
@@ -57,10 +64,11 @@ test('all literal DOM lookups resolve to unique HTML ids',async()=>{
   const mechanical=await read('../mechanical-properties-ui.js');
   const fracture=await read('../fracture-lab-ui.js');
   const diffusion=await read('../diffusion-lab-ui.js');
+  const strengthening=await read('../strengthening-lab-ui.js');
   const ids=[...html.matchAll(/\sid="([^"]+)"/g)].map(match=>match[1]);
-  const dynamicIds=[...heat.matchAll(/id="([^"]+)"/g),...mechanical.matchAll(/id="([^"]+)"/g),...fracture.matchAll(/id="([^"]+)"/g),...diffusion.matchAll(/id="([^"]+)"/g)].map(match=>match[1]);
+  const dynamicIds=[...heat.matchAll(/id="([^"]+)"/g),...mechanical.matchAll(/id="([^"]+)"/g),...fracture.matchAll(/id="([^"]+)"/g),...diffusion.matchAll(/id="([^"]+)"/g),...strengthening.matchAll(/id="([^"]+)"/g)].map(match=>match[1]);
   assert.equal(new Set(ids).size,ids.length,'HTML ids must be unique');
-  const references=[...app.matchAll(/\$\('([^']+)'\)/g),...xrd.matchAll(/\$\('([^']+)'\)/g),...heat.matchAll(/\$\('([^']+)'\)/g),...mechanical.matchAll(/\$\('([^']+)'\)/g),...fracture.matchAll(/\$\('([^']+)'\)/g),...diffusion.matchAll(/\$\('([^']+)'\)/g)].map(match=>match[1]);
+  const references=[...app.matchAll(/\$\('([^']+)'\)/g),...xrd.matchAll(/\$\('([^']+)'\)/g),...heat.matchAll(/\$\('([^']+)'\)/g),...mechanical.matchAll(/\$\('([^']+)'\)/g),...fracture.matchAll(/\$\('([^']+)'\)/g),...diffusion.matchAll(/\$\('([^']+)'\)/g),...strengthening.matchAll(/\$\('([^']+)'\)/g)].map(match=>match[1]);
   for(const id of references) assert.ok(ids.includes(id)||dynamicIds.includes(id),`missing HTML/dynamic panel id: ${id}`);
   for(const key of ['a','b','c','alpha','beta','gamma']){
     assert.ok(ids.includes(`param-${key}`));

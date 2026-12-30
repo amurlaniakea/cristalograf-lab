@@ -45,9 +45,10 @@ Crystal-Lattice-Lab es un laboratorio visual para conectar la simetría cristali
 - **Propiedades mecánicas y tracción:** curva tensión–deformación ingenieril, perfiles didácticos dúctiles/frágiles, módulo de Young, límite convencional al 0,2 %, resistencia máxima, resiliencia, tenacidad y alargamiento a rotura; lectura complementaria de dureza Brinell/Vickers/Rockwell sin conversiones universales.
 - **Fractografía y análisis de fallos:** morfologías esquemáticas de fractura dúctil, clivaje transgranular, separación intergranular y fatiga; factor de intensidad, crecimiento por ley de Paris en región II y curva conceptual Charpy energía–temperatura.
 - **Difusión en sólidos:** primera ley de Fick para flujo estacionario, dependencia térmica de Arrhenius, segunda ley para perfiles no estacionarios y ejercicio conceptual de cementación con mecanismo de vacantes e intersticiales.
+- **Endurecimiento y mecanismos de refuerzo:** comparación didáctica del endurecimiento por deformación, solución sólida, afinamiento de grano mediante Hall–Petch y precipitación/dispersión mediante una aproximación de Orowan.
 
 La [guía científica de DRX](docs/xrd-guide.md) está disponible en ES / EN / FR y detalla ecuaciones, fuentes y límites del modelo. La [guía de equilibrio de fases](docs/phase-equilibria-guide.md) explica el ejemplo del hierro y las hipótesis termodinámicas. La [guía de diagramas binarios](docs/binary-phase-guide.md) deriva el modelo ideal A–B, las líneas liquidus/solidus y la regla de la palanca. Los parámetros y fuentes de cada ficha se detallan en [Ejemplos de materiales](docs/material-examples.md). La [guía de dislocaciones y deslizamiento](docs/deformation-guide.md) desarrolla los conceptos y sus límites en ES / EN / FR. La [guía TTT/CCT y tratamientos térmicos](docs/heat-treatment-guide.md) explica la cinética esquemática, Koistinen–Marburger y revenido en ES / EN / FR.
-La [guía de propiedades mecánicas](docs/mechanical-properties-guide.md) deriva tensión y deformación ingenieriles, módulo de Young, límite convencional, resiliencia y tenacidad; documenta el carácter esquemático de los perfiles y las cautelas sobre dureza. La [guía de fractografía y fractura](docs/fracture-guide.md) explica las morfologías, LEFM, la ley de Paris, el ensayo Charpy y sus límites. La [guía científica de difusión](docs/diffusion-guide.md) deriva las leyes de Fick, Arrhenius y el perfil semiinfinito de cementación en ES / EN / FR.
+La [guía de propiedades mecánicas](docs/mechanical-properties-guide.md) deriva tensión y deformación ingenieriles, módulo de Young, límite convencional, resiliencia y tenacidad; documenta el carácter esquemático de los perfiles y las cautelas sobre dureza. La [guía de fractografía y fractura](docs/fracture-guide.md) explica las morfologías, LEFM, la ley de Paris, el ensayo Charpy y sus límites. La [guía científica de difusión](docs/diffusion-guide.md) deriva las leyes de Fick, Arrhenius y el perfil semiinfinito de cementación en ES / EN / FR. La [guía de endurecimiento](docs/strengthening-guide.md) explica Hall–Petch, Taylor, solución sólida, Orowan y sus límites.
 
 ### Uso en el aula
 
@@ -63,6 +64,7 @@ La [guía de propiedades mecánicas](docs/mechanical-properties-guide.md) deriva
 10. Comparar un mantenimiento TTT con una trayectoria CCT; cambiar la velocidad de enfriamiento, Ms y α, y discutir por qué el esquema no sustituye datos de una composición real.
 11. Modificar fuerza, sección y alargamiento en el ensayo de tracción; distinguir rigidez, límite elástico, resistencia máxima, ductilidad, resiliencia y tenacidad. Debatir por qué los perfiles son arquetipos y por qué las conversiones de dureza son aproximadas.
 12. Calcular el flujo estacionario con la primera ley de Fick, variar T en Arrhenius y comparar los perfiles de cementación al cambiar D, tiempo, concentración superficial y concentración objetivo. Identificar qué hipótesis dejan de ser válidas en una pieza real.
+13. Activar por separado Hall–Petch, Taylor, solución sólida y Orowan; comparar las tendencias y explicar por qué la suma no es una predicción exacta de una aleación real.
 
 La [guía didáctica ampliada](docs/teaching-guide.md) incluye las 14 redes, ejemplos estructurales documentados, una secuencia docente y fuentes cristalográficas.
 
@@ -138,13 +140,51 @@ Para modo I idealizado, el módulo muestra $K_I=Y\,\sigma\sqrt{\pi a}$ y estima 
 
 ### Difusión en sólidos y leyes de Fick
 
-Para flujo estacionario unidimensional, $J=-D\,\partial C/\partial x$. El balance local de materia es $\partial C/\partial t=-\partial J/\partial x$ y, para D constante, conduce a $\partial C/\partial t=D\,\partial^2 C/\partial x^2$. En un sólido semiinfinito con concentración superficial constante:
+Para flujo estacionario unidimensional, la primera ley de Fick es:
 
 $$
-\frac{C(x,t)-C_0}{C_s-C_0}=\operatorname{erfc}\!\left(\frac{x}{2\sqrt{Dt}}\right),\qquad D=D_0\exp\!\left(-\frac{Q}{RT}\right).
+J=-D\frac{\partial C}{\partial x}.
+$$
+
+El balance local de materia es:
+
+$$
+\frac{\partial C}{\partial t}=-\frac{\partial J}{\partial x}.
+$$
+
+Para D constante, se obtiene la segunda ley de Fick:
+
+$$
+\frac{\partial C}{\partial t}=D\frac{\partial^2 C}{\partial x^2}.
+$$
+
+En un sólido semiinfinito inicialmente uniforme, con concentración superficial constante:
+
+$$
+\frac{C(x,t)-C_0}{C_s-C_0}=\mathrm{erfc}\left(\frac{x}{2\sqrt{Dt}}\right).
+$$
+
+La dependencia térmica de la difusividad se representa mediante Arrhenius:
+
+$$
+D=D_0\exp\left(-\frac{Q}{RT}\right).
 $$
 
 La interfaz calcula flujo por unidad de área, D(T), perfil y profundidad correspondiente a una concentración objetivo. $\sqrt{Dt}$ es una longitud característica, no el límite de una capa endurecida. El ejemplo de cementación reproduce un problema docente NPTEL; no representa una calidad de acero ni predice dureza. Véase [guía de difusión](docs/diffusion-guide.md).
+
+### Endurecimiento y mecanismos de refuerzo (modelo didáctico)
+
+El módulo compara cuatro contribuciones que dificultan el movimiento de dislocaciones: afinamiento de grano, densidad de dislocaciones, átomos en solución sólida y precipitados no cortables. Las relaciones simplificadas son:
+
+$$
+\sigma_y=\sigma_0+k_y d^{-1/2},\qquad \Delta\sigma_\rho=M\alpha G b\sqrt{\rho},
+$$
+$$
+\Delta\sigma_{ss}=k_{ss}\sqrt{c},\qquad
+\Delta\sigma_{Or}\approx\frac{M G b}{2\pi\sqrt{1-\nu}\,\lambda_p}\ln\left(\frac{d_p}{b}\right).
+$$
+
+El resultado suma las contribuciones activadas como comparación de primer orden, no como una ley exacta de superposición. Los coeficientes son ilustrativos; la guía de [endurecimiento](docs/strengthening-guide.md) detalla unidades, mecanismos y límites.
 
 ### Límites del modelo / Epistemological boundaries
 
@@ -162,6 +202,7 @@ Este proyecto es una **idealización geométrica estática**, no una simulación
 - Las curvas TTT/CCT son esquemáticas, no corresponden a un acero concreto ni a datos dilatométricos. La clasificación de cruces es cualitativa; no calcula fracciones de perlita/bainita, dureza, tensiones ni distorsión. La ecuación de martensita se aplica a la austenita que aún existe en Ms.
 - Los perfiles mecánicos son arquetipos matemáticos editables, no datos certificados de grados comerciales. La curva es una construcción fenomenológica por tramos; el marcador F/A₀ y ΔL/L₀ no calibra ni modifica el perfil. No se modelan anisotropía, temperatura, velocidad de deformación, estricción local ni mecánica de fractura. Las conversiones entre escalas de dureza no son universales y no se calculan.
 - El módulo de fractura usa morfologías vectoriales abstractas y entradas ilustrativas. La ley de Paris solo modela la región II con amplitud constante y factor geométrico fijo; no incluye iniciación, umbral, cierre, secuencias variables ni inestabilidad. El valor $T_{50}$ de Charpy es el punto medio de una curva logística didáctica, no una DBTT normalizada. Charpy no proporciona $K_{IC}$.
+- El módulo de endurecimiento combina Hall–Petch, Taylor, una ley empírica de raíz cuadrada para solución sólida y una aproximación de Orowan para obstáculos no cortables. Los coeficientes son didácticos y la suma no es exacta; no se modelan las interacciones entre mecanismos ni la transición Hall–Petch inversa a escalas nanométricas.
 - El módulo de difusión supone transporte 1D, sólido semiinfinito, concentración superficial fija y D constante e isotrópico en Fick II. Arrhenius supone que no cambia la fase ni el mecanismo. No se resuelven D(C), difusión multicomponente acoplada, Kirkendall, caminos rápidos, reacciones superficiales, precipitación ni transformaciones de fase.
 
 Usa el laboratorio para aprender geometría y vocabulario, no como sustituto de difracción, microscopía, cristalografía de refinamiento o simulaciones físicas.
@@ -234,6 +275,11 @@ python3 -m unittest -v test_lattice.py
 31. National Institute of Standards and Technology. *Diffusivity and Mobility Data* (2009). [NIST (PDF)](https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=854444). Balance de materia, ecuaciones de difusión y coeficientes de movilidad.
 32. Cantor, B. (2020). *The Equations of Materials*, cap. 7, “Fick’s Laws: Diffusion”. Oxford University Press. [DOI: 10.1093/oso/9780198851875.003.0007](https://doi.org/10.1093/oso/9780198851875.003.0007). Mecanismos de difusión y dependencia térmica.
 
+33. Kailas, S. V. *Dislocations and Strengthening Mechanisms*. Indian Institute of Science / NPTEL, chapitre 7. [PDF](https://archive.nptel.ac.in/content/storage2/courses/112108150/pdf/Lecture_Notes/MLN_06.pdf). Movimiento de dislocaciones y obstáculos por solutos, partículas y fronteras de grano.
+34. Valiev, R. Z., Usmanov, A. V. & Rezyapova, O. A. (2022). “The Superstrength of Nanostructured Metallic Materials: Their Physical Nature and Hardening Mechanisms”. *Physics of Metals and Metallography*. [DOI: 10.1134/S0031918X22601627](https://doi.org/10.1134/S0031918X22601627). Mecanismos combinados y límites del endurecimiento en materiales nanostructurados.
+35. Pande, C. S. & Cooper, K. P. (2009). “Nanomechanics of Hall–Petch relationship in nanocrystalline materials”. *Progress in Materials Science*. [DOI: 10.1016/j.pmatsci.2009.03.008](https://doi.org/10.1016/j.pmatsci.2009.03.008). Relación Hall–Petch y desviaciones a tamaños de grano nanométricos.
+36. Paa-Rai, C. (2016). *Optimising Precipitate Shape and Habit for Strengthening in Magnesium Alloys*. University of Manchester. [Tesis (PDF)](https://pure.manchester.ac.uk/ws/portalfiles/portal/60826388/FULL_TEXT.PDF). Endurecimiento por precipitación y dependencia de la morfología y distribución de partículas.
+
 ### GitHub Pages
 
 El workflow publica desde `main` usando `configure-pages@v5`, `upload-pages-artifact@v3` con `path: "."` y `deploy-pages@v4`. Tras crear el repositorio y habilitar GitHub Pages mediante GitHub Actions, la web estará en:
@@ -269,9 +315,10 @@ Crystal-Lattice-Lab is a visual teaching lab linking crystal symmetry to the geo
 - **Mechanical properties and tensile testing:** engineering stress–strain curve, illustrative ductile/brittle profiles, Young’s modulus, 0.2% proof strength, ultimate tensile strength, resilience, toughness and elongation at fracture; Brinell/Vickers/Rockwell hardness overview without universal conversions.
 - **Fractography and failure analysis:** schematic ductile, transgranular cleavage, intergranular and fatigue morphologies; stress-intensity factor, Paris-law crack growth in region II, and a conceptual Charpy energy–temperature curve.
 - **Diffusion in solids:** Fick’s first law for steady flux, Arrhenius temperature dependence, Fick’s second-law transient profiles and a conceptual carburizing exercise with vacancy and interstitial mechanisms.
+- **Strengthening mechanisms:** a teaching comparison of strain hardening, solid-solution strengthening, Hall–Petch grain refinement and precipitation/dispersion using a simplified Orowan estimate.
 
 The [XRD scientific guide](docs/xrd-guide.md) is available in ES / EN / FR and documents equations, sources and model boundaries. The [phase-equilibrium guide](docs/phase-equilibria-guide.md) explains the pure-iron example and its thermodynamic assumptions. The [binary phase-diagram guide](docs/binary-phase-guide.md) derives the ideal A–B model, liquidus/solidus boundaries and lever rule. Reference parameters and sources are listed in [Material examples](docs/material-examples.md). The [Dislocations and slip guide](docs/deformation-guide.md) explains the concepts and model boundaries in ES / EN / FR. The [TTT/CCT and heat-treatment guide](docs/heat-treatment-guide.md) explains the schematic kinetics, Koistinen–Marburger relation and tempering in ES / EN / FR.
-The [mechanical-properties guide](docs/mechanical-properties-guide.md) derives engineering stress and strain, Young’s modulus, proof strength, resilience and toughness, and documents the illustrative profiles and hardness-conversion cautions. The [fractography and fracture guide](docs/fracture-guide.md) explains fracture morphologies, LEFM, Paris law, Charpy testing and model boundaries in ES / EN / FR. The [diffusion scientific guide](docs/diffusion-guide.md) derives Fick’s laws, Arrhenius behaviour and the semi-infinite carburizing profile in ES / EN / FR.
+The [mechanical-properties guide](docs/mechanical-properties-guide.md) derives engineering stress and strain, Young’s modulus, proof strength, resilience and toughness, and documents the illustrative profiles and hardness-conversion cautions. The [fractography and fracture guide](docs/fracture-guide.md) explains fracture morphologies, LEFM, Paris law, Charpy testing and model boundaries in ES / EN / FR. The [diffusion scientific guide](docs/diffusion-guide.md) derives Fick’s laws, Arrhenius behaviour and the semi-infinite carburizing profile in ES / EN / FR. The [strengthening guide](docs/strengthening-guide.md) explains Hall–Petch, Taylor, solid solution, Orowan and their limitations.
 
 ### Classroom sequence
 
@@ -287,6 +334,7 @@ The [mechanical-properties guide](docs/mechanical-properties-guide.md) derives e
 10. Compare an isothermal TTT hold with a CCT path; vary cooling rate, Ms and α, and discuss why the schematic cannot replace data for a real composition.
 11. Change force, original area and extension in the tensile-test panel; distinguish stiffness, proof strength, ultimate strength, ductility, resilience and toughness. Discuss why the profiles are archetypes and hardness conversions are approximate.
 12. Calculate steady-state flux with Fick’s first law, vary T in the Arrhenius relation, and compare carburizing profiles as D, time, surface concentration and target concentration change. Identify which assumptions fail in a real component.
+13. Toggle Hall–Petch, Taylor, solid-solution and Orowan contributions independently; compare their trends and explain why their sum is not an exact prediction for a real alloy.
 
 The [extended teaching guide](docs/teaching-guide.md) contains all 14 lattices, documented structure examples, a classroom sequence and crystallographic sources.
 
@@ -349,13 +397,51 @@ For an idealized Mode I crack, the module shows $K_I=Y\,\sigma\sqrt{\pi a}$ and 
 
 ### Diffusion in solids and Fick’s laws
 
-For one-dimensional steady transport, $J=-D\,\partial C/\partial x$. Local mass balance is $\partial C/\partial t=-\partial J/\partial x$ and, for constant D, gives $\partial C/\partial t=D\,\partial^2 C/\partial x^2$. For a semi-infinite solid with constant surface concentration:
+For one-dimensional steady transport, Fick’s first law is:
 
 $$
-\frac{C(x,t)-C_0}{C_s-C_0}=\operatorname{erfc}\!\left(\frac{x}{2\sqrt{Dt}}\right),\qquad D=D_0\exp\!\left(-\frac{Q}{RT}\right).
+J=-D\frac{\partial C}{\partial x}.
+$$
+
+Local mass balance is:
+
+$$
+\frac{\partial C}{\partial t}=-\frac{\partial J}{\partial x}.
+$$
+
+For constant D, this gives Fick’s second law:
+
+$$
+\frac{\partial C}{\partial t}=D\frac{\partial^2 C}{\partial x^2}.
+$$
+
+For a semi-infinite solid initially at uniform concentration with a constant surface concentration:
+
+$$
+\frac{C(x,t)-C_0}{C_s-C_0}=\mathrm{erfc}\left(\frac{x}{2\sqrt{Dt}}\right).
+$$
+
+The temperature dependence of diffusivity is represented by Arrhenius:
+
+$$
+D=D_0\exp\left(-\frac{Q}{RT}\right).
 $$
 
 The interface calculates flux per unit area, D(T), the concentration profile and the depth at a selected target concentration. $\sqrt{Dt}$ is a characteristic length, not a hardened-case boundary. The carburizing example reproduces an NPTEL teaching problem; it does not represent a steel grade or predict hardness. See the [diffusion guide](docs/diffusion-guide.md).
+
+### Strengthening mechanisms (teaching model)
+
+The module compares four contributions that hinder dislocation motion: grain refinement, dislocation density, solute atoms and non-shearable precipitates. Its simplified relations are:
+
+$$
+\sigma_y=\sigma_0+k_y d^{-1/2},\qquad \Delta\sigma_\rho=M\alpha G b\sqrt{\rho},
+$$
+$$
+\Delta\sigma_{ss}=k_{ss}\sqrt{c},\qquad
+\Delta\sigma_{Or}\approx\frac{M G b}{2\pi\sqrt{1-\nu}\,\lambda_p}\ln\left(\frac{d_p}{b}\right).
+$$
+
+Enabled terms are combined as a first-order comparison, not an exact superposition law. Coefficients are illustrative; the [strengthening guide](docs/strengthening-guide.md) documents units, mechanisms and limitations.
 
 ### Model boundaries / Epistemological boundaries
 
@@ -373,6 +459,7 @@ This project is a **static geometric idealization**, not molecular dynamics or a
 - TTT/CCT envelopes are schematic and do not belong to a particular steel grade or dilatometry dataset. Cooling-path classification is qualitative; diffusional-product fractions, hardness, stresses and distortion are not calculated. The martensite relation applies only to austenite still present at Ms.
 - Mechanical profiles are editable mathematical archetypes, not certified data for commercial grades. The curve is a piecewise phenomenological construction; the F/A₀ and ΔL/L₀ marker does not calibrate or change the profile. Anisotropy, temperature, strain rate, local necking and fracture mechanics are not modelled. Hardness-scale conversions are not universal and are not calculated.
 - The fracture module uses abstract vector morphologies and illustrative inputs. Paris law models region II only, with constant amplitude and fixed geometry factor; it excludes initiation, threshold, closure, variable sequences and instability. Charpy $T_{50}$ is the midpoint of a teaching logistic curve, not a standardized DBTT. Charpy does not provide $K_{IC}$.
+- The strengthening module combines Hall–Petch, Taylor, an empirical square-root solid-solution term and an Orowan approximation for non-shearable obstacles. Coefficients are illustrative and the sum is not exact; interactions between mechanisms and inverse Hall–Petch behaviour at nanometre scales are not modelled.
 - The diffusion module assumes one-dimensional transport, a semi-infinite solid, fixed surface concentration, and constant isotropic D for Fick’s second-law solution. Arrhenius assumes no change of phase or mechanism. It does not solve D(C), coupled multicomponent diffusion, Kirkendall effects, fast paths, surface reactions, precipitation or phase transformations.
 
 Use the lab to learn geometry and vocabulary, not as a substitute for diffraction, microscopy, crystallographic refinement or physical simulation.
@@ -391,11 +478,11 @@ Open `http://localhost:8000`. No package manager, runtime library or build step 
 
 `index.html`, `app.css`, `app.js` are the interface and Canvas viewer; `lattice-core.js` is the browser/Node geometry engine; `lattice_core.py` is the standard-library Python reference implementation; `materials.js` stores documented material presets and multilingual practice content; `deformation.js` classifies dislocation geometry and contains slip-system teaching data; `docs/material-examples.md` and `docs/deformation-guide.md` record data provenance and model boundaries; `test_lattice.py` and `tests/*.test.js` test the calculations and repository integrity. GitHub Pages deployment is defined in `.github/workflows/pages.yml`.
 `diffraction.js` and `diffraction-ui.js` implement the ideal powder-pattern teaching model; `phase-equilibria.js` and `phase-equilibria-ui.js` provide the pure-iron phase sequence, schematic Gibbs curves and generic Clapeyron calculator; `binary-phase.js` and `binary-phase-ui.js` calculate an ideal isomorphous binary diagram and lever-rule fractions; `heat-treatment.js` and `heat-treatment-ui.js` teach TTT/CCT reading, martensite estimation and tempering boundaries. See `docs/xrd-guide.md`, `docs/phase-equilibria-guide.md`, `docs/binary-phase-guide.md` and `docs/heat-treatment-guide.md` for assumptions and limits.
-`mechanical-properties.js` and `mechanical-properties-ui.js` calculate specimen engineering stress/strain, render illustrative tensile curves and derive elastic, strength and energy metrics; `fracture.js` and `fracture-lab-ui.js` provide LEFM, Paris-law growth and a conceptual Charpy curve; `diffusion.js` and `diffusion-lab-ui.js` implement Fick’s laws, Arrhenius diffusivity and semi-infinite concentration profiles. The corresponding stylesheets and `docs/mechanical-properties-guide.md`, `docs/fracture-guide.md` and `docs/diffusion-guide.md` describe equations, sources and model limits.
+`mechanical-properties.js` and `mechanical-properties-ui.js` calculate specimen engineering stress/strain and render illustrative tensile curves; `fracture.js` and `fracture-lab-ui.js` provide LEFM, Paris-law growth and a conceptual Charpy curve; `diffusion.js` and `diffusion-lab-ui.js` implement Fick’s laws, Arrhenius diffusivity and semi-infinite concentration profiles; `strengthening.js` and `strengthening-lab-ui.js` compare Hall–Petch, Taylor, solid-solution and Orowan contributions. Their stylesheets are `mechanical-properties.css`, `fracture-lab.css`, `diffusion-lab.css` and `strengthening-lab.css`; the corresponding guides are `docs/mechanical-properties-guide.md`, `docs/fracture-guide.md`, `docs/diffusion-guide.md` and `docs/strengthening-guide.md`.
 
 ### Scientific references
 
-See the numbered references in the Spanish section. Key DOI records are Burzlaff & Zimmermann (2006), [10.1107/97809553602060000517](https://doi.org/10.1107/97809553602060000517); Grimmer (2015), [10.1107/S2053273314027351](https://doi.org/10.1107/S2053273314027351); Benz & Neumann (2014), [10.1002/9783527689248.ch4](https://doi.org/10.1002/9783527689248.ch4); and Cambridge University Press (2008), [10.1017/CBO9780511804892.006](https://doi.org/10.1017/CBO9780511804892.006).
+See the numbered references in the Spanish section. The strengthening module is based on the NPTEL/IISc teaching notes, the review of nanostructured-metal hardening by Valiev et al. (2022), the Hall–Petch review by Pande & Cooper (2009), and the Manchester thesis on precipitate strengthening by Paa-Rai (2016).
 
 ---
 
@@ -426,9 +513,10 @@ Crystal-Lattice-Lab est un laboratoire pédagogique visuel qui relie la symétri
 - **Propriétés mécaniques et traction :** courbe contrainte–déformation conventionnelle, profils pédagogiques ductiles/fragiles, module de Young, limite conventionnelle à 0,2 %, résistance maximale, résilience, ténacité et allongement à la rupture ; aperçu Brinell/Vickers/Rockwell sans conversion universelle.
 - **Fractographie et analyse des défaillances :** morphologies schématiques de rupture ductile, clivage transgranulaire, rupture intergranulaire et fatigue ; facteur d’intensité, propagation par loi de Paris en région II et courbe conceptuelle Charpy énergie–température.
 - **Diffusion dans les solides :** première loi de Fick pour le flux stationnaire, dépendance thermique d’Arrhenius, profils transitoires de deuxième loi et exercice conceptuel de cémentation avec mécanismes par lacunes et sites interstitiels.
+- **Durcissement et mécanismes de renforcement :** comparaison pédagogique de l’écrouissage, de la solution solide, de l’affinement Hall–Petch et du durcissement par précipitation/dispersoïdes avec une approximation d’Orowan.
 
 Le [guide scientifique DRX](docs/xrd-guide.md) est disponible en ES / EN / FR et décrit les équations, les sources et les limites du modèle. Le [guide d’équilibre des phases](docs/phase-equilibria-guide.md) explique l’exemple du fer pur et les hypothèses thermodynamiques. Le [guide des diagrammes binaires](docs/binary-phase-guide.md) dérive le modèle idéal A–B, les lignes liquidus/solidus et la règle du levier. Les paramètres et les sources sont détaillés dans [Exemples de matériaux](docs/material-examples.md). Le [guide des dislocations et du glissement](docs/deformation-guide.md) présente les concepts et les limites du modèle en ES / EN / FR. Le [guide TTT/CCT et traitements thermiques](docs/heat-treatment-guide.md) explique la cinétique schématique, Koistinen–Marburger et le revenu en ES / EN / FR.
-Le [guide des propriétés mécaniques](docs/mechanical-properties-guide.md) dérive la contrainte et la déformation conventionnelles, le module de Young, la limite conventionnelle, la résilience et la ténacité ; il précise le caractère illustratif des profils et les limites des conversions de dureté. Le [guide de fractographie et de rupture](docs/fracture-guide.md) présente les morphologies, la MLER, la loi de Paris, l’essai Charpy et les limites du modèle en ES / EN / FR. Le [guide scientifique de diffusion](docs/diffusion-guide.md) développe les lois de Fick, Arrhenius et le profil semi-infini de cémentation en ES / EN / FR.
+Le [guide des propriétés mécaniques](docs/mechanical-properties-guide.md) dérive la contrainte et la déformation conventionnelles, le module de Young, la limite conventionnelle, la résilience et la ténacité ; il précise le caractère illustratif des profils et les limites des conversions de dureté. Le [guide de fractographie et de rupture](docs/fracture-guide.md) présente les morphologies, la MLER, la loi de Paris, l’essai Charpy et les limites du modèle en ES / EN / FR. Le [guide scientifique de diffusion](docs/diffusion-guide.md) développe les lois de Fick, Arrhenius et le profil semi-infini de cémentation en ES / EN / FR. Le [guide du renforcement](docs/strengthening-guide.md) explique Hall–Petch, Taylor, la solution solide, Orowan et leurs limites.
 
 ### Séquence pédagogique
 
@@ -444,6 +532,7 @@ Le [guide des propriétés mécaniques](docs/mechanical-properties-guide.md) dé
 10. Comparer un maintien TTT à une trajectoire CCT ; modifier la vitesse de refroidissement, Ms et α, puis discuter pourquoi le schéma ne remplace pas des données propres à une composition réelle.
 11. Modifier la force, la section initiale et l’allongement dans l’essai de traction ; distinguer rigidité, limite conventionnelle, résistance maximale, ductilité, résilience et ténacité. Discuter le caractère archétypal des profils et les conversions approximatives de dureté.
 12. Calculer le flux stationnaire avec la première loi de Fick, faire varier T dans la relation d’Arrhenius et comparer les profils de cémentation en modifiant D, la durée, la concentration de surface et la concentration cible. Identifier les hypothèses qui ne sont plus valables dans une pièce réelle.
+13. Activer séparément Hall–Petch, Taylor, solution solide et Orowan ; comparer les tendances et expliquer pourquoi leur somme ne prédit pas exactement un alliage réel.
 
 Le [guide pédagogique étendu](docs/teaching-guide.md) présente les 14 réseaux, des exemples structuraux documentés, une séquence de cours et des sources cristallographiques.
 
@@ -506,13 +595,51 @@ Pour une fissure idéale en mode I, le module montre $K_I=Y\,\sigma\sqrt{\pi a}$
 
 ### Diffusion dans les solides et lois de Fick
 
-Pour un transport unidimensionnel stationnaire, $J=-D\,\partial C/\partial x$. Le bilan local de matière est $\partial C/\partial t=-\partial J/\partial x$ et, pour D constant, conduit à $\partial C/\partial t=D\,\partial^2 C/\partial x^2$. Pour un solide semi-infini à concentration superficielle constante :
+Pour un transport unidimensionnel stationnaire, la première loi de Fick s’écrit :
 
 $$
-\frac{C(x,t)-C_0}{C_s-C_0}=\operatorname{erfc}\!\left(\frac{x}{2\sqrt{Dt}}\right),\qquad D=D_0\exp\!\left(-\frac{Q}{RT}\right).
+J=-D\frac{\partial C}{\partial x}.
+$$
+
+Le bilan local de matière est :
+
+$$
+\frac{\partial C}{\partial t}=-\frac{\partial J}{\partial x}.
+$$
+
+Pour D constant, on obtient la deuxième loi de Fick :
+
+$$
+\frac{\partial C}{\partial t}=D\frac{\partial^2 C}{\partial x^2}.
+$$
+
+Pour un solide semi-infini initialement uniforme et à concentration superficielle constante :
+
+$$
+\frac{C(x,t)-C_0}{C_s-C_0}=\mathrm{erfc}\left(\frac{x}{2\sqrt{Dt}}\right).
+$$
+
+La dépendance thermique de la diffusivité est décrite par la relation d’Arrhenius :
+
+$$
+D=D_0\exp\left(-\frac{Q}{RT}\right).
 $$
 
 L’interface calcule le flux par unité de surface, D(T), le profil de concentration et la profondeur correspondant à une concentration cible. $\sqrt{Dt}$ est une longueur caractéristique, pas la limite d’une couche durcie. L’exemple de cémentation reprend un problème pédagogique NPTEL ; il ne représente aucune nuance d’acier et ne prédit pas la dureté. Voir le [guide de diffusion](docs/diffusion-guide.md).
+
+### Durcissement et mécanismes de renforcement (modèle pédagogique)
+
+Le module compare quatre contributions qui freinent le mouvement des dislocations : affinement des grains, densité de dislocations, atomes en solution solide et précipités non cisaillables. Les relations simplifiées sont :
+
+$$
+\sigma_y=\sigma_0+k_y d^{-1/2},\qquad \Delta\sigma_\rho=M\alpha G b\sqrt{\rho},
+$$
+$$
+\Delta\sigma_{ss}=k_{ss}\sqrt{c},\qquad
+\Delta\sigma_{Or}\approx\frac{M G b}{2\pi\sqrt{1-\nu}\,\lambda_p}\ln\left(\frac{d_p}{b}\right).
+$$
+
+Les termes activés sont combinés en une comparaison de premier ordre, et non en une loi exacte de superposition. Les coefficients sont illustratifs ; le [guide du renforcement](docs/strengthening-guide.md) documente les unités, les mécanismes et les limites.
 
 ### Limites du modèle / frontières épistémologiques
 
@@ -530,6 +657,7 @@ Ce projet est une **idéalisation géométrique statique**, et non une dynamique
 - Les enveloppes TTT/CCT sont schématiques et ne correspondent à aucune nuance d’acier ni à des données dilatométriques. Le classement des trajectoires est qualitatif ; les fractions de produits diffusifs, la dureté, les contraintes et la distorsion ne sont pas calculées. La relation martensitique s’applique uniquement à l’austénite encore présente à Ms.
 - Les profils mécaniques sont des archétypes mathématiques modifiables, et non des données certifiées de nuances commerciales. La courbe est une construction phénoménologique par morceaux ; le marqueur F/A₀ et ΔL/L₀ ne calibre ni ne modifie le profil. L’anisotropie, la température, la vitesse de déformation, la striction locale et la mécanique de la rupture ne sont pas modélisées. Les conversions entre échelles de dureté ne sont pas universelles et ne sont pas calculées.
 - Le module de rupture utilise des morphologies vectorielles abstraites et des entrées illustratives. La loi de Paris ne modélise que la région II, avec amplitude constante et facteur géométrique fixe ; elle exclut l’amorçage, le seuil, la fermeture, les séquences variables et l’instabilité. Le $T_{50}$ de Charpy est le milieu d’une courbe logistique pédagogique, et non une DBTT normalisée. Charpy ne fournit pas $K_{IC}$.
+- Le module de renforcement combine Hall–Petch, Taylor, un terme empirique en racine carrée pour la solution solide et une approximation d’Orowan pour des obstacles non cisaillables. Les coefficients sont pédagogiques et la somme n’est pas exacte ; les interactions entre mécanismes et le comportement Hall–Petch inverse aux échelles nanométriques ne sont pas modélisés.
 - Le module de diffusion suppose un transport 1D, un solide semi-infini, une concentration superficielle fixe et un D constant isotrope pour la solution de deuxième loi. Arrhenius suppose que la phase et le mécanisme ne changent pas. Le module ne résout pas D(C), la diffusion multicomposante couplée, Kirkendall, les chemins rapides, les réactions de surface, la précipitation ni les transformations de phase.
 
 Utiliser ce laboratoire pour apprendre la géométrie et le vocabulaire, et non comme substitut à la diffraction, la microscopie, l’affinement cristallographique ou la simulation physique.
@@ -550,7 +678,7 @@ Ouvrir `http://localhost:8000`. Aucun gestionnaire de paquets ni dépendance d�
 `diffraction.js` et `diffraction-ui.js` fournissent le modèle pédagogique de diagramme de poudre ; `phase-equilibria.js` et `phase-equilibria-ui.js` présentent la séquence du fer pur, des courbes de Gibbs schématiques et le calculateur générique de Clapeyron ; `binary-phase.js` et `binary-phase-ui.js` calculent un diagramme binaire isomorphe idéal et les fractions par la règle du levier ; `heat-treatment.js` et `heat-treatment-ui.js` enseignent la lecture TTT/CCT, l’estimation de martensite et les limites du revenu. Voir `docs/xrd-guide.md`, `docs/phase-equilibria-guide.md`, `docs/binary-phase-guide.md` et `docs/heat-treatment-guide.md` pour les hypothèses et les limites.
 `mechanical-properties.js` et `mechanical-properties-ui.js` calculent la contrainte/déformation conventionnelles de l’éprouvette, affichent des courbes de traction illustratives et dérivent les propriétés élastiques, de résistance et d’énergie ; `docs/mechanical-properties-guide.md` décrit les formules, le contexte ASTM et les limites du modèle.
 `fracture.js` et `fracture-lab-ui.js` fournissent les morphologies fractographiques schématiques, la MLER, la propagation selon Paris et la courbe Charpy conceptuelle ; `fracture-lab.css` contient les styles ; `docs/fracture-guide.md` décrit les formules, les références normatives et les limites.
-`diffusion.js` et `diffusion-lab-ui.js` implémentent les lois de Fick, la diffusivité d’Arrhenius et les profils semi-infinis ; `diffusion-lab.css` contient les styles ; `docs/diffusion-guide.md` présente les équations, les sources et les limites.
+`diffusion.js` et `diffusion-lab-ui.js` implémentent les lois de Fick, la diffusivité d’Arrhenius et les profils semi-infinis ; `diffusion-lab.css` contient les styles ; `docs/diffusion-guide.md` présente les équations, les sources et les limites. `strengthening.js` et `strengthening-lab-ui.js` comparent les contributions Hall–Petch, Taylor, solution solide et Orowan ; `strengthening-lab.css` contient les styles et `docs/strengthening-guide.md` développe les hypothèses.
 
 ### Références scientifiques
 
@@ -558,7 +686,7 @@ Voir la bibliographie numérotée dans la section espagnole. DOI principaux : Bu
 
 ---
 
-Références ajoutées : DoITPoMS / University of Cambridge, [Introduction to Dislocations](https://www.doitpoms.ac.uk/tlplib/dislocations/printall.php) ; Hosford (2012), DOI [10.1017/CBO9781139086233.008](https://doi.org/10.1017/CBO9781139086233.008) ; Frydrych et al. (2021), DOI [10.1016/j.msea.2021.141152](https://doi.org/10.1016/j.msea.2021.141152) ; Sen et al. (2010), DOI [10.1103/PhysRevLett.104.235502](https://doi.org/10.1103/PhysRevLett.104.235502).
+Références ajoutées : DoITPoMS / University of Cambridge, [Introduction to Dislocations](https://www.doitpoms.ac.uk/tlplib/dislocations/printall.php) ; Hosford (2012), DOI [10.1017/CBO9781139086233.008](https://doi.org/10.1017/CBO9781139086233.008) ; Frydrych et al. (2021), DOI [10.1016/j.msea.2021.141152](https://doi.org/10.1016/j.msea.2021.141152) ; Sen et al. (2010), DOI [10.1103/PhysRevLett.104.235502](https://doi.org/10.1103/PhysRevLett.104.235502). Pour le renforcement : Kailas / NPTEL, [Dislocations and Strengthening Mechanisms](https://archive.nptel.ac.in/content/storage2/courses/112108150/pdf/Lecture_Notes/MLN_06.pdf) ; Valiev et al. (2022), DOI [10.1134/S0031918X22601627](https://doi.org/10.1134/S0031918X22601627) ; Pande & Cooper (2009), DOI [10.1016/j.pmatsci.2009.03.008](https://doi.org/10.1016/j.pmatsci.2009.03.008).
 
 ## Contribution
 

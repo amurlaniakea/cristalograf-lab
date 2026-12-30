@@ -11,6 +11,9 @@ test('README uses GitHub-supported delimiters for display and inline mathematics
   assert.match(readme, /\$\$[\s\S]+?\$\$/);
   assert.match(readme, /\$hx\+ky\+lz=C\$/);
   assert.match(readme, /\$r=d_\{\\mathrm\{nn\}\}\/2\$/);
+  assert.doesNotMatch(readme, /\\operatorname/);
+  assert.equal((readme.match(/\\mathrm\{erfc\}/g) || []).length, 3);
+  assert.doesNotMatch(readme, /(?:┌─\[|└─╼|gh run list|curl -sI|HTTP\/2 200|Cambiado a nueva rama|Enumerando objetos)/i);
 });
 
 test('README documents all published modules and the new thermodynamics module in three languages', async () => {
@@ -95,6 +98,25 @@ test('README documents the diffusion module in ES, EN and FR with scientific lim
   assert.match(readme, /Fick’s first law/);
   assert.match(readme, /première loi de Fick/);
   assert.match(readme, /NPTEL/);
+});
+
+
+test('README documents the strengthening module and its model boundaries in three languages', async () => {
+  const readme = await read('../README.md');
+  for (const phrase of ['Endurecimiento y mecanismos de refuerzo','Strengthening mechanisms','Durcissement et mécanismes de renforcement']) assert.ok(readme.includes(phrase), `Missing README phrase: ${phrase}`);
+  for (const file of ['strengthening.js','strengthening-lab-ui.js','strengthening-lab.css','docs/strengthening-guide.md']) assert.ok(readme.includes(file));
+  for (const formula of ['\\Delta\\sigma_\\rho','\\Delta\\sigma_{ss}','\\Delta\\sigma_{Or}']) assert.ok(readme.includes(formula), `Missing strengthening expression: ${formula}`);
+  assert.match(readme, /inverse Hall–Petch/);
+});
+
+test('README diffusion equations use supported macros and separate display blocks in all languages', async () => {
+  const readme = await read('../README.md');
+  const guide = await read('../docs/diffusion-guide.md');
+  assert.doesNotMatch(`${readme}\n${guide}`, /\\operatorname/);
+  assert.equal((readme.match(/\\mathrm\{erfc\}/g) || []).length, 3);
+  assert.equal((guide.match(/\\mathrm\{erfc\}/g) || []).length, 3);
+  assert.equal((readme.match(/J=-D\\frac\{\\partial C\}\{\\partial x\}/g) || []).length, 3);
+  assert.equal((readme.match(/D=D_0\\exp\\left/g) || []).length, 3);
 });
 
 test('diffusion guide documents Fick laws, Arrhenius and semi-infinite carburizing assumptions', async () => {
